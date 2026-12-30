@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1216"><title>Додекаедр і сонце · SAGA</title><meta name="description" content="Додекаедр і Сонце: інтерактивна демонстрація світлових проєкцій і висоти Сонця."><meta property="og:description" content="Додекаедр і Сонце: інтерактивна демонстрація світлових проєкцій і висоти Сонця."><meta property="og:type" content="website"><meta property="og:title" content="Додекаедр і сонце · SAGA"><link rel="alternate" hreflang="uk" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=uk"><link rel="alternate" hreflang="en" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=en"><link rel="alternate" hreflang="de" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=de"><link rel="alternate" hreflang="fr" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=fr"><link rel="alternate" hreflang="it" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=it"><link rel="alternate" hreflang="x-default" href="https://serzh-koster.github.io/saga-museum/sun.html?lang=uk"><script src="museum-seo.js"></script><style>:root{color-scheme:dark;--bg:#10181c;--bg2:#0b1216;--ink:#f8eedb;--soft:#e7dcc6;--muted:#c9bda6;--gold:#edc888;--amber:#f7c878;--line:#937548;--edge:#c2a477;--frame:#5e4a2f;--btn:#10181c88;--grad:linear-gradient(115deg,#f5d188,#dea447);--panel:linear-gradient(115deg,#192326,#0c1216)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 InterVariable,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #ffd782;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+a{color:var(--gold)}
+#app{width:100%;max-width:640px;min-width:0;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+/* шапка — як у «Луці» */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+.brand{grid-column:1;grid-row:1;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+#hallTitle{grid-column:2;grid-row:1;text-align:center;font-weight:600;font-size:17px;color:#fff2da;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:contents}
+.langs{grid-column:1/-1;grid-row:2;display:flex;gap:2px;justify-content:center}
+.langs button{color:var(--soft);background:transparent;border-radius:6px;padding:4px 10px;min-height:34px;font-size:14px;font-weight:500;letter-spacing:.03em}
+.langs button.active{background:#f3d593;color:#1c1511;font-weight:600}
+.iconbtn{grid-row:1;min-width:38px;min-height:38px;border-radius:8px;background:transparent;color:var(--soft);font-size:17px;line-height:1;border:1px solid transparent}
+#voice{grid-column:3}#full{grid-column:4}
+.iconbtn[aria-pressed=true]{background:var(--grad);color:#1c1511}
+.meta{display:flex;align-items:center;gap:12px;padding:12px 16px 2px}
+.steps{display:flex;gap:4px;flex:1}.steps i{height:3px;flex:1;background:#2e3a3e;border-radius:3px}.steps i.on{background:#dea447}
+#num{font-size:12px;letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* картка */
+.scene{padding:10px 16px 18px;flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage,.text{display:contents}
+#heading{order:-1}
+.scene h1{font:600 clamp(23px,6vw,30px)/1.15 InterVariable,sans-serif;margin:4px 0 0;color:#fff2da;letter-spacing:-.01em;overflow-wrap:anywhere}
+.copy{color:var(--soft);min-width:0}.copy p{margin:0 0 8px}.copy p:last-child{margin:0}
+.copy.fade{animation:fadein .6s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.skywrap{display:flex;flex-direction:column;gap:5px;min-width:0;width:min(100%,calc(74dvh*4/3));align-self:center}
+.sky{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b1216;border:1px solid var(--frame);box-shadow:0 14px 40px #0009;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sky.drag{touch-action:none}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#qmark{position:absolute;inset:0;display:grid;place-items:center;font:700 min(42vw,150px) InterVariable,sans-serif;color:var(--gold);text-shadow:0 0 42px #dea44770;pointer-events:none;transition:opacity 1.6s ease,transform 1.8s ease,filter 1.6s ease;animation:breathe 5s ease-in-out infinite}
+#qmark.gone{opacity:0;transform:scale(.55);filter:blur(10px)}
+@keyframes breathe{0%,100%{text-shadow:0 0 30px #dea44755}50%{text-shadow:0 0 60px #dea447a0}}
+.credit{font-size:11.5px;color:#8f8573;margin:0;text-align:right;line-height:1.3}
+.credit a{color:#b89a6a;text-decoration:none;border-bottom:1px dotted #b89a6a88}
+.ask{margin:2px 0 0;font-weight:650;color:#fff2da;font-size:17px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.smallbtn{background:var(--btn);border:1px solid var(--edge);color:var(--ink);min-height:46px;padding:8px 10px;border-radius:8px;font-weight:600;line-height:1.2}
+.smallbtn.go{background:var(--grad);color:#1c1511;border-color:#dea447}
+.smallbtn.picked{background:#584527;border-color:#ffd782;color:#fff2da}
+.smallbtn.wide{width:100%}
+.status{font-size:15px;line-height:1.45;color:var(--amber);margin:0;min-height:1.4em}
+.status:empty{display:none}
+.rule{background:#17140e;border-left:3px solid #dea447;padding:11px 14px;border-radius:0 8px 8px 0;color:#fff2da;line-height:1.5;font-weight:600}
+.fine{font-size:13px;color:#a99d88;line-height:1.45;margin:0}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:10px 12px}
+.bars .bar{height:12px;border-radius:6px;background:#2a3336;overflow:hidden}
+.bars .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.7,.3,1)}
+.bars b{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:650;min-width:3.2em;text-align:right}
+.compare{background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:6px}
+.compare svg{display:block;width:100%;height:auto}
+.compare text{font:12px InterVariable,sans-serif;fill:#c9bda6}
+.hide{display:none!important}
+.actionbar{position:sticky;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#0b1216ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5}
+.primary{background:var(--grad);color:#1c1511;min-height:48px;border-radius:9px;font-weight:700;padding:9px 14px;flex:1}
+.back{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:48px;min-width:52px;border-radius:9px;font-size:22px;line-height:1}
+/* розвилка — як у «Луці» */
+.doors{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.doors .doorhead{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;min-height:52px;justify-content:center}
+.actionbar #doorNext{flex:1;min-width:0;width:auto;overflow-wrap:anywhere}.actionbar #doorNext b{line-height:1.2}.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
+.door.deeper{background:var(--grad);border-color:#dea447;color:#1c1511}.door.deeper small{color:#3b2a14}
+@media(hover:hover){.langs button:not(.active):hover{color:#fff2da;background:#ffffff12}.iconbtn:hover{border-color:#c2a47788}.smallbtn:not(:disabled):not(.go):not(.picked):hover,.back:not(:disabled):hover,.door:not(.deeper):hover{background:#584527;outline:1px solid #ffd782}.primary:not(:disabled):hover,.smallbtn.go:hover,.door.deeper:hover{filter:brightness(1.1)}}
+@media(max-width:370px){.top{padding-inline:10px}.brand{font-size:14px}#hallTitle{font-size:15px}.langs button{padding:4px 7px}.meta{padding-inline:12px}.scene{padding:8px 12px 12px;gap:9px}.copy{font-size:15px}.scene h1{font-size:23px}.actionbar{padding-inline:12px}.smallbtn{font-size:14px}}
+/* комп: небо ліворуч, текст праворуч — як у «Луці» */
+@media(min-width:900px) and (min-height:560px){
+html{overflow:hidden}body{overflow:hidden}
+#app{max-width:none;height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,560px);grid-template-rows:auto auto minmax(0,1fr) auto}
+#app::after{content:"";grid-column:2;grid-row:2/5;background:var(--panel);border-left:1px solid var(--line);z-index:0}
+.top{grid-column:1/-1;grid-row:1;grid-template-columns:1fr auto 1fr;padding:10px 2vw;min-height:60px}
+.brand{font-size:18px}#hallTitle{grid-column:2;font-size:21px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px;grid-column:3;grid-row:1}
+.langs{grid-row:auto;grid-column:auto}#voice,#full{grid-column:auto;grid-row:auto}
+.meta{grid-column:2;grid-row:2;z-index:1;padding:24px 30px 6px}
+.scene{display:contents}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-column:1;grid-row:2/5;min-height:0;min-width:0;padding:3vh 3vw;background:radial-gradient(ellipse at 50% 45%,#1d292d 0%,#10181c 72%)}
+.skywrap{width:min(100%,1100px,calc((100dvh - 150px)*1.5))}
+.sky{aspect-ratio:3/2}
+#qmark{font-size:clamp(130px,30vh,280px)}
+.text{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:3;z-index:1;min-height:0;overflow:auto;padding:10px 30px 20px}
+#heading{order:0}
+.scene h1{font-size:clamp(26px,2.3vw,38px)}
+.copy{font-size:clamp(16px,1.15vw,19px);line-height:1.55}
+.actionbar{grid-column:2;grid-row:4;z-index:1;position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 30px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* глибше */
+html.deep,html.deep body{overflow:auto!important;height:auto!important}
+html.deep #app{display:none!important}
+#deep{min-height:100dvh;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#deep .dtop{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px max(14px,env(safe-area-inset-left)) 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+#deep .dback{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:40px;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+#deep .dtitle{flex:1;min-width:0;text-align:center;font-weight:600;font-size:17px;color:#fff2da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deep .langs{display:flex;gap:2px}
+@media(max-width:600px){#deep .langs{width:100%;justify-content:center;order:3}}
+.dwrap{max-width:900px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left)) 30px}
+#deep h1{font:600 clamp(26px,4.2vw,40px)/1.12 InterVariable,sans-serif;color:#fff2da;margin:24px 0 10px;overflow-wrap:anywhere}
+.d-lead{color:var(--soft);margin:0;font-size:16.5px;line-height:1.55}
+#deep section{background:var(--panel);border:1px solid var(--frame);border-radius:14px;padding:18px 18px 16px;margin:18px 0;min-width:0}
+#deep h2{font:600 clamp(20px,2.6vw,26px)/1.2 InterVariable,sans-serif;color:#fff2da;margin:0 0 8px}
+#deep p{color:var(--soft);line-height:1.55;margin:0 0 10px}#deep p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:0 0 10px;border:1px solid #2e3a3e;border-radius:8px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tbl.small table{min-width:0}
+.tbl th,.tbl td{padding:7px 10px;text-align:left;border-bottom:1px solid #243034;vertical-align:top}
+.tbl th{background:#0b1216;color:var(--gold);font-weight:600;font-size:13px}
+.tbl td.k{font-weight:700;color:#fff2da;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.wax td.k{color:#f3d593}.tbl tr.gap td{border-top:2px solid #5e4a2f}
+.dfoot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.d-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+/* дописано для зал «Додекаедр у руці» і «Додекаедр і сонце» */
+.sign{font-size:13.5px;color:var(--muted);margin:-4px 0 0;text-align:right;font-style:italic}
+.moons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.moons button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--btn);border:1px solid #5e4a2f;border-radius:8px;padding:6px 2px 4px;min-height:52px;color:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
+.moons button.picked{background:#584527;border-color:#ffd782;color:#fff2da}
+.moonhead{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:2px 2px -2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--btn);border:1px solid var(--edge);border-radius:18px;padding:6px 12px;min-height:40px;color:var(--ink);font-size:14px}
+.chips button.picked{background:#584527;border-color:#ffd782}
+.slider{display:flex;flex-direction:column;gap:4px}
+.slider input{width:100%;accent-color:#dea447;height:32px}
+.slider .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:10px 12px;color:var(--soft)}
+.facts b{color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srcs{margin:0;padding-left:18px;color:var(--soft)}.srcs li{margin:0 0 6px;line-height:1.45}
+@media(hover:hover){.moons button:not(.picked):hover,.chips button:not(.picked):hover{background:#584527;outline:1px solid #ffd782}}
+
+/* ↓ SAGA ↑ — як у вхідній, «Луці» і «Людині і інструментах» */
+:root{--silver:#cfd8e6}
+.brandnav{grid-column:1;grid-row:1;display:inline-flex;align-items:center;gap:7px;justify-self:start;line-height:1}
+.brandnav .brand{padding-left:.14em}
+.navarr{display:inline-grid;place-items:center;width:26px;height:30px;border-radius:7px;text-decoration:none;transition:background .2s,color .2s}
+.navarr svg{width:15px;height:19px;display:block}
+.navarr.down{color:var(--silver)}.navarr.up{color:var(--gold)}
+.navarr:hover{background:#ffffff14}.navarr.down:hover{color:#f2f6fc}.navarr.up:hover{color:#ffe0a6}
+.navarr:focus-visible{outline:2px solid #ffd782;outline-offset:2px}
+@media (max-width:600px){.brandnav{gap:3px}.navarr{width:22px}}
+@media (max-width:370px){.top{column-gap:5px}.brandnav{gap:1px}.navarr{width:20px}.iconbtn{min-width:34px}}
+</style><script src="museum-nav.js"></script>
+<link rel="stylesheet" href="museum-type.css">
+</head><body><main id="app">
+<header class="top"><span class="brandnav"><!-- ПОСИЛАННЯ: впиши адреси замість "#" у двох стрілках нижче (срібна вниз і золота вгору). --><a class="navarr down" id="navDown" href="#"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1.5v14M2 10.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="brand">SAGA</span><a class="navarr up" id="navUp" href="#"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 16.5v-14M2 7.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><strong id="hallTitle">Додекаедр і сонце</strong><div class="tools"><div class="langs" id="languages" role="group" aria-label="Мова"><button data-lang="uk" class="active" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div><button id="voice" class="iconbtn" aria-label="Озвучити" title="Озвучити" aria-pressed="false" hidden>🔊</button><button id="full" class="iconbtn" aria-label="На весь екран" title="На весь екран" hidden>⛶</button></div></header>
+<div class="meta"><div class="steps" id="progress" aria-hidden="true"></div><span id="num"></span></div>
+<section class="scene" aria-labelledby="heading">
+ <div class="stage"><div class="skywrap"><div class="sky" id="sky" role="img" aria-label="Додекаедр і сонце"><canvas id="cv"></canvas><div id="qmark" aria-hidden="true">?</div></div><p class="credit" id="credit"></p></div></div>
+ <div class="text"><h1 id="heading"></h1><div class="copy" id="copy"></div><div id="ctrl" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</section>
+<nav class="actionbar"><button class="back" id="back" aria-label="Попередня картка">‹</button><button class="primary" id="next"></button></nav>
+</main>
+<div id="deep" hidden>
+<header class="dtop"><button type="button" class="dback" id="deepBack"></button><strong class="dtitle" id="deepTitle"></strong><div class="langs" role="group" aria-label="Мова"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div></header>
+<div class="dwrap" id="deepBody"></div>
+</div>
+<script>"use strict";
+// SAGA · зала «Додекаедр і сонце». Рівний сонячний рік, гномон, бронза як гномон, коридори переходу.
+// Висоти Сонця й світлові поля — дані й промені моделі «Кишеньковий Стоунхендж» (Авентікум, 2026), нічого не перераховано.
+// Тривалості режимів, медіани відстаней і межі — SAGA, розд. 4.2, 5.2, 5.6.
+(() => {
+const I18N = {
+uk:{
+ c2one:"{date}: Сонце опівдні на {alt}. Це поворот року: тут Сонце доходить до краю й повертає назад.",
+ hall:"Додекаедр і сонце", sky:"Сонце, палиця й бронза",
+ c0h:"Додекаедр і сонце",
+ c0p:["Місяць щоразу приходить у нові дні. Сонце — ні. Рік у рік того самого дня воно опівдні стоїть на тій самій висоті.","Пастух знав це без календаря. Досить палиці й тіні."],
+ c0b:"Вийти на сонце",
+ c1h:"Палиця й тінь",
+ c1p:["Встроми палицю в землю на широті Авентікума й подивись на тінь опівдні. Взимку Сонце низько, тінь довга. Влітку високо, тінь коротка.","Така палиця зветься гномоном. Довжина її тіні каже пору року без календаря."],
+ c1st:"{date}: Сонце опівдні на {alt}, тінь метрової палиці — {len} м.",
+ d0:"Зимове сонцестояння", d1:"Весняне рівнодення", d2:"Літнє сонцестояння", d3:"Осіннє рівнодення",
+ c1b:"Далі: рік, що повторюється",
+ c2h:"Рік, що повторюється",
+ c2p:["Ось висота полуденного Сонця на кожен день року. Крива та сама щороку: Сонце не має своїх примх.","Але кожна висота трапляється двічі: навесні, коли Сонце піднімається, і восени, коли опускається. За самою висотою їх не розрізнити."],
+ c2st:"{d1} і {d2}: Сонце опівдні однаково високо, {alt}.",
+ c2near:"{d1} і {d2}: Сонце опівдні майже однаково високо, {a1} і {a2}.",
+ c2fine:"У дев’ятнадцятирічному корпусі SAGA (2014–2032) річна будова світлових показів та сама в усіх роках.",
+ c2b:"Далі: бронза як гномон",
+ c3h:"Бронза як гномон",
+ c3p:["Бронза теж кидає тінь, тільки навпаки: світлом. Промені проходять крізь отвори, і світлова пляма лягає на землю з тіньового боку.","Взимку пляма лягає далеко від предмета, як довга тінь. Влітку близько, як коротка. Гортай рік і дивись, куди лягає світло."],
+ c3st:"{date}: Сонце на {alt}, світло лягає за {y} мм від центру предмета.",
+ c3fine:"У корпусі SAGA медіанна відстань до овальної плями — 54,8 мм у зимовому режимі й 26,9 мм у літньому.",
+ far:"зима · медіана 54,8 мм", near:"літо · медіана 26,9 мм", mm:"мм від центру", dist:"Відстань плями протягом 2026 року",
+ c3b:"Далі: де Сонце передає слово",
+ c4h:"Де Сонце передає слово",
+ c4p:["Поки Сонце низько, бронза каже «зима»: далекий овал. Поки високо, каже «літо»: близький овал.","Двічі на рік Сонце проходить середню смугу висот. Тут Сонце саме не вирішує. Пляма розпадається, і що покаже бронза, залежить від того, як її поставили. А ставить її Місяць."],
+ spr:"Весняний коридор", aut:"Осінній коридор",
+ c4st:"{name}, {from} – {to}: Сонце опівдні від {a} до {b}.",
+ c4fine:"Межі режимів — із річного ряду SAGA для Авентікума за 2026 рік.",
+ reg:{far:"далекий овал",osc:"коливання",cor:"коридор",mid:"проміжний овал",near:"близький овал"},
+ c4b:"Далі: навіщо це людям",
+ c5h:"Гномон для спільної дії",
+ c5p:["Палиця каже, яка пора року. Бронза каже більше: вона зводить рівний рік Сонця зі змінним Місяцем і показує той самий знак у той самий день і біля садиби, і біля отари.","Як саме Місяць ставить бронзу, покаже наступна зала."],
+ rule:"Додекаедр — різновид гномона, окремий підвид для конкретної дії.",
+ sign:"Висновок Сергія Костерного, Сага 6: Авентікум, Нортон-Дісні, Рим.",
+ nextT:"Додекаедр і Місяць: правило постановки", nextS:"Наступна зала",
+ cr:"Висоти Сонця й світлові плями: модель «Кишеньковий Стоунхендж», Авентікум, 2026 · SAGA",
+ dTitle:"Додекаедр і сонце · глибше", dh1:"Додекаедр і сонце: числа й джерела",
+ dLead:"Один рік мовою бронзи, тривалості режимів за 19 років і межі розщеплення світла.",
+ s1h:"2026 рік мовою бронзи", s1p:"Авентікум, ключ LUNAR-10, істинний місцевий полудень.",
+ t1:["Період","Діб","Оптичний стан"],
+ r1:[["01.01–28.02","59","Стабільний далекий овал"],["01.03–13.03","13","Коливання положення овалу"],["14.03–13.04","31","Весняний коридор"],["14.04–30.04","17","Проміжний овал"],["01.05–11.08","103","Стабільний близький овал"],["12.08–31.08","20","Проміжний овал"],["01.09–25.09","25","Осінній коридор"],["26.09–11.10","16","Коливання положення овалу"],["12.10–31.12","81","Стабільний далекий овал"]],
+ s2h:"Дев’ятнадцять років, 2014–2032", t2:["Режим","Тривалість","Ознака"],
+ r2:[["Зимовий","162–169 діб","Овал, ядро далекого овалу"],["Весняний коридор","30–40 діб","Чергування О, К, Б, Д, П"],["Літній","126–141 доба","Овал, ядро близького овалу"],["Осінній коридор","25–41 доба","Чергування О, К, Б, Д, П"]],
+ s3h:"Коли пляма розщеплюється", s3p:"Найбільша висота Сонця, за якої в річному ряді Авентікума ще з’являлось двокомпонентне світло, для кожної пари отворів.",
+ t3:["Пара отворів","WAX","Висота","WAN","Висота"],
+ s4h:"Та сама висота, різний показ", s4p:"22 квітня (WAX-2) Сонце на 55,41°, світло входить крізь два отвори й дає дві плями. 20 серпня (WAX-3) Сонце на 55,46°, активний один отвір і одна пляма. Різниця висот — близько 0,06°, різницю показу робить постановка.",
+ s5h:"Джерела",
+ src:["S. Kosternyi. The Gallo-Roman Dodecahedron as a Solar–Lunar Synchroniser for Seasonal Joint Action. Zenodo, 2026. DOI 10.5281/zenodo.24988972 (розд. 4.2, 5.2, 5.6, 7.3)","Модель «Кишеньковий Стоунхендж» (SAGA): висоти Сонця й світлові поля Авентікума на кожен день 2026 року","Вітрувій, De architectura, кн. IX — гномоніка в греко-римській традиції"],
+ dfoot:"Задум і реконструкція SAGA — Сергій Костерний."
+},
+en:{
+ c2one:"{date}: the noon Sun stands at {alt}. This is a turning point of the year: here the Sun reaches its limit and turns back.",
+ hall:"The Dodecahedron and the Sun", sky:"Sun, stick and bronze",
+ c0h:"The Dodecahedron and the Sun",
+ c0p:["The Moon comes back on new days every time. The Sun does not. Year after year, on the same day, it stands at the same height at noon.","A shepherd knew this without a calendar. A stick and its shadow were enough."],
+ c0b:"Step into the sun",
+ c1h:"The Stick and the Shadow",
+ c1p:["Push a stick into the ground at the latitude of Aventicum and look at its shadow at noon. In winter the Sun is low and the shadow long. In summer it is high and the shadow short.","Such a stick is called a gnomon. The length of its shadow tells the season without a calendar."],
+ c1st:"{date}: the noon Sun stands at {alt}, the shadow of a one-metre stick is {len} m.",
+ d0:"Winter solstice", d1:"Spring equinox", d2:"Summer solstice", d3:"Autumn equinox",
+ c1b:"Next: the year that repeats",
+ c2h:"The Year That Repeats",
+ c2p:["Here is the height of the noon Sun for every day of the year. The curve is the same every year: the Sun has no whims.","Yet each height comes twice: in spring, when the Sun climbs, and in autumn, when it sinks. By height alone you cannot tell them apart."],
+ c2st:"{d1} and {d2}: the noon Sun stands equally high, {alt}.",
+ c2near:"{d1} and {d2}: the noon Sun stands almost equally high, {a1} and {a2}.",
+ c2fine:"In the nineteen-year SAGA corpus (2014–2032) the yearly structure of light readings is the same in every year.",
+ c2b:"Next: the bronze as a gnomon",
+ c3h:"The Bronze as a Gnomon",
+ c3p:["The bronze casts a shadow too, only the other way round: with light. Rays pass through the holes, and a patch of light falls on the ground on the shadow side.","In winter the patch falls far from the object, like a long shadow. In summer it falls close, like a short one. Move through the year and watch where the light lands."],
+ c3st:"{date}: Sun at {alt}, the light falls {y} mm from the centre of the object.",
+ c3fine:"In the SAGA corpus the median distance to the oval patch is 54.8 mm in the winter regime and 26.9 mm in the summer one.",
+ far:"winter · median 54.8 mm", near:"summer · median 26.9 mm", mm:"mm from centre", dist:"Distance of the patch through 2026",
+ c3b:"Next: where the Sun hands over",
+ c4h:"Where the Sun Hands Over",
+ c4p:["While the Sun is low, the bronze says “winter”: a far oval. While it is high, it says “summer”: a near oval.","Twice a year the Sun crosses the middle band of heights. Here the Sun alone does not decide. The patch breaks apart, and what the bronze shows depends on how it was set. And the Moon sets it."],
+ spr:"Spring corridor", aut:"Autumn corridor",
+ c4st:"{name}, {from} – {to}: the noon Sun from {a} to {b}.",
+ c4fine:"Regime limits from the SAGA yearly series for Aventicum in 2026.",
+ reg:{far:"far oval",osc:"wavering",cor:"corridor",mid:"middle oval",near:"near oval"},
+ c4b:"Next: why people need it",
+ c5h:"A Gnomon for Joint Action",
+ c5p:["A stick tells the season. The bronze tells more: it brings the steady year of the Sun together with the changing Moon and shows the same sign on the same day, at the estate and by the flock.","How the Moon sets the bronze is shown in the next hall."],
+ rule:"The dodecahedron is a kind of gnomon, a separate subspecies for a specific action.",
+ sign:"Conclusion of Serhii Kosternyi, Saga 6: Aventicum, Norton Disney, Rome.",
+ nextT:"The Dodecahedron and the Moon: the setting rule", nextS:"Next hall",
+ cr:"Sun heights and light patches: the “Pocket Stonehenge” model, Aventicum, 2026 · SAGA",
+ dTitle:"The Dodecahedron and the Sun · deeper", dh1:"The Dodecahedron and the Sun: numbers and sources",
+ dLead:"One year in the language of bronze, regime lengths over 19 years, and the limits at which light splits.",
+ s1h:"2026 in the language of bronze", s1p:"Aventicum, LUNAR-10 key, true local noon.",
+ t1:["Period","Days","Optical state"],
+ r1:[["01.01–28.02","59","Stable far oval"],["01.03–13.03","13","The oval wavers in position"],["14.03–13.04","31","Spring corridor"],["14.04–30.04","17","Middle oval"],["01.05–11.08","103","Stable near oval"],["12.08–31.08","20","Middle oval"],["01.09–25.09","25","Autumn corridor"],["26.09–11.10","16","The oval wavers in position"],["12.10–31.12","81","Stable far oval"]],
+ s2h:"Nineteen years, 2014–2032", t2:["Regime","Length","Feature"],
+ r2:[["Winter","162–169 days","Oval, core of the far oval"],["Spring corridor","30–40 days","O, K, B, D, P alternate"],["Summer","126–141 days","Oval, core of the near oval"],["Autumn corridor","25–41 days","O, K, B, D, P alternate"]],
+ s3h:"When the patch splits", s3p:"The greatest Sun height at which two-part light still appeared in the Aventicum yearly series, for each pair of holes.",
+ t3:["Hole pair","WAX","Height","WAN","Height"],
+ s4h:"Same height, different reading", s4p:"On 22 April (WAX-2) the Sun stands at 55.41°, light enters through two holes and gives two patches. On 20 August (WAX-3) the Sun stands at 55.46°, one hole is active and there is one patch. The heights differ by about 0.06°; the setting makes the difference.",
+ s5h:"Sources",
+ src:["S. Kosternyi. The Gallo-Roman Dodecahedron as a Solar–Lunar Synchroniser for Seasonal Joint Action. Zenodo, 2026. DOI 10.5281/zenodo.24988972 (sections 4.2, 5.2, 5.6, 7.3)","The “Pocket Stonehenge” model (SAGA): Sun heights and light fields of Aventicum for every day of 2026","Vitruvius, De architectura, book IX: gnomonics in the Greco-Roman tradition"],
+ dfoot:"Idea and reconstruction of SAGA: Serhii Kosternyi."
+},
+de:{
+ c2one:"{date}: Die Mittagssonne steht auf {alt}. Das ist ein Wendepunkt des Jahres: Hier erreicht die Sonne ihre Grenze und kehrt um.",
+ hall:"Der Dodekaeder und die Sonne", sky:"Sonne, Stab und Bronze",
+ c0h:"Der Dodekaeder und die Sonne",
+ c0p:["Der Mond kommt jedes Mal an neuen Tagen. Die Sonne nicht. Jahr für Jahr steht sie am selben Tag mittags auf derselben Höhe.","Ein Hirte wusste das ohne Kalender. Ein Stab und sein Schatten genügten."],
+ c0b:"In die Sonne treten",
+ c1h:"Stab und Schatten",
+ c1p:["Steck einen Stab auf der Breite von Aventicum in den Boden und sieh dir mittags seinen Schatten an. Im Winter steht die Sonne tief, der Schatten ist lang. Im Sommer steht sie hoch, der Schatten ist kurz.","Ein solcher Stab heißt Gnomon. Die Länge seines Schattens nennt die Jahreszeit ohne Kalender."],
+ c1st:"{date}: Die Mittagssonne steht auf {alt}, der Schatten eines Meterstabs ist {len} m lang.",
+ d0:"Wintersonnenwende", d1:"Frühlings-Tagundnachtgleiche", d2:"Sommersonnenwende", d3:"Herbst-Tagundnachtgleiche",
+ c1b:"Weiter: das Jahr, das sich wiederholt",
+ c2h:"Das Jahr, das sich wiederholt",
+ c2p:["Hier ist die Höhe der Mittagssonne für jeden Tag des Jahres. Die Kurve ist jedes Jahr dieselbe: Die Sonne hat keine Launen.","Doch jede Höhe kommt zweimal vor: im Frühling, wenn die Sonne steigt, und im Herbst, wenn sie sinkt. An der Höhe allein unterscheidet man sie nicht."],
+ c2st:"{d1} und {d2}: Die Mittagssonne steht gleich hoch, {alt}.",
+ c2near:"{d1} und {d2}: Die Mittagssonne steht fast gleich hoch, {a1} und {a2}.",
+ c2fine:"Im neunzehnjährigen SAGA-Korpus (2014–2032) ist der Jahresaufbau der Lichtzeichen in allen Jahren derselbe.",
+ c2b:"Weiter: die Bronze als Gnomon",
+ c3h:"Die Bronze als Gnomon",
+ c3p:["Auch die Bronze wirft einen Schatten, nur umgekehrt: aus Licht. Die Strahlen gehen durch die Löcher, und ein Lichtfleck fällt auf der Schattenseite auf den Boden.","Im Winter fällt der Fleck weit vom Gegenstand, wie ein langer Schatten. Im Sommer nah, wie ein kurzer. Blättere durch das Jahr und sieh, wohin das Licht fällt."],
+ c3st:"{date}: Sonne auf {alt}, das Licht fällt {y} mm von der Mitte des Gegenstands.",
+ c3fine:"Im SAGA-Korpus beträgt der Medianabstand zum ovalen Fleck 54,8 mm im Winterregime und 26,9 mm im Sommerregime.",
+ far:"Winter · Median 54,8 mm", near:"Sommer · Median 26,9 mm", mm:"mm von der Mitte", dist:"Abstand des Flecks im Jahr 2026",
+ c3b:"Weiter: wo die Sonne das Wort weitergibt",
+ c4h:"Wo die Sonne das Wort weitergibt",
+ c4p:["Solange die Sonne tief steht, sagt die Bronze „Winter“: ein fernes Oval. Solange sie hoch steht, sagt sie „Sommer“: ein nahes Oval.","Zweimal im Jahr durchquert die Sonne das mittlere Höhenband. Hier entscheidet die Sonne nicht allein. Der Fleck zerfällt, und was die Bronze zeigt, hängt davon ab, wie man sie aufgestellt hat. Und die Aufstellung bestimmt der Mond."],
+ spr:"Frühlingskorridor", aut:"Herbstkorridor",
+ c4st:"{name}, {from} – {to}: Mittagssonne von {a} bis {b}.",
+ c4fine:"Grenzen der Regime aus der SAGA-Jahresreihe für Aventicum 2026.",
+ reg:{far:"fernes Oval",osc:"Schwanken",cor:"Korridor",mid:"mittleres Oval",near:"nahes Oval"},
+ c4b:"Weiter: wozu das den Menschen dient",
+ c5h:"Ein Gnomon für gemeinsames Handeln",
+ c5p:["Ein Stab nennt die Jahreszeit. Die Bronze sagt mehr: Sie bringt das gleichmäßige Jahr der Sonne mit dem wechselnden Mond zusammen und zeigt am selben Tag dasselbe Zeichen, am Gutshof wie bei der Herde.","Wie der Mond die Bronze aufstellt, zeigt der nächste Saal."],
+ rule:"Der Dodekaeder ist eine Art Gnomon, eine eigene Unterart für eine bestimmte Handlung.",
+ sign:"Schluss von Serhii Kosternyi, Saga 6: Aventicum, Norton Disney, Rom.",
+ nextT:"Der Dodekaeder und der Mond: die Aufstellungsregel", nextS:"Nächster Saal",
+ cr:"Sonnenhöhen und Lichtflecke: Modell „Taschen-Stonehenge“, Aventicum, 2026 · SAGA",
+ dTitle:"Der Dodekaeder und die Sonne · tiefer", dh1:"Der Dodekaeder und die Sonne: Zahlen und Quellen",
+ dLead:"Ein Jahr in der Sprache der Bronze, die Dauer der Regime über 19 Jahre und die Grenzen, an denen sich das Licht teilt.",
+ s1h:"2026 in der Sprache der Bronze", s1p:"Aventicum, Schlüssel LUNAR-10, wahrer Ortsmittag.",
+ t1:["Zeitraum","Tage","Optischer Zustand"],
+ r1:[["01.01–28.02","59","Stabiles fernes Oval"],["01.03–13.03","13","Das Oval schwankt in der Lage"],["14.03–13.04","31","Frühlingskorridor"],["14.04–30.04","17","Mittleres Oval"],["01.05–11.08","103","Stabiles nahes Oval"],["12.08–31.08","20","Mittleres Oval"],["01.09–25.09","25","Herbstkorridor"],["26.09–11.10","16","Das Oval schwankt in der Lage"],["12.10–31.12","81","Stabiles fernes Oval"]],
+ s2h:"Neunzehn Jahre, 2014–2032", t2:["Regime","Dauer","Merkmal"],
+ r2:[["Winter","162–169 Tage","Oval, Kern des fernen Ovals"],["Frühlingskorridor","30–40 Tage","O, K, B, D, P wechseln"],["Sommer","126–141 Tage","Oval, Kern des nahen Ovals"],["Herbstkorridor","25–41 Tage","O, K, B, D, P wechseln"]],
+ s3h:"Wann sich der Fleck teilt", s3p:"Die größte Sonnenhöhe, bei der in der Jahresreihe von Aventicum noch zweiteiliges Licht auftrat, für jedes Lochpaar.",
+ t3:["Lochpaar","WAX","Höhe","WAN","Höhe"],
+ s4h:"Gleiche Höhe, anderes Zeichen", s4p:"Am 22. April (WAX-2) steht die Sonne auf 55,41°, das Licht tritt durch zwei Löcher und gibt zwei Flecke. Am 20. August (WAX-3) steht sie auf 55,46°, ein Loch ist aktiv, ein Fleck. Die Höhen unterscheiden sich um etwa 0,06°; den Unterschied macht die Aufstellung.",
+ s5h:"Quellen",
+ src:["S. Kosternyi. The Gallo-Roman Dodecahedron as a Solar–Lunar Synchroniser for Seasonal Joint Action. Zenodo, 2026. DOI 10.5281/zenodo.24988972 (Abschn. 4.2, 5.2, 5.6, 7.3)","Modell „Taschen-Stonehenge“ (SAGA): Sonnenhöhen und Lichtfelder von Aventicum für jeden Tag 2026","Vitruv, De architectura, Buch IX: Gnomonik in der griechisch-römischen Tradition"],
+ dfoot:"Idee und Rekonstruktion von SAGA: Serhii Kosternyi."
+},
+fr:{
+ c2one:"{date} : le Soleil de midi est à {alt}. C’est un tournant de l’année : ici le Soleil atteint sa limite et repart en arrière.",
+ hall:"Le dodécaèdre et le Soleil", sky:"Soleil, bâton et bronze",
+ c0h:"Le dodécaèdre et le Soleil",
+ c0p:["La Lune revient chaque fois à de nouveaux jours. Le Soleil, non. Année après année, le même jour, il se tient à midi à la même hauteur.","Un berger le savait sans calendrier. Un bâton et son ombre suffisaient."],
+ c0b:"Sortir au soleil",
+ c1h:"Le bâton et l’ombre",
+ c1p:["Plante un bâton dans le sol à la latitude d’Aventicum et regarde son ombre à midi. En hiver le Soleil est bas, l’ombre longue. En été il est haut, l’ombre courte.","Un tel bâton s’appelle un gnomon. La longueur de son ombre donne la saison sans calendrier."],
+ c1st:"{date} : le Soleil de midi est à {alt}, l’ombre d’un bâton d’un mètre mesure {len} m.",
+ d0:"Solstice d’hiver", d1:"Équinoxe de printemps", d2:"Solstice d’été", d3:"Équinoxe d’automne",
+ c1b:"Suite : l’année qui se répète",
+ c2h:"L’année qui se répète",
+ c2p:["Voici la hauteur du Soleil de midi pour chaque jour de l’année. La courbe est la même chaque année : le Soleil n’a pas de caprices.","Mais chaque hauteur revient deux fois : au printemps, quand le Soleil monte, et en automne, quand il descend. À la hauteur seule, on ne les distingue pas."],
+ c2st:"{d1} et {d2} : le Soleil de midi est aussi haut, {alt}.",
+ c2near:"{d1} et {d2} : le Soleil de midi est presque aussi haut, {a1} et {a2}.",
+ c2fine:"Dans le corpus SAGA de dix-neuf ans (2014–2032), la structure annuelle des signes lumineux est la même chaque année.",
+ c2b:"Suite : le bronze comme gnomon",
+ c3h:"Le bronze comme gnomon",
+ c3p:["Le bronze projette lui aussi une ombre, mais à l’envers : de lumière. Les rayons traversent les trous, et une tache de lumière tombe au sol, côté ombre.","En hiver la tache tombe loin de l’objet, comme une ombre longue. En été tout près, comme une ombre courte. Parcours l’année et regarde où tombe la lumière."],
+ c3st:"{date} : Soleil à {alt}, la lumière tombe à {y} mm du centre de l’objet.",
+ c3fine:"Dans le corpus SAGA, la distance médiane à la tache ovale est de 54,8 mm en régime d’hiver et de 26,9 mm en régime d’été.",
+ far:"hiver · médiane 54,8 mm", near:"été · médiane 26,9 mm", mm:"mm du centre", dist:"Distance de la tache au fil de 2026",
+ c3b:"Suite : où le Soleil passe la parole",
+ c4h:"Où le Soleil passe la parole",
+ c4p:["Tant que le Soleil est bas, le bronze dit « hiver » : un ovale lointain. Tant qu’il est haut, il dit « été » : un ovale proche.","Deux fois par an, le Soleil traverse la bande moyenne des hauteurs. Ici, le Soleil ne décide pas seul. La tache se défait, et ce que montre le bronze dépend de la façon dont on l’a posé. Et c’est la Lune qui le pose."],
+ spr:"Couloir de printemps", aut:"Couloir d’automne",
+ c4st:"{name}, {from} – {to} : Soleil de midi de {a} à {b}.",
+ c4fine:"Limites des régimes d’après la série annuelle SAGA pour Aventicum en 2026.",
+ reg:{far:"ovale lointain",osc:"oscillation",cor:"couloir",mid:"ovale moyen",near:"ovale proche"},
+ c4b:"Suite : à quoi cela sert aux gens",
+ c5h:"Un gnomon pour l’action commune",
+ c5p:["Un bâton dit la saison. Le bronze en dit plus : il réunit l’année régulière du Soleil et la Lune changeante, et montre le même signe le même jour, au domaine comme près du troupeau.","La salle suivante montre comment la Lune pose le bronze."],
+ rule:"Le dodécaèdre est une sorte de gnomon, une sous-espèce à part pour une action précise.",
+ sign:"Conclusion de Serhii Kosternyi, Saga 6 : Aventicum, Norton Disney, Rome.",
+ nextT:"Le dodécaèdre et la Lune : la règle de pose", nextS:"Salle suivante",
+ cr:"Hauteurs du Soleil et taches de lumière : modèle « Stonehenge de poche », Aventicum, 2026 · SAGA",
+ dTitle:"Le dodécaèdre et le Soleil · plus loin", dh1:"Le dodécaèdre et le Soleil : chiffres et sources",
+ dLead:"Une année dans la langue du bronze, la durée des régimes sur 19 ans et les limites où la lumière se divise.",
+ s1h:"2026 dans la langue du bronze", s1p:"Aventicum, clé LUNAR-10, midi solaire vrai.",
+ t1:["Période","Jours","État optique"],
+ r1:[["01.01–28.02","59","Ovale lointain stable"],["01.03–13.03","13","L’ovale oscille en position"],["14.03–13.04","31","Couloir de printemps"],["14.04–30.04","17","Ovale moyen"],["01.05–11.08","103","Ovale proche stable"],["12.08–31.08","20","Ovale moyen"],["01.09–25.09","25","Couloir d’automne"],["26.09–11.10","16","L’ovale oscille en position"],["12.10–31.12","81","Ovale lointain stable"]],
+ s2h:"Dix-neuf ans, 2014–2032", t2:["Régime","Durée","Trait"],
+ r2:[["Hiver","162–169 jours","Ovale, noyau de l’ovale lointain"],["Couloir de printemps","30–40 jours","O, K, B, D, P alternent"],["Été","126–141 jours","Ovale, noyau de l’ovale proche"],["Couloir d’automne","25–41 jours","O, K, B, D, P alternent"]],
+ s3h:"Quand la tache se divise", s3p:"La plus grande hauteur du Soleil à laquelle une lumière en deux parties apparaissait encore dans la série annuelle d’Aventicum, pour chaque paire de trous.",
+ t3:["Paire de trous","WAX","Hauteur","WAN","Hauteur"],
+ s4h:"Même hauteur, autre signe", s4p:"Le 22 avril (WAX-2), le Soleil est à 55,41°, la lumière entre par deux trous et donne deux taches. Le 20 août (WAX-3), il est à 55,46°, un trou est actif, une tache. Les hauteurs diffèrent d’environ 0,06° ; c’est la position qui fait la différence.",
+ s5h:"Sources",
+ src:["S. Kosternyi. The Gallo-Roman Dodecahedron as a Solar–Lunar Synchroniser for Seasonal Joint Action. Zenodo, 2026. DOI 10.5281/zenodo.24988972 (sections 4.2, 5.2, 5.6, 7.3)","Modèle « Stonehenge de poche » (SAGA) : hauteurs du Soleil et champs lumineux d’Aventicum pour chaque jour de 2026","Vitruve, De architectura, livre IX : la gnomonique dans la tradition gréco-romaine"],
+ dfoot:"Idée et reconstruction de SAGA : Serhii Kosternyi."
+},
+it:{
+ c2one:"{date}: il Sole di mezzogiorno è a {alt}. È una svolta dell’anno: qui il Sole arriva al limite e torna indietro.",
+ hall:"Il dodecaedro e il Sole", sky:"Sole, bastone e bronzo",
+ c0h:"Il dodecaedro e il Sole",
+ c0p:["La Luna torna ogni volta in giorni nuovi. Il Sole no. Anno dopo anno, nello stesso giorno, a mezzogiorno sta alla stessa altezza.","Un pastore lo sapeva senza calendario. Bastavano un bastone e la sua ombra."],
+ c0b:"Uscire al sole",
+ c1h:"Il bastone e l’ombra",
+ c1p:["Pianta un bastone nel terreno alla latitudine di Aventicum e guarda la sua ombra a mezzogiorno. D’inverno il Sole è basso e l’ombra lunga. D’estate è alto e l’ombra corta.","Un bastone così si chiama gnomone. La lunghezza della sua ombra dice la stagione senza calendario."],
+ c1st:"{date}: il Sole di mezzogiorno è a {alt}, l’ombra di un bastone di un metro misura {len} m.",
+ d0:"Solstizio d’inverno", d1:"Equinozio di primavera", d2:"Solstizio d’estate", d3:"Equinozio d’autunno",
+ c1b:"Avanti: l’anno che si ripete",
+ c2h:"L’anno che si ripete",
+ c2p:["Ecco l’altezza del Sole di mezzogiorno per ogni giorno dell’anno. La curva è la stessa ogni anno: il Sole non ha capricci.","Eppure ogni altezza torna due volte: in primavera, quando il Sole sale, e in autunno, quando scende. Dalla sola altezza non si distinguono."],
+ c2st:"{d1} e {d2}: il Sole di mezzogiorno è alto uguale, {alt}.",
+ c2near:"{d1} e {d2}: il Sole a mezzogiorno raggiunge quasi la stessa altezza, {a1} e {a2}.",
+ c2fine:"Nel corpus SAGA di diciannove anni (2014–2032) la struttura annuale dei segni di luce è la stessa in tutti gli anni.",
+ c2b:"Avanti: il bronzo come gnomone",
+ c3h:"Il bronzo come gnomone",
+ c3p:["Anche il bronzo getta un’ombra, ma al contrario: di luce. I raggi passano per i fori e una macchia di luce cade a terra dal lato in ombra.","D’inverno la macchia cade lontano dall’oggetto, come un’ombra lunga. D’estate vicino, come un’ombra corta. Scorri l’anno e guarda dove cade la luce."],
+ c3st:"{date}: Sole a {alt}, la luce cade a {y} mm dal centro dell’oggetto.",
+ c3fine:"Nel corpus SAGA la distanza mediana dalla macchia ovale è di 54,8 mm nel regime invernale e di 26,9 mm in quello estivo.",
+ far:"inverno · mediana 54,8 mm", near:"estate · mediana 26,9 mm", mm:"mm dal centro", dist:"Distanza della macchia nel 2026",
+ c3b:"Avanti: dove il Sole passa la parola",
+ c4h:"Dove il Sole passa la parola",
+ c4p:["Finché il Sole è basso, il bronzo dice «inverno»: un ovale lontano. Finché è alto, dice «estate»: un ovale vicino.","Due volte l’anno il Sole attraversa la fascia media delle altezze. Qui il Sole non decide da solo. La macchia si scompone, e ciò che mostra il bronzo dipende da come è stato posato. E a posarlo è la Luna."],
+ spr:"Corridoio di primavera", aut:"Corridoio d’autunno",
+ c4st:"{name}, {from} – {to}: Sole di mezzogiorno da {a} a {b}.",
+ c4fine:"Limiti dei regimi dalla serie annuale SAGA per Aventicum nel 2026.",
+ reg:{far:"ovale lontano",osc:"oscillazione",cor:"corridoio",mid:"ovale medio",near:"ovale vicino"},
+ c4b:"Avanti: a cosa serve alle persone",
+ c5h:"Uno gnomone per l’azione comune",
+ c5p:["Un bastone dice la stagione. Il bronzo dice di più: unisce l’anno regolare del Sole alla Luna che cambia e mostra lo stesso segno nello stesso giorno, alla tenuta come presso il gregge.","Come la Luna posa il bronzo lo mostra la prossima sala."],
+ rule:"Il dodecaedro è una specie di gnomone, una sottospecie a sé per un’azione precisa.",
+ sign:"Conclusione di Serhii Kosternyi, Saga 6: Aventicum, Norton Disney, Roma.",
+ nextT:"Il dodecaedro e la Luna: la regola di posa", nextS:"Sala successiva",
+ cr:"Altezze del Sole e macchie di luce: modello «Stonehenge tascabile», Aventicum, 2026 · SAGA",
+ dTitle:"Il dodecaedro e il Sole · più a fondo", dh1:"Il dodecaedro e il Sole: numeri e fonti",
+ dLead:"Un anno nella lingua del bronzo, la durata dei regimi in 19 anni e i limiti in cui la luce si divide.",
+ s1h:"Il 2026 nella lingua del bronzo", s1p:"Aventicum, chiave LUNAR-10, mezzogiorno solare vero.",
+ t1:["Periodo","Giorni","Stato ottico"],
+ r1:[["01.01–28.02","59","Ovale lontano stabile"],["01.03–13.03","13","L’ovale oscilla di posizione"],["14.03–13.04","31","Corridoio di primavera"],["14.04–30.04","17","Ovale medio"],["01.05–11.08","103","Ovale vicino stabile"],["12.08–31.08","20","Ovale medio"],["01.09–25.09","25","Corridoio d’autunno"],["26.09–11.10","16","L’ovale oscilla di posizione"],["12.10–31.12","81","Ovale lontano stabile"]],
+ s2h:"Diciannove anni, 2014–2032", t2:["Regime","Durata","Tratto"],
+ r2:[["Inverno","162–169 giorni","Ovale, nucleo dell’ovale lontano"],["Corridoio di primavera","30–40 giorni","O, K, B, D, P si alternano"],["Estate","126–141 giorni","Ovale, nucleo dell’ovale vicino"],["Corridoio d’autunno","25–41 giorni","O, K, B, D, P si alternano"]],
+ s3h:"Quando la macchia si divide", s3p:"La massima altezza del Sole alla quale nella serie annuale di Aventicum compariva ancora luce in due parti, per ogni coppia di fori.",
+ t3:["Coppia di fori","WAX","Altezza","WAN","Altezza"],
+ s4h:"Stessa altezza, segno diverso", s4p:"Il 22 aprile (WAX-2) il Sole è a 55,41°, la luce entra da due fori e dà due macchie. Il 20 agosto (WAX-3) è a 55,46°, un foro è attivo, una macchia. Le altezze differiscono di circa 0,06°; la differenza la fa la posizione.",
+ s5h:"Fonti",
+ src:["S. Kosternyi. The Gallo-Roman Dodecahedron as a Solar–Lunar Synchroniser for Seasonal Joint Action. Zenodo, 2026. DOI 10.5281/zenodo.24988972 (sezioni 4.2, 5.2, 5.6, 7.3)","Modello «Stonehenge tascabile» (SAGA): altezze del Sole e campi di luce di Aventicum per ogni giorno del 2026","Vitruvio, De architectura, libro IX: la gnomonica nella tradizione greco-romana"],
+ dfoot:"Idea e ricostruzione di SAGA: Serhii Kosternyi."
+}
+};
+const GEOM = {"faces":[{"id":"1","n":[0.0,0.0,1.0],"poly":[[-4.0876765460028765e-15,-17.76141952312989,23.25],[16.89211377612464,-5.488580476870115,23.25],[10.43990045547536,14.369290238435052,23.25],[-10.43990045547536,14.369290238435058,23.25],[-16.892113776124642,-5.4885804768701085,23.25]],"hole":[[13.23,-8.101038576359742e-16,23.25],[13.116815515975512,1.7373036184488857,23.25],[12.779198681804374,3.4448814903145504,23.25],[12.222926215124325,5.093516484779344,23.25],[11.457516092068124,6.6549999999999985,23.25],[10.496064692053043,8.10261462010607,23.25],[9.355022715098025,9.411591257592947,23.25],[8.053913705785375,10.559532959276341,23.25],[6.615000000000003,11.526798124370877,23.25],[5.06290181019014,12.296836577725227,23.25],[3.424175966706353,12.856472747907498,23.25],[1.7268615230712852,13.196131104885417,23.25],[1.6251063024685378e-15,13.31,23.25],[-1.726861523071279,13.196131104885419,23.25],[-3.424175966706347,12.8564727479075,23.25],[-5.062901810190134,12.296836577725228,23.25],[-6.614999999999997,11.52679812437088,23.25],[-8.05391370578537,10.559532959276343,23.25],[-9.355022715098023,9.41159125759295,23.25],[-10.49606469205304,8.102614620106076,23.25],[-11.457516092068122,6.655000000000006,23.25],[-12.222926215124325,5.0935164847793475,23.25],[-12.779198681804372,3.4448814903145557,23.25],[-13.116815515975512,1.737303618448893,23.25],[-13.23,2.4401087473011013e-15,23.25],[-13.116815515975514,-1.7373036184488824,23.25],[-12.779198681804376,-3.444881490314545,23.25],[-12.222926215124327,-5.093516484779337,23.25],[-11.457516092068126,-6.654999999999996,23.25],[-10.496064692053045,-8.102614620106067,23.25],[-9.355022715098029,-9.411591257592942,23.25],[-8.053913705785378,-10.559532959276337,23.25],[-6.615000000000007,-11.526798124370876,23.25],[-5.062901810190146,-12.296836577725225,23.25],[-3.4241759667063607,-12.856472747907496,23.25],[-1.7268615230712954,-13.196131104885415,23.25],[-3.2453140177404858e-15,-13.31,23.25],[1.7268615230712774,-13.196131104885419,23.25],[3.424175966706343,-12.856472747907501,23.25],[5.062901810190129,-12.29683657772523,23.25],[6.61499999999999,-11.526798124370885,23.25],[8.053913705785364,-10.559532959276348,23.25],[9.355022715098022,-9.41159125759295,23.25],[10.49606469205304,-8.102614620106076,23.25],[11.45751609206812,-6.655000000000007,23.25],[12.222926215124321,-5.093516484779355,23.25],[12.779198681804372,-3.4448814903145633,23.25],[13.11681551597551,-1.7373036184489008,23.25]]},{"id":"2","n":[5.476786982642026e-17,0.8944271909999159,0.4472135954999579],"poly":[[4.0876765460028765e-15,28.73858047687011,-5.488580476870111],[-16.89211377612464,23.250000000000004,5.488580476870111],[-10.43990045547536,14.369290238435058,23.25],[10.43990045547536,14.369290238435052,23.25],[16.892113776124646,23.249999999999993,5.488580476870111]],"hole":[[-9.154999999999998,20.795432190748045,10.397716095374022],[-9.076677705877232,20.26102657258312,11.466527331703876],[-8.843050939676418,19.735764782710223,12.517050911449667],[-8.458117120140829,19.228634195984164,13.531312084901785],[-7.928462571646535,18.74831195734699,14.491956562176137],[-7.263149830366258,18.303016513472258,15.382547449925596],[-6.473562581762842,17.900366992863894,16.187846491142324],[-5.573210882574837,17.54725284045504,16.89407479596003],[-4.5775,17.249715937295157,17.489148602279805],[-3.5034668233023964,17.012847222290116,17.962886032289884],[-2.3694883579135784,16.840699584826073,18.30718130721797],[-1.1949672897745722,16.736218518708377,18.51614343945336],[4.620709770241315e-16,16.701191723945932,18.586197028978255],[1.1949672897745713,16.736218518708377,18.51614343945336],[2.369488357913577,16.840699584826073,18.30718130721797],[3.503466823302395,17.012847222290116,17.962886032289884],[4.577499999999999,17.249715937295154,17.489148602279805],[5.573210882574835,17.54725284045504,16.894074795960034],[6.473562581762843,17.900366992863894,16.187846491142324],[7.263149830366257,18.303016513472258,15.3825474499256],[7.928462571646534,18.748311957346985,14.49195656217614],[8.458117120140832,19.228634195984164,13.531312084901785],[8.84305093967642,19.73576478271022,12.517050911449669],[9.076677705877236,20.261026572583116,11.46652733170388],[9.155000000000001,20.795432190748045,10.397716095374024],[9.076677705877236,21.32983780891297,9.32890485904417],[8.843050939676422,21.855099598785866,8.278381279298381],[8.458117120140834,22.362230185511923,7.264120105846265],[7.928462571646538,22.8425524241491,6.30347562857191],[7.2631498303662605,23.28784786802383,5.4128847408224505],[6.473562581762846,23.690497388632195,4.607585699605723],[5.57321088257484,24.04361154104105,3.9013573947880165],[4.577500000000005,24.341148444200932,3.3062835884682436],[3.5034668233024036,24.578017159205974,2.832546158458163],[2.369488357913586,24.750164796670017,2.4882508835300765],[1.194967289774582,24.854645862787713,2.279288751294688],[3.2057991145238123e-15,24.889672657550157,2.209235161769792],[-1.1949672897745678,24.854645862787713,2.279288751294686],[-2.3694883579135713,24.750164796670017,2.488250883530074],[-3.5034668233023893,24.578017159205977,2.8325461584581593],[-4.577499999999993,24.341148444200936,3.306283588468238],[-5.573210882574829,24.043611541041052,3.9013573947880094],[-6.47356258176284,23.690497388632195,4.607585699605718],[-7.263149830366254,23.28784786802383,5.412884740822446],[-7.928462571646532,22.842552424149105,6.303475628571904],[-8.458117120140825,22.362230185511926,7.2641201058462554],[-8.843050939676417,21.85509959878587,8.27838127929837],[-9.07667770587723,21.329837808912977,9.328904859044162]]},{"id":"3","n":[-0.8506508083520399,0.2763932022500211,0.4472135954999579],"poly":[[-27.3320142316,8.880709761564951,-5.488580476870111],[-27.332014231600002,-8.88070976156494,5.488580476870111],[-16.892113776124642,-5.4885804768701085,23.25],[-10.43990045547536,14.369290238435058,23.25],[-16.89211377612464,23.250000000000007,5.488580476870111]],"hole":[[-21.848045156497076,0.054063293135462764,10.397716095374022],[-21.458374572299025,-0.012279140619715356,11.179915470951304],[-21.03994600462237,0.0315415955927513,11.948731198345822],[-20.59991888227037,0.1847757168268641,12.691008627305862],[-20.14582219130504,0.4448013447837822,13.39404718522374],[-19.68542565200818,0.807169368876439,14.045817687454365],[-19.226606776813203,1.2656795717452134,14.635168159999651],[-18.777216083883314,1.8124867166959748,15.152014652875526],[-18.34494277256918,2.4382347818750336,15.58751377929196],[-17.93718315907619,3.132217044397038,15.934214028452807],[-17.56091412344354,3.882559275342,16.18618326297145],[-17.222573733192384,4.676422911104286,16.339110219386207],[-16.927951086205596,5.50022472477542,16.39037827507346],[-16.68208725765795,6.339869238922475,16.339110219386207],[-16.489189045822236,7.180989903114958,16.18618326297145],[-16.35255699258444,8.009194909585826,15.934214028452807],[-16.27452891025703,8.810313441052562,15.587513779291962],[-16.256439880962095,9.570638137329743,15.152014652875526],[-16.298599413006098,10.277159632062242,14.635168159999651],[-16.400286145106943,10.917789146590414,14.045817687454367],[-16.559760189085484,11.481565332304628,13.394047185223743],[-16.774292899834702,11.958841822359028,12.691008627305864],[-17.040213563193962,12.341452283682736,11.948731198345822],[-17.352972202886058,12.622850145202845,11.179915470951308],[-17.70721743187278,12.798220611490521,10.397716095374022],[-18.096888016070828,12.8645630452457,9.615516719796743],[-18.515316583747488,12.820742309033232,8.846700992402226],[-18.955343706099484,12.667508187799118,8.104423563442184],[-19.409440397064817,12.407482559842203,7.401385005524306],[-19.869836936361672,12.045114535749546,6.749614503293681],[-20.32865581155665,11.586604332880771,6.1602640307483965],[-20.778046504486543,11.03979718793001,5.643417537872521],[-21.210319815800677,10.414049122750951,5.2079184114560855],[-21.618079429293665,9.720066860228949,4.8612181622952395],[-21.994348464926315,8.969724629283986,4.609248927776596],[-22.332688855177473,8.175860993521702,4.456321971361839],[-22.62731150216426,7.3520591798505635,4.405053915674586],[-22.873175330711906,6.512414665703509,4.456321971361837],[-23.06607354254762,5.671294001511027,4.609248927776594],[-23.202705595785414,4.843088995040158,4.861218162295237],[-23.280733678112828,4.041970463573424,5.207918411456081],[-23.298822707407762,3.281645767296243,5.643417537872517],[-23.25666317536376,2.575124272563743,6.160264030748393],[-23.154976443262914,1.9344947580355702,6.749614503293677],[-22.995502399284373,1.370718572321355,7.401385005524301],[-22.78096968853516,0.8934420822669564,8.104423563442179],[-22.515049025175898,0.510831620943248,8.84670099240222],[-22.2022903854838,0.22943375942313884,9.615516719796734]]},{"id":"4","n":[-0.5257311121191337,-0.7236067977499788,0.4472135954999579],"poly":[[-16.892113776124646,-23.249999999999993,-5.488580476870111],[-4.0876765460028765e-15,-28.73858047687011,5.488580476870111],[-4.0876765460028765e-15,-17.76141952312989,23.25],[-16.892113776124642,-5.4885804768701085,23.25],[-27.332014231600002,-8.88070976156494,5.488580476870111]],"hole":[[-8.004224731104507,-19.889158138392254,10.397716095374022],[-7.861388031976808,-19.616656634950978,11.00654740039425],[-7.7931839723424705,-19.296369573371567,11.604961432985654],[-7.8007795425715765,-18.933777154077983,12.18271916313888],[-7.8840447803516165,-18.535083433893963,12.729934995906303],[-8.041554994378686,-18.10711017291063,13.237245916672379],[-8.270615141220704,-17.657180112280017,13.695971694929643],[-8.56730593825773,-17.19299168008369,14.098263405429297],[-8.926550923694231,-16.72248726909388,14.437237725468357],[-9.342203316227865,-16.253717340231084,14.707094710449525],[-9.807151188181763,-15.79470267694573,14.903217032541274],[-10.313439152558892,-15.353297147389537,15.022248984437237],[-10.852404481919217,-14.937053322553938,15.062153896438584],[-11.414825330047961,-14.553093249686466,15.022248984437239],[-11.991078520301125,-14.207986592087726,14.903217032541274],[-12.571304200825907,-13.907638220350876,14.707094710449525],[-13.145574549359582,-13.65718717838863,14.437237725468359],[-13.704063641020914,-13.460918752967114,14.098263405429297],[-14.23721557260915,-13.322191151261174,13.695971694929643],[-14.735907966757173,-13.243378040998559,13.23724591667238],[-15.191608058337458,-13.225827936346983,12.729934995906305],[-15.596518692439133,-13.269841124462845,12.18271916313888],[-15.94371173585028,-13.37466452749472,11.604961432985656],[-16.22724661933804,-13.538504587954193,11.006547400394252],[-16.44227198243521,-13.75855795698176,10.397716095374022],[-16.585108681562907,-14.031059460423034,9.788884790353796],[-16.653312741197244,-14.351346522002448,9.190470757762393],[-16.64571717096814,-14.71393894129603,8.612713027609168],[-16.5624519331881,-15.112632661480053,8.065497194841743],[-16.40494171916103,-15.540605922463385,7.558186274075666],[-16.175881572319014,-15.990535983093999,7.099460495818404],[-15.879190775281987,-16.454724415290325,6.69716878531875],[-15.519945789845485,-16.925228826280136,6.358194465279688],[-15.104293397311853,-17.393998755142928,6.088337480298522],[-14.639345525357955,-17.85301341842828,5.892215158206771],[-14.133057560980827,-18.294418947984475,5.773183206310808],[-13.594092231620499,-18.71066277282008,5.733278294309461],[-13.031671383491757,-19.09462284568755,5.773183206310806],[-12.455418193238593,-19.439729503286287,5.8922151582067706],[-11.87519251271381,-19.74007787502314,6.08833748029852],[-11.300922164180138,-19.990528916985383,6.358194465279684],[-10.742433072518807,-20.1867973424069,6.6971687853187465],[-10.209281140930566,-20.32552494411284,7.099460495818402],[-9.710588746782543,-20.404338054375454,7.5581862740756645],[-9.254888655202258,-20.421888159027034,8.06549719484174],[-8.849978021100585,-20.37787497091117,8.61271302760916],[-8.502784977689439,-20.273051567879296,9.190470757762387],[-8.21925009420168,-20.109211507419822,9.78888479035379]]},{"id":"5","n":[0.5257311121191334,-0.723606797749979,0.4472135954999579],"poly":[[16.89211377612464,-23.250000000000004,-5.488580476870111],[27.3320142316,-8.880709761564951,5.488580476870111],[16.89211377612464,-5.488580476870115,23.25],[-4.0876765460028765e-15,-17.76141952312989,23.25],[-4.75983379728904e-15,-28.73858047687011,5.488580476870111]],"hole":[[19.253606037888144,-11.716004205265422,10.397716095374022],[18.887236105457493,-11.338221084581887,11.439675711348238],[18.40684349504034,-11.054298733242979,12.463807109407352],[17.820647857390913,-10.869095141398256,13.452587117387706],[17.138679162393537,-10.785779193852317,14.389097435211147],[16.372606083497047,-10.805776449567217,15.257314111690002],[15.535536343476954,-10.928744749953388,16.04238171877458],[14.641792437664579,-11.152580073297969,16.7308675320458],[13.706666572080998,-11.473452535159657,17.310991368354262],[12.746159009552208,-11.885871918753347,17.772827148020014],[11.776704300776093,-12.382781614081495,18.10847273280791],[10.81489008460343,-12.955679358487638,18.312185133703686],[9.877173268938218,-13.59476271272773,18.380478775048275],[8.979598448480706,-14.289096783423336,18.312185133703686],[8.137523377263674,-15.026801322119086,18.10847273280791],[7.365356193222966,-15.795253999627558,17.772827148020017],[6.676308890962703,-16.581306377581242,17.310991368354262],[6.082171260864566,-17.371508881858468,16.730867532045803],[5.593109162505601,-18.152340928525525,16.042381718774582],[5.217490583982365,-18.910442264776393,15.257314111690004],[4.961742463314534,-19.632841566562423,14.38909743521115],[4.830240721753508,-20.30717838154313,13.452587117387708],[4.8252353905565695,-20.921914619852707,12.463807109407353],[4.946812112328234,-21.4665319740166,11.43967571134824],[5.192890675651557,-21.931711890108602,10.397716095374024],[5.559260608082206,-22.309495010792133,9.355756479399808],[6.0396532184993585,-22.593417362131042,8.331625081340697],[6.625848856148783,-22.778620953975764,7.342845073360343],[7.307817551146165,-22.861936901521705,6.4063347555369],[8.073890630042653,-22.841939645806804,5.538118079058044],[8.910960370062742,-22.718971345420634,4.753050471973467],[9.80470427587512,-22.495136022076053,4.064564658702246],[10.739830141458702,-22.174263560214364,3.4844408223937844],[11.70033770398749,-21.761844176620677,3.0226050427280313],[12.669792412763606,-21.26493448129253,2.6869594579401364],[13.631606628936266,-20.69203673688639,2.483247057044359],[14.569323444601482,-20.052953382646294,2.414953415699772],[15.466898265058994,-19.358619311950687,2.483247057044357],[16.308973336276026,-18.62091477325494,2.6869594579401337],[17.081140520316733,-17.852462095746468,3.0226050427280278],[17.770187822576997,-17.06640971779278,3.484440822393779],[18.364325452675136,-16.276207213515555,4.06456465870224],[18.8533875510341,-15.495375166848497,4.753050471973463],[19.229006129557334,-14.73727383059763,5.53811807905804],[19.484754250225166,-14.0148745288116,6.406334755536894],[19.616255991786193,-13.340537713830894,7.342845073360333],[19.621261322983134,-12.725801475521315,8.331625081340686],[19.499684601211467,-12.181184121357424,9.3557564793998]]},{"id":"6","n":[0.85065080835204,0.2763932022500208,0.4472135954999579],"poly":[[27.332014231600002,8.88070976156494,-5.488580476870111],[16.892113776124646,23.249999999999993,5.488580476870111],[10.43990045547536,14.369290238435052,23.25],[16.89211377612464,-5.488580476870115,23.25],[27.3320142316,-8.880709761564951,5.488580476870111]],"hole":[[17.392020097610335,13.76829825811157,10.397716095374022],[16.983844997942054,13.566229601433832,11.298996569919787],[16.623472356386383,13.241992065473347,12.184855885663916],[16.317068248754516,12.801133444366029,13.040136744107427],[16.069875334279303,12.251196951348126,13.850205052633697],[15.886123152262233,11.601592152286374,14.601200317890477],[15.768955753483354,10.863433965397197,15.280272802673998],[15.720377904620708,10.04935248191438,15.875803388495157],[15.741220786136662,9.173276861726341,16.377602381918273],[15.831127770549738,8.250197001588553,16.77708386304092],[15.988560524429705,7.29590705383406,17.067412592963894],[16.210825329709067,6.326735184048094,17.243620966623883],[16.494119173946054,5.359264191627904,17.302694009893372],[16.833594820921874,4.410047773487435,17.243620966623883],[17.223443748196342,3.495327285713576,17.067412592963894],[17.656995532537245,2.6307538494605742,16.77708386304092],[18.126831982711256,1.8311205559277581,16.377602381918273],[18.624914066792613,1.110109352467708,15.875803388495157],[19.14271946222825,0.4800569406736942,15.280272802674],[19.67138837513948,-0.04825630800495273,14.60120031789048],[20.20187513385168,-0.465790807407238,13.8502050526337],[20.725102962844566,-0.765402426485957,13.040136744107429],[21.232119288897916,-0.9419647273706362,12.184855885663918],[21.714248922101465,-0.9924566801408226,11.298996569919789],[22.163242490759522,-0.9160143534856023,10.397716095374022],[22.571417590427803,-0.7139456968078653,9.49643562082826],[22.931790231983474,-0.389708160847382,8.610576305084132],[23.238194339615337,0.05115046025993536,7.755295446640622],[23.485387254090554,0.6010869532778395,6.945227138114349],[23.669139436107624,1.2506917523395908,6.194231872857569],[23.786306834886503,1.9888499392287686,5.515159388074047],[23.83488468374915,2.8029314227115862,4.91962880225289],[23.814041802233195,3.6790070428996215,4.417829808829772],[23.72413481782012,4.602086903037409,4.018348327707127],[23.566702063940152,5.556376850791903,3.7280195977841526],[23.34443725866079,6.525548720577867,3.5518112241241635],[23.061143414423803,7.493019712998062,3.492738180854672],[22.721667767447986,8.442236131138532,3.5518112241241617],[22.33181884017352,9.356956618912388,3.72801959778415],[21.898267055832612,10.22153005516539,4.018348327707123],[21.428430605658605,11.021163348698206,4.417829808829768],[20.930348521577248,11.742174552158257,4.919628802252885],[20.412543126141607,12.37222696395227,5.515159388074044],[19.883874213230378,12.900540212630919,6.194231872857565],[19.353387454518177,13.318074712033205,6.945227138114344],[18.83015962552529,13.617686331111923,7.755295446640614],[18.323143299471944,13.794248631996604,8.610576305084123],[17.841013666268395,13.84474058476679,9.496435620828251]]},{"id":"1\u2032","n":[-0.0,-0.0,-1.0],"poly":[[4.0876765460028765e-15,17.76141952312989,-23.25],[16.892113776124642,5.4885804768701085,-23.25],[10.43990045547536,-14.369290238435058,-23.25],[-10.43990045547536,-14.369290238435052,-23.25],[-16.89211377612464,5.488580476870115,-23.25]],"hole":[[12.08,-7.396866666850014e-16,-23.25],[11.97665392539563,-1.6367984504394473,-23.25],[11.668383981571946,-3.245590825585611,-23.25],[11.160464752736344,-4.798850241858227,-23.25],[10.46158687771602,-6.27,-23.25],[9.583708350718123,-7.633868319769356,-23.25],[8.541849916733495,-8.867119036079304,-23.25],[7.3538380624253445,-9.948650887252088,-23.25],[6.040000000000001,-10.859958563456859,-23.25],[4.622815862970285,-11.585449337691536,-23.25],[3.1265340648384523,-12.112709861664914,-23.25],[1.576756402018224,-12.432718561627581,-23.25],[-2.8166876380389037e-17,-12.54,-23.25],[-1.5767564020182214,-12.432718561627583,-23.25],[-3.12653406483845,-12.112709861664916,-23.25],[-4.622815862970282,-11.585449337691536,-23.25],[-6.039999999999998,-10.85995856345686,-23.25],[-7.353838062425343,-9.948650887252091,-23.25],[-8.541849916733494,-8.867119036079306,-23.25],[-9.583708350718119,-7.633868319769358,-23.25],[-10.461586877716018,-6.270000000000003,-23.25],[-11.160464752736344,-4.798850241858226,-23.25],[-11.668383981571944,-3.2455908255856123,-23.25],[-11.97665392539563,-1.6367984504394513,-23.25],[-12.08,-7.960204194457794e-16,-23.25],[-11.976653925395631,1.6367984504394442,-23.25],[-11.668383981571946,3.245590825585606,-23.25],[-11.160464752736347,4.7988502418582195,-23.25],[-10.461586877716021,6.269999999999997,-23.25],[-9.583708350718123,7.633868319769353,-23.25],[-8.541849916733499,8.8671190360793,-23.25],[-7.353838062425347,9.948650887252086,-23.25],[-6.0400000000000045,10.859958563456857,-23.25],[-4.62281586297029,11.585449337691532,-23.25],[-3.126534064838459,12.112709861664912,-23.25],[-1.5767564020182334,12.43271856162758,-23.25],[-1.4512064569896135e-15,12.54,-23.25],[1.57675640201822,12.432718561627583,-23.25],[3.126534064838446,12.112709861664918,-23.25],[4.6228158629702785,11.585449337691538,-23.25],[6.039999999999993,10.859958563456864,-23.25],[7.353838062425337,9.948650887252095,-23.25],[8.541849916733492,8.867119036079307,-23.25],[9.583708350718117,7.633868319769358,-23.25],[10.461586877716016,6.270000000000004,-23.25],[11.160464752736342,4.798850241858232,-23.25],[11.668383981571942,3.2455908255856194,-23.25],[11.976653925395627,1.6367984504394584,-23.25]]},{"id":"2\u2032","n":[-5.476786982642026e-17,-0.8944271909999159,-0.4472135954999579],"poly":[[-10.43990045547536,-14.369290238435052,-23.25],[10.43990045547536,-14.369290238435058,-23.25],[16.89211377612464,-23.250000000000007,-5.488580476870111],[-4.0876765460028765e-15,-28.73858047687011,5.488580476870111],[-16.892113776124646,-23.25,-5.488580476870111]],"hole":[[10.199999999999998,-20.795432190748045,-10.397716095374022],[10.112737586012864,-21.403387899452326,-9.181804677965456],[9.852443428148494,-22.000941317423514,-7.9866978420230845],[9.423571231615123,-22.57786814000701,-6.832844196856094],[8.833459118601272,-23.124296989314075,-5.7399864982419615],[8.092204070970597,-23.630878316234373,-4.72682384440137],[7.212489168102784,-24.088944373813412,-3.810691729243289],[6.209366575888949,-24.490657524806114,-3.007265427257882],[5.1,-24.829144345823067,-2.3302917852239737],[3.903371010123914,-25.0986132335104,-1.7913540098493161],[2.639954260045712,-25.29445350048888,-1.3996734758923512],[1.3313671606445259,-25.413314265493334,-1.161951945883441],[-9.339867880202047e-16,-25.453161787880106,-1.0822569011098988],[-1.3313671606445254,-25.413314265493337,-1.1619519458834393],[-2.639954260045712,-25.29445350048888,-1.3996734758923495],[-3.9033710101239145,-25.0986132335104,-1.7913540098493144],[-5.099999999999998,-24.82914434582307,-2.330291785223972],[-6.209366575888947,-24.490657524806117,-3.00726542725788],[-7.212489168102785,-24.088944373813412,-3.8106917292432883],[-8.092204070970599,-23.630878316234373,-4.726823844401367],[-8.833459118601274,-23.124296989314075,-5.739986498241958],[-9.423571231615126,-22.57786814000701,-6.832844196856093],[-9.852443428148497,-22.000941317423514,-7.986697842023082],[-10.112737586012868,-21.40338789945233,-9.181804677965452],[-10.200000000000001,-20.795432190748045,-10.39771609537402],[-10.112737586012868,-20.187476482043763,-11.613627512782585],[-9.852443428148499,-19.58992306407258,-12.808734348724956],[-9.423571231615128,-19.012996241489084,-13.962587993891946],[-8.833459118601278,-18.466567392182014,-15.055445692506082],[-8.092204070970602,-17.95998606526172,-16.06860834634667],[-7.212489168102789,-17.501920007682678,-16.984740461504753],[-6.209366575888954,-17.100206856689976,-17.78816676349016],[-5.100000000000005,-16.761720035673022,-18.465140405524068],[-3.903371010123922,-16.49225114798569,-19.004078180898727],[-2.63995426004572,-16.296410881007212,-19.395758714855692],[-1.3313671606445363,-16.177550116002756,-19.6334802448646],[-2.861858894038638e-15,-16.137702593615984,-19.713175289638144],[1.3313671606445217,-16.177550116002752,-19.633480244864607],[2.6399542600457058,-16.29641088100721,-19.395758714855695],[3.9033710101239083,-16.49225114798569,-19.00407818089873],[5.099999999999992,-16.76172003567302,-18.465140405524075],[6.209366575888941,-17.100206856689972,-17.788166763490167],[7.212489168102781,-17.501920007682678,-16.984740461504757],[8.092204070970594,-17.959986065261717,-16.06860834634668],[8.833459118601269,-18.46656739218201,-15.055445692506089],[9.42357123161512,-19.012996241489077,-13.962587993891956],[9.852443428148492,-19.589923064072572,-12.808734348724968],[10.112737586012862,-20.187476482043756,-11.613627512782598]]},{"id":"3\u2032","n":[0.8506508083520399,-0.2763932022500211,-0.4472135954999579],"poly":[[10.43990045547536,-14.369290238435058,-23.25],[16.892113776124642,5.4885804768701085,-23.25],[27.332014231600002,8.88070976156494,-5.488580476870111],[27.3320142316,-8.880709761564951,5.488580476870111],[16.89211377612464,-23.250000000000007,-5.488580476870111]],"hole":[[21.982467549050178,0.35964629145292903,-10.397716095374022],[22.371093083329537,0.16919198559965287,-9.540799167502792],[22.71534376735318,-0.13411031250333377,-8.698544325849694],[23.009329376473143,-0.5450710164442061,-7.885362784272573],[23.24801973540917,-1.0566584746387013,-7.115168304404332],[23.4273307859424,-1.6601192838382737,-6.401139127333765],[23.544194466283788,-2.345128062286573,-5.755492490246842],[23.59661120646197,-3.0999641198640346,-5.189275586111182],[23.58368414151982,-3.9117120023454146,-4.712176543141534],[23.505634457122564,-4.766482478402427,-4.332358658239951],[23.363797605009704,-5.649650188202585,-4.056320720722512],[23.160600453045483,-6.546103887370863,-3.888785816232316],[22.899519760836913,-7.440505004570569,-3.832620513434639],[22.585022691412924,-8.317550088711576,-3.888785816232315],[22.222490376826418,-9.1622326552414,-4.056320720722512],[21.818125845492922,-9.96009995125646,-4.332358658239951],[21.378847886654572,-10.697500246111334,-4.712176543141533],[20.91217266797796,-11.36181641631507,-5.189275586111181],[20.426085131841454,-11.941681828012243,-5.755492490246841],[19.928902370757275,-12.427174823239648,-6.401139127333764],[19.429131319612676,-12.809988482244858,-7.115168304404328],[18.935323199655453,-13.083572757186294,-7.885362784272572],[18.45592720472756,-13.243246545267818,-8.698544325849692],[17.99914593321588,-13.286277783705417,-9.540799167502788],[17.57279503931968,-13.211930196078912,-10.397716095374022],[17.18416950504032,-13.021475890225636,-11.254633023245251],[16.839918821016678,-12.71817359212265,-12.096887864898349],[16.545933211896717,-12.30721288818178,-12.910069406475468],[16.307242852960687,-11.795625429987284,-13.680263886343713],[16.127931802427458,-11.192164620787711,-14.394293063414278],[16.011068122086066,-10.507155842339412,-15.0399397005012],[15.958651381907885,-9.75231978476195,-15.606156604636862],[15.971578446850033,-8.94057190228057,-16.08325564760651],[16.04962813124729,-8.08580142622356,-16.46307353250809],[16.191464983360156,-7.202633716423401,-16.73911147002553],[16.39466213532437,-6.306180017255126,-16.90664637451573],[16.655742827532944,-5.411778900055415,-16.962811677313404],[16.970239896956933,-4.534733815914408,-16.90664637451573],[17.332772211543436,-3.6900512493845854,-16.739111470025534],[17.737136742876935,-2.8921839533695257,-16.463073532508094],[18.176414701715284,-2.154783658514651,-16.083255647606514],[18.643089920391898,-1.490467488310916,-15.606156604636865],[19.129177456528403,-0.91060207661374,-15.039939700501204],[19.626360217612582,-0.4251090813863345,-14.394293063414281],[20.12613126875718,-0.04229542238112616,-13.680263886343717],[20.619939388714403,0.23128885256031018,-12.910069406475476],[21.0993353836423,0.3909626406418353,-12.096887864898356],[21.55611665515398,0.43399387907943454,-11.25463302324526]]},{"id":"4\u2032","n":[0.5257311121191337,0.7236067977499788,-0.4472135954999579],"poly":[[16.892113776124642,5.4885804768701085,-23.25],[4.0876765460028765e-15,17.76141952312989,-23.25],[4.75983379728904e-15,28.73858047687011,-5.488580476870111],[16.892113776124646,23.25,5.488580476870111],[27.332014231600002,8.88070976156494,-5.488580476870111]],"hole":[[8.712114601182586,19.374846042636342,-10.397716095374022],[8.891061883223184,19.55797770545123,-9.891037693880678],[9.127023799682796,19.69432782288059,-9.393028700314678],[9.41596297674979,19.781563406611816,-8.912210186630114],[9.752935584995479,19.818191831620986,-8.456809090904205],[10.13217592966632,19.803586375400887,-8.03461745214586],[10.547195103319709,19.737996941356826,-7.652859086347869],[10.99089201282938,19.622545782890143,-7.318065984992453],[11.455674881057604,19.459208301331294,-7.035966550865984],[11.933591144266837,19.250779246275467,-6.8113875834991084],[12.416463522690146,19.000824896642115,-6.648171691288525],[12.896029936055193,18.713622040653902,-6.549111543401951],[13.364084870068378,18.39408479880446,-6.515902086434387],[13.812619775039385,18.0476805418943,-6.549111543401951],[14.233960094386797,17.68033634280055,-6.648171691288525],[14.620896578428965,17.29833756261677,-6.8113875834991084],[14.966808636644876,16.908220306381963,-7.035966550865984],[15.265777617813507,16.516659588511246,-7.318065984992451],[15.512688079777208,16.130355121448535,-7.652859086347869],[15.703315316075262,15.755916681729095,-8.03461745214586],[15.834397641842758,15.399751014870484,-8.456809090904203],[15.903692202142922,15.067952214180423,-8.912210186630112],[15.910013347836944,14.76619744913073,-9.393028700314677],[15.853252922369444,14.499649827413634,-9.891037693880676],[15.73438211235713,14.272870052737673,-10.397716095374022],[15.555434830316532,14.089738389922786,-10.904394496867365],[15.31947291385692,13.953388272493426,-11.402403490433365],[15.030533736789927,13.8661526887622,-11.883222004117929],[14.693561128544237,13.82952426375303,-12.338623099843838],[14.314320783873397,13.84412971997313,-12.760814738602184],[13.899301610220009,13.909719154017186,-13.142573104400174],[13.455604700710335,14.025170312483873,-13.477366205755592],[12.990821832482114,14.18850779404272,-13.759465639882059],[12.512905569272881,14.396936849098548,-13.984044607248936],[12.030033190849572,14.6468911987319,-14.14726049945952],[11.550466777484525,14.934094054720111,-14.246320647346094],[11.082411843471338,15.253631296569553,-14.279530104313658],[10.63387693850033,15.600035553479715,-14.246320647346094],[10.212536619152921,15.96737975257346,-14.14726049945952],[9.82560013511075,16.349378532757246,-13.984044607248936],[9.479688076894842,16.739495788992052,-13.759465639882063],[9.18071909572621,17.131056506862766,-13.477366205755594],[8.933808633762508,17.51736097392548,-13.142573104400176],[8.743181397464454,17.891799413644918,-12.760814738602186],[8.61209907169696,18.247965080503533,-12.338623099843842],[8.542804511396792,18.579763881193593,-11.883222004117934],[8.53648336570277,18.881518646243283,-11.40240349043337],[8.593243791170273,19.14806626796038,-10.90439449686737]]},{"id":"5\u2032","n":[-0.5257311121191334,0.723606797749979,-0.4472135954999579],"poly":[[4.0876765460028765e-15,17.76141952312989,-23.25],[-16.89211377612464,5.488580476870115,-23.25],[-27.3320142316,8.880709761564951,-5.488580476870111],[-16.89211377612464,23.250000000000007,5.488580476870111],[4.0876765460028765e-15,28.73858047687011,-5.488580476870111]],"hole":[[-20.27296745080058,10.975394787376906,-10.397716095374022],[-20.554586219653007,11.50783073749058,-9.205153913057316],[-20.693653487788257,12.131225388762935,-8.032996800320749],[-20.687789775691808,12.834912285873052,-6.901300690346597],[-20.537095413103355,13.606851150912508,-5.829429217341953],[-20.24414882234716,14.433833895878587,-4.8357223993888425],[-19.8139624008112,15.301710616721996,-3.937182835650024],[-19.253896757438167,16.19563170212821,-3.149184787183299],[-18.573534770665702,17.100301914484188,-2.48521111907227],[-17.78451762271946,18.000242095634544,-1.9566226048665918],[-16.90034561575769,18.88005401956924,-1.5724635405967504],[-15.93614717795829,19.72468386033981,-1.339306994361415],[-14.908420011918324,20.51967976719503,-1.261142339309881],[-13.834748814388542,21.251439139754098,-1.339306994361415],[-12.733504397236565,21.90744137227051,-1.5724635405967504],[-11.623529357762504,22.47646208466773,-1.9566226048665918],[-10.523815676634975,22.948765174794293,-2.485211119072269],[-9.45317975983631,23.316269405830973,-3.149184787183297],[-8.429940484739284,23.57268667849332,-3.937182835650023],[-7.471605759036336,23.713629622153768,-4.835722399388839],[-6.594572955584823,23.736686663969532,-5.829429217341949],[-5.813848348811232,23.641463291562523,-6.901300690346595],[-5.142790353195214,23.42958880323553,-8.032996800320747],[-4.592880957094186,23.104688430226535,-9.205153913057313],[-4.173529262739123,22.672321307997116,-10.39771609537402],[-3.891910493886697,22.139885357883443,-11.590278277690727],[-3.752843225751447,21.516490706611087,-12.762435390427292],[-3.7587069378478963,20.812803809500974,-13.894131500401443],[-3.909401300436347,20.040864944461518,-14.966002973406091],[-4.202347891192541,19.213882199495437,-15.9597097913592],[-4.632534312728498,18.346005478652028,-16.858249355098017],[-5.1925999561015335,17.452084393245812,-17.646247403564743],[-5.872961942873998,16.547414180889838,-18.310221071675773],[-6.661979090820237,15.647473999739484,-18.83880958588145],[-7.546151097782009,14.767662075804786,-19.222968650151294],[-8.510349535581405,13.923032235034219,-19.45612519638663],[-9.538076701621375,13.128036328178993,-19.534289851438164],[-10.611747899151158,12.396276955619923,-19.45612519638663],[-11.712992316303133,11.74027472310351,-19.222968650151294],[-12.822967355777195,11.171254010706292,-18.838809585881457],[-13.922681036904724,10.698950920579732,-18.31022107167578],[-14.993316953703387,10.331446689543052,-17.64624740356475],[-16.016556228800418,10.075029416880707,-16.858249355098025],[-16.974890954503365,9.934086473220255,-15.959709791359206],[-17.85192375795488,9.911029431404488,-14.966002973406098],[-18.632648364728468,10.006252803811497,-13.894131500401453],[-19.303706360344485,10.218127292138492,-12.762435390427303],[-19.853615756445514,10.543027665147488,-11.590278277690738]]},{"id":"6\u2032","n":[-0.85065080835204,-0.2763932022500208,-0.4472135954999579],"poly":[[-16.89211377612464,5.488580476870115,-23.25],[-10.43990045547536,-14.369290238435052,-23.25],[-16.892113776124646,-23.249999999999993,-5.488580476870111],[-27.332014231600002,-8.88070976156494,5.488580476870111],[-27.3320142316,8.880709761564951,-5.488580476870111]],"hole":[[-17.586700804066552,-13.169132652845622,-10.397716095374022],[-17.99905370585225,-13.239336810356697,-9.569985711367615],[-18.441838563289192,-13.192965314872161,-8.756418023721775],[-18.90747920470347,-13.030811595536363,-7.970933401135701],[-19.388008389620516,-12.755650147444639,-7.226971703279321],[-19.875204130458535,-12.372189059263006,-6.537262321068107],[-20.360730373015606,-11.88698945652575,-5.91360637325526],[-20.836279628668283,-11.308353238958453,-5.366674786017955],[-21.293715117805178,-10.646181032671956,-4.905825710451905],[-21.725209992382087,-9.91180278770464,-4.5389444020115475],[-22.12338125546201,-9.117783919436016,-4.2723083016030134],[-22.481416086339728,-8.277710310845777,-4.110479626829785],[-22.79318840979291,-7.405955854289307,-4.056227311184618],[-23.053363714927656,-6.5174365102142895,-4.110479626829784],[-23.257490330138882,-5.627355090941946,-4.2723083016030134],[-23.402075592445744,-4.7509411363332195,-4.538944402011547],[-23.484645607923557,-3.9031903321393173,-4.9058257104519045],[-23.503787580714764,-3.0986079296609277,-5.366674786017954],[-23.459173986357747,-2.3509605568768364,-5.91360637325526],[-23.351568175821185,-1.6730406676223966,-6.537262321068105],[-23.182811314357323,-1.0764476591576535,-7.226971703279318],[-22.95579087865405,-0.5713894032642663,-7.9709334011357],[-22.674391251308204,-0.16650758672917831,-8.756418023721775],[-22.34342725796239,0.13127015031225037,-9.569985711367613],[-21.968561784303304,0.31684874821965525,-10.397716095374022],[-21.556208882517605,0.3870529057307322,-11.225446479380428],[-21.113424025080665,0.34068141024619636,-12.039014167026266],[-20.647783383666386,0.1785276909103965,-12.82449878961234],[-20.16725419874934,-0.0966337571813271,-13.568460487468723],[-19.680058457911326,-0.4800948453629602,-14.258169869679936],[-19.19453221535425,-0.9652944481002139,-14.881825817492782],[-18.718982959701574,-1.5439306656675136,-15.428757404730089],[-18.26154747056468,-2.206102871954009,-15.889606480296138],[-17.83005259598777,-2.940481116921323,-16.256487788736496],[-17.431881332907846,-3.734499985189947,-16.52312388914503],[-17.07384650203013,-4.574573593780186,-16.68495256391826],[-16.762074178576945,-5.446328050336659,-16.739204879563427],[-16.501898873442205,-6.3348473944116765,-16.68495256391826],[-16.297772258230975,-7.224928813684019,-16.523123889145033],[-16.153186995924113,-8.101342768292746,-16.2564877887365],[-16.0706169804463,-8.949093572486646,-15.889606480296141],[-16.051475007655092,-9.753675974965036,-15.428757404730092],[-16.09608860201211,-10.50132334774913,-14.881825817492786],[-16.20369441254867,-11.17924323700357,-14.25816986967994],[-16.372451274012533,-11.775836245468312,-13.568460487468727],[-16.599471709715804,-12.280894501361699,-12.824498789612347],[-16.88087133706165,-12.685776317896787,-12.039014167026274],[-17.211835330407467,-12.983554054938216,-11.225446479380436]]}],"vertices":[[-4.0876765460028765e-15,-17.76141952312989,23.25],[16.89211377612464,-5.488580476870115,23.25],[10.43990045547536,14.369290238435052,23.25],[-10.43990045547536,14.369290238435058,23.25],[-16.892113776124642,-5.4885804768701085,23.25],[4.0876765460028765e-15,28.73858047687011,-5.488580476870111],[-16.89211377612464,23.250000000000007,5.488580476870111],[16.892113776124646,23.25,5.488580476870111],[-27.3320142316,8.880709761564951,-5.488580476870111],[-27.332014231600002,-8.88070976156494,5.488580476870111],[-16.892113776124646,-23.249999999999993,-5.488580476870111],[-4.0876765460028765e-15,-28.73858047687011,5.488580476870111],[16.89211377612464,-23.250000000000007,-5.488580476870111],[27.3320142316,-8.880709761564951,5.488580476870111],[27.332014231600002,8.88070976156494,-5.488580476870111],[4.0876765460028765e-15,17.76141952312989,-23.25],[16.892113776124642,5.4885804768701085,-23.25],[10.43990045547536,-14.369290238435058,-23.25],[-10.43990045547536,-14.369290238435052,-23.25],[-16.89211377612464,5.488580476870115,-23.25]],"yaw":-1.2566370614359172};
+const SPOTS = [[11.81,76.06],[11.82,75.85],[11.83,63.94],[11.82,77.43],[11.8,76.99],[11.79,76.51],[11.91,63.49],[11.89,63.04],[11.88,62.57],[11.86,62.08],[11.99,63.36],[11.98,62.82],[11.96,62.27],[11.93,62.31],[11.92,61.73],[11.9,61.14],[11.88,60.54],[11.87,66.07],[11.85,65.41],[11.83,58.65],[11.81,58.01],[11.8,57.37],[11.78,63.18],[11.76,62.47],[11.74,61.76],[11.72,60.57],[11.7,59.87],[11.68,59.16],[11.5,60.07],[11.48,59.28],[11.46,58.46],[11.44,49.48],[11.44,49.06],[11.44,55.88],[11.44,54.96],[11.44,54.05],[11.44,47.37],[11.44,46.96],[11.44,46.54],[11.44,46.14],[11.44,45.73],[11.44,45.33],[11.44,44.93],[11.44,44.53],[11.44,44.14],[11.44,43.76],[11.44,43.37],[11.44,43.61],[11.44,42.62],[11.44,42.25],[11.44,41.88],[11.44,41.52],[11.44,39.62],[11.44,38.86],[11.44,38.1],[11.44,37.35],[11.44,36.61],[11.44,35.89],[11.44,35.16],[11.44,34.46],[11.44,33.76],[11.44,38.16],[11.44,32.39],[11.44,31.72],[11.44,31.06],[11.44,30.41],[11.5,36.3],[11.52,35.87],[11.55,35.43],[11.72,34.04],[11.75,33.58],[11.78,33.12],[11.82,32.67],[11.84,31.89],[11.87,31.45],[11.91,31.02],[11.88,27.66],[11.84,27.6],[12.07,29.79],[12.1,29.42],[12.1,29.13],[11.12,29.45],[11.03,29.54],[10.94,29.63],[11.12,29.39],[10.85,30.33],[10.56,31.26],[10.11,30.98],[10,31.13],[9.89,31.27],[12.34,26.94],[12.29,26.93],[8.49,35.47],[8.35,35.65],[8.23,35.74],[8.14,35.73],[11.24,28.18],[11.09,28.32],[10.93,28.48],[10.53,28.74],[10.39,28.85],[10.25,28.97],[10.11,29.08],[9.27,31.75],[9.3,31.45],[9.33,31.15],[8.1,32.04],[9.26,30.73],[9.23,30.6],[9.25,30.36],[8.41,30.65],[8.36,30.55],[8.31,30.43],[9.36,29.42],[9.39,29.18],[9.41,28.95],[8.16,29.73],[8.17,29.49],[8.18,29.25],[8.19,29.02],[10.58,26.92],[10.61,26.75],[8.35,28.21],[8.36,28],[8.37,27.81],[9.28,27.16],[9.29,26.99],[9.3,26.83],[9.32,26.67],[8.88,26.74],[8.89,26.58],[8.89,26.44],[9.99,25.78],[10,25.66],[10.01,25.54],[8.26,26.09],[8.26,25.96],[9.81,25.31],[9.82,25.2],[8.48,25.5],[8.48,25.38],[8.49,25.26],[9.79,24.79],[9.79,24.7],[9.79,24.61],[9.79,24.53],[8.39,24.76],[8.39,24.67],[8.4,24.58],[11,23.77],[11,23.72],[8.47,24.31],[8.47,24.24],[8.47,24.17],[8.47,24.1],[9.37,24],[9.37,23.96],[9.37,23.91],[8.92,23.92],[8.92,23.88],[8.92,23.84],[8.92,23.81],[9.99,23.62],[9.99,23.59],[8.28,23.74],[8.29,23.72],[9.82,23.55],[9.82,23.54],[9.81,23.53],[8.52,23.57],[8.52,23.57],[8.52,23.57],[9.77,23.48],[9.77,23.48],[9.77,23.49],[8.41,23.61],[8.41,23.63],[8.41,23.65],[8.41,23.68],[10.98,23.25],[10.98,23.27],[8.47,23.77],[8.47,23.81],[8.47,23.85],[8.47,23.9],[9.37,23.92],[9.37,23.97],[9.37,24.02],[8.93,24.14],[8.93,24.2],[8.93,24.27],[10.02,24.08],[10.02,24.14],[10.03,24.21],[8.29,24.65],[9.84,24.41],[9.84,24.48],[9.84,24.56],[8.5,24.95],[8.49,25.06],[8.49,25.17],[9.79,24.9],[9.78,25],[9.78,25.11],[9.77,25.21],[8.36,25.81],[8.35,25.95],[8.35,26.09],[8.34,26.23],[10.89,25.1],[10.87,25.21],[8.42,26.59],[8.42,26.75],[8.41,26.91],[9.32,26.68],[9.3,26.83],[9.29,26.99],[8.84,27.4],[8.82,27.58],[8.81,27.77],[9.84,27.26],[9.82,27.44],[9.79,27.62],[8.13,28.94],[8.11,29.16],[9.49,28.43],[9.46,28.65],[9.43,28.87],[8.25,30.1],[8.27,30.27],[8.31,30.41],[9.31,29.87],[9.28,30.13],[9.25,30.39],[9.22,30.66],[8.23,31.63],[8.29,31.73],[8.35,31.83],[9.97,30.53],[9.93,30.83],[8.09,33.5],[8.08,33.84],[8.07,34.18],[10.71,28.71],[10.87,28.53],[11.03,28.38],[10.89,28.47],[11.02,28.38],[11.14,28.3],[9.91,32.69],[11.06,29.59],[12,26.99],[10.25,30.04],[10.41,29.78],[11.57,28.75],[11.67,28.66],[11.77,28.6],[10.7,29.89],[10.79,29.79],[10.89,29.69],[10.98,29.59],[11.67,27.44],[11.84,26.87],[11.95,26.49],[10.97,29.6],[11.06,29.46],[11.13,29.33],[11.21,29.22],[11.66,33.06],[11.63,33.49],[11.59,26.51],[11.56,26.92],[11.53,27.35],[11.61,34.63],[11.58,35.07],[11.55,35.51],[11.65,35.06],[11.62,35.52],[11.6,36],[11.58,36.18],[11.55,36.67],[11.53,37.16],[11.53,33.68],[11.5,34.2],[11.47,38.56],[11.45,39],[11.44,39.42],[11.44,36.62],[11.44,37.35],[11.44,38.08],[11.44,38.83],[11.44,39.59],[11.44,40.35],[11.44,41.13],[11.44,41.91],[11.44,42.71],[11.44,43.51],[11.44,43.32],[11.44,43.7],[11.44,45.97],[11.44,46.81],[11.44,47.66],[11.44,45.25],[11.44,45.64],[11.44,46.05],[11.44,46.46],[11.45,46.93],[11.46,47.45],[11.51,48.23],[11.53,48.82],[11.55,49.43],[11.57,55.39],[11.59,56.1],[11.61,51.33],[11.63,51.97],[11.65,52.61],[11.67,53.25],[11.69,60.07],[11.71,60.79],[11.73,61.49],[11.75,62.2],[11.77,62.39],[11.79,63.08],[11.81,63.75],[11.68,66.54],[11.7,67.24],[11.72,67.94],[11.61,57.05],[11.62,57.6],[11.64,70.98],[11.66,71.64],[11.81,60.28],[11.82,60.82],[11.84,61.34],[12,63.62],[12.01,64.13],[12.03,64.61],[12.04,65.08],[12.04,66.18],[12.05,66.61],[12.06,67.03],[12.07,74.03],[12.08,74.43],[12.09,68.08],[12.1,68.4],[12.1,68.68],[12.11,68.95],[12.14,76.59],[12.14,76.81],[12.15,77.01],[12.14,76.46],[12.14,76.59],[12.14,76.68],[11.75,77.07],[11.75,77.08],[11.75,77.08],[11.9,66.24],[11.89,66.18],[11.89,80.35],[11.89,80.2],[11.88,80.03],[12,66.8],[12,66.6],[11.99,66.36],[12.12,68]];
+const MUSEUM_URL = "index.html";
+const NEXT_URL = "placement.html";
+const STONE = (() => {
+// Дані й промені — без змін із моделі «Кишеньковий Стоунхендж» (SAGA): D — 365 діб 2026 р. для Авентікума [постановка, висота Сонця, фаза, вихідна грань, вхідні грані, площа мм², межі], light(t) — світлове поле на землі.
+const P=Math.PI,T=2*P,K=T/5,{sin,cos,sqrt,atan2,hypot}=Math;
+const D=[[4,20.14,152.91,7,[10,2],220.7,[5,31.6,16.8,90.8]],[4,20.229,166.95,7,[10,2],220.7,[5.05,31.55,16.8,90.5]],[1,20.324,180.9,9,[4],73.3,[8.4,55.7,14.6,72.7]],[7,20.428,194.6,4,[9],78,[8.15,68.05,14.8,85.5]],[7,20.539,207.94,4,[9],78.9,[8.15,67.55,14.8,85.1]],[7,20.657,220.83,4,[9],79.8,[8.15,67.05,14.8,84.7]],[10,20.783,233.25,2,[7],211,[6.35,49.8,16.6,78.05]],[10,20.916,245.22,2,[7],212.1,[6.35,49.3,16.6,77.65]],[10,21.056,256.81,2,[7],213.3,[6.35,48.8,16.6,77.2]],[10,21.204,268.08,2,[7],214.5,[6.35,48.25,16.6,76.75]],[8,21.358,279.12,5,[10],264.2,[5.6,48.25,17.5,79.1]],[8,21.52,290.01,5,[10],265.7,[5.6,47.65,17.5,78.65]],[8,21.689,300.84,5,[10],267.3,[5.6,47.1,17.5,78.1]],[11,21.864,311.68,3,[8],84.3,[7.95,54.05,15.35,70.9]],[11,22.047,322.59,3,[8],86,[7.9,53.35,15.35,70.4]],[11,22.236,333.61,3,[8],87.7,[7.85,52.65,15.35,69.9]],[11,22.432,344.77,3,[8],89.5,[7.85,51.95,15.35,69.45]],[9,22.634,356.11,1,[11],215.8,[5.9,51.85,17.1,79.2]],[9,22.843,7.62,1,[11],217.9,[5.9,51.15,17.1,78.6]],[3,23.058,19.32,11,[1],216.5,[6.05,45.2,16.95,72.7]],[3,23.28,31.2,11,[1],218.5,[6.05,44.5,16.95,72.15]],[3,23.507,43.29,11,[1],220.4,[6.05,43.8,16.9,71.55]],[2,23.741,55.57,10,[5],289.1,[5.2,46.6,17.6,78.75]],[2,23.981,68.08,10,[5],290.9,[5.2,45.85,17.6,78.1]],[2,24.226,80.81,10,[5],292.8,[5.2,45.1,17.6,77.45]],[5,24.477,93.78,8,[3],109,[7.45,50.3,15.5,69.85]],[5,24.734,106.97,8,[3],111,[7.4,49.5,15.5,69.25]],[5,24.997,120.36,8,[3],113,[7.4,48.65,15.5,68.65]],[4,25.264,133.88,7,[2],242,[6.1,44.4,16.75,75.3]],[4,25.537,147.44,7,[2],242.2,[6.1,43.65,16.75,74.65]],[4,25.816,160.95,7,[2],242.1,[6.1,42.85,16.7,73.9]],[1,26.099,174.3,9,[4],88.7,[8.35,39.65,14.55,59.45]],[1,26.387,187.38,9,[4],87.8,[8.35,39.3,14.55,58.95]],[7,26.68,200.13,4,[9],93.9,[8.1,45.75,14.7,66.1]],[7,26.978,212.51,4,[9],92.9,[8.1,44.95,14.7,65.1]],[7,27.281,224.51,4,[9],91.9,[8.15,44.15,14.7,64.1]],[10,27.588,236.16,2,[7],221.4,[6.35,32.9,16.55,62.05]],[10,27.899,247.51,2,[7],219.2,[6.35,32.6,16.55,61.5]],[10,28.215,258.62,2,[7],217,[6.35,32.35,16.55,60.95]],[10,28.535,269.57,2,[7],214.8,[6.35,32.05,16.55,60.4]],[8,28.859,280.43,5,[10],288.7,[5.5,29.7,17.4,62]],[8,29.187,291.3,5,[10],285.8,[5.5,29.45,17.4,61.45]],[8,29.519,302.24,5,[10],282.9,[5.5,29.2,17.4,60.9]],[11,29.855,313.31,3,[8],118.9,[7.65,34,15.3,55.2]],[11,30.194,324.58,3,[8],117.6,[7.65,33.7,15.3,54.7]],[11,30.537,336.09,3,[8],116.5,[7.65,33.4,15.3,54.25]],[11,30.884,347.85,3,[8],115.3,[7.65,33.15,15.25,53.75]],[9,31.233,359.87,1,[11],232.6,[5.8,29.5,17,57.9]],[3,31.586,12.15,11,[1],221.4,[6.05,29,16.85,56.4]],[3,31.941,24.67,11,[1],219.1,[6.05,28.75,16.85,55.9]],[3,32.3,37.39,11,[1],216.8,[6.05,28.55,16.85,55.4]],[3,32.661,50.29,11,[1],214.6,[6.05,28.3,16.85,54.9]],[2,33.025,63.31,10,[5],263.9,[5.3,25.1,17.5,54.35]],[2,33.392,76.43,10,[5],261.1,[5.3,24.5,17.5,53.4]],[2,33.761,89.61,10,[5],258.3,[5.3,23.85,17.5,52.5]],[5,34.132,102.81,8,[3],110.2,[7.45,27.75,15.4,47.05]],[5,34.506,115.99,8,[3],109,[7.45,27.1,15.4,46.25]],[4,34.881,129.11,7,[2],185.2,[6.2,23.9,16.65,48.05]],[4,35.259,142.12,7,[2],183.2,[6.2,23.3,16.65,47.2]],[4,35.638,154.98,7,[2],181.3,[6.2,22.7,16.65,46.35]],[4,36.019,167.63,7,[2],179.4,[6.2,22.15,16.65,45.5]],[1,36.402,180.05,9,[4],64.8,[8.4,30.9,14.5,45.5]],[7,36.787,192.2,4,[9],68,[8.2,24.95,14.65,39.9]],[7,37.173,204.07,4,[9],67.2,[8.2,24.35,14.6,39.15]],[7,37.56,215.67,4,[9],66.5,[8.2,23.8,14.6,38.4]],[7,37.948,227.03,4,[9],65.7,[8.2,23.2,14.6,37.7]],[10,38.338,238.17,2,[7],158.1,[6.4,26,16.5,46.75]],[10,38.729,249.15,2,[7],154,[6.4,25.8,16.5,45.95]],[10,39.12,260.05,2,[7],149.7,[6.4,25.65,16.5,45.15]],[8,39.513,270.93,5,[10],179.1,[5.55,23.85,17.4,44.05]],[8,39.906,281.88,5,[10],172.8,[5.55,23.7,17.4,43.25]],[8,40.3,292.96,5,[10],166.5,[5.55,23.55,17.4,42.5]],[8,40.695,304.26,5,[10],160.3,[5.55,23.4,17.35,41.75]],[11,41.09,315.84,3,[8],49,[7.9,27,15.25,36.7]],[11,41.485,327.75,3,[8],45.6,[8,26.85,15.25,36]],[11,41.88,340.01,3,[8],42.3,[8.1,26.65,15.25,35.35]],[9,42.276,352.63,1,[11,6],106,[6.15,20.7,16.95,47.25]],[9,42.672,5.58,1,[11,6],102.8,[5.8,20.6,16.95,46.9]],[3,43.067,18.79,11,[0,1],92.1,[6.5,23.45,16.85,43.2]],[3,43.462,32.18,11,[0,1],88.2,[6.6,23.3,16.85,43.1]],[3,43.857,45.67,11,[0,1],84.9,[6.7,23.15,16.85,42.85]],[2,44.252,59.15,10,[0,5],147.5,[3.9,18.7,17.45,46.9]],[2,44.646,72.55,10,[0,5],145.6,[3.85,18.6,17.45,46.5]],[2,45.039,85.8,10,[0,5],143.7,[3.75,18.5,17.45,46.15]],[5,45.431,98.87,8,[0,3],27.2,[6.45,22.3,15,41.85]],[5,45.823,111.73,8,[0,3],26.9,[6.35,22.15,14.95,41.55]],[5,46.214,124.37,8,[0,3],26.8,[6.25,22.05,14.9,41.25]],[4,46.603,136.81,7,[0,2],125.1,[3.45,17.8,16.6,45.1]],[4,46.992,149.04,7,[0,2],124.4,[3.4,17.7,16.6,44.75]],[4,47.379,161.07,7,[0,2],123.8,[3.4,17.6,16.6,44.45]],[1,47.765,172.9,9,[0,4],8.8,[9.1,25.4,14.35,36.05]],[1,48.15,184.53,9,[0,4],7.8,[8.85,25.25,14.3,35.9]],[7,48.533,195.97,4,[9,6],43.4,[4.7,19.25,14.3,41.55]],[7,48.915,207.23,4,[9,6],44.3,[4.7,19.15,14.2,41.25]],[7,49.295,218.33,4,[9,6],45.4,[4.7,19.05,14.1,40.95]],[7,49.673,229.32,4,[9,6],46.6,[4.7,18.95,14,40.7]],[10,50.049,240.22,2,[7,6],51.8,[6.4,21.6,16.4,37.65]],[10,50.424,251.1,2,[7,6],50.5,[6.4,21.45,16.35,37.4]],[10,50.796,262.04,2,[7,6],49.3,[6.4,21.35,16.35,37.15]],[8,51.166,273.1,5,[10,6],71.9,[5.55,20,17,38.2]],[8,51.535,284.38,5,[10,6],70.7,[5.55,19.9,16.95,37.95]],[8,51.9,295.94,5,[10,6],69.6,[5.55,19.8,16.9,37.7]],[8,52.264,307.87,5,[10,6],68.6,[5.55,19.7,16.85,37.45]],[11,52.624,320.22,3,[6],13.4,[7.7,28.25,11.85,34.2]],[11,52.983,333.01,3,[6],14.5,[7.7,27.8,11.95,34]],[11,53.338,346.22,3,[6],15.6,[7.7,27.4,12.05,33.8]],[9,53.691,359.81,1,[11,6],74,[4.35,17.65,15.5,38.25]],[3,54.041,13.64,11,[0,1],53.5,[6.1,19.95,15.25,35.6]],[3,54.387,27.6,11,[0,1],53.8,[6.1,19.9,14.95,35.4]],[3,54.731,41.53,11,[0,1],54.5,[6.1,19.9,14.2,35.15]],[2,55.071,55.28,10,[0,5],116.6,[3.65,16.2,16.2,38.5]],[2,55.409,68.77,10,[0,5],116.2,[3.65,16.1,16.1,38.3]],[2,55.742,81.93,10,[0,5],115.8,[3.65,16.05,15.95,38.05]],[5,56.073,94.75,8,[0],60.9,[6.05,22.5,13.45,34.6]],[5,56.399,107.24,8,[0],61.7,[6.05,22.2,13.45,34.4]],[5,56.722,119.43,8,[0],62.4,[6.05,21.9,13.45,34.25]],[4,57.041,131.37,7,[0],120.7,[3.45,20.25,13.4,37.45]],[4,57.357,143.09,7,[0],121.3,[3.45,19.95,13.4,37.3]],[4,57.668,154.63,7,[0],121.9,[3.45,19.65,13.4,37.1]],[4,57.976,166.01,7,[0],122.3,[3.45,19.4,13.4,36.9]],[1,58.279,177.25,9,[0],23.2,[8.45,22.7,13.25,30.15]],[1,58.578,188.38,9,[0],23.5,[8.45,22.5,13.3,30]],[7,58.873,199.4,4,[6],79.2,[4.7,20.1,12.35,34.75]],[7,59.164,210.35,4,[6],79.5,[4.7,19.85,12.35,34.55]],[7,59.45,221.25,4,[6],79.7,[4.7,19.65,12.35,34.4]],[10,59.732,232.14,2,[6],48.6,[6.4,20.65,12.5,31.95]],[10,60.009,243.08,2,[6],48.7,[6.4,20.5,12.5,31.8]],[10,60.281,254.13,2,[6],48.7,[6.4,20.35,12.5,31.65]],[10,60.549,265.38,2,[6],48.8,[6.4,20.2,12.5,31.55]],[8,60.812,276.9,5,[6],66.5,[5.55,19.4,12.75,32.45]],[8,61.07,288.78,5,[6],66.5,[5.55,19.2,12.75,32.3]],[8,61.323,301.09,5,[6],66.4,[5.55,19.1,12.75,32.2]],[11,61.57,313.88,3,[6],30.4,[7.7,20.8,12.75,29.45]],[11,61.813,327.15,3,[6],30.4,[7.7,20.7,12.75,29.35]],[11,62.051,340.87,3,[6],30.5,[7.7,20.6,12.75,29.25]],[9,62.283,354.94,1,[6],86.6,[4.35,17.9,12.5,33.15]],[9,62.509,9.19,1,[6],86.3,[4.35,17.75,12.5,33.05]],[3,62.73,23.45,11,[0],61.8,[6.1,18.4,13.45,30.85]],[3,62.946,37.55,11,[0],61.5,[6.1,18.3,13.45,30.7]],[2,63.156,51.32,10,[0],115.7,[3.65,16.1,13.45,33.7]],[2,63.36,64.7,10,[0],115.3,[3.65,16,13.45,33.55]],[2,63.558,77.64,10,[0],114.8,[3.65,15.9,13.45,33.45]],[5,63.751,90.15,8,[0],62.9,[6.05,17.8,13.5,30.5]],[5,63.937,102.28,8,[0],62.5,[6.05,17.75,13.5,30.4]],[5,64.118,114.09,8,[0],62.2,[6.05,17.7,13.5,30.35]],[5,64.293,125.65,8,[0],61.9,[6.05,17.65,13.5,30.25]],[4,64.461,137,7,[0],116.2,[3.45,15.4,13.45,33.2]],[4,64.623,148.2,7,[0],115.6,[3.45,15.3,13.45,33.1]],[4,64.779,159.29,7,[0],115.1,[3.45,15.25,13.45,33]],[1,64.929,170.29,9,[0],21.9,[8.45,19.95,13.45,27.05]],[1,65.073,181.25,9,[0],21.8,[8.45,19.9,13.45,27]],[7,65.21,192.17,4,[6],72.3,[4.7,16.6,12.35,31.3]],[7,65.341,203.08,4,[6],72,[4.7,16.55,12.35,31.25]],[7,65.465,214.01,4,[6],71.6,[4.7,16.55,12.35,31.15]],[7,65.583,225,4,[6],71.2,[4.7,16.5,12.35,31.1]],[10,65.694,236.1,2,[6],42.2,[6.45,18,12.5,29]],[10,65.799,247.38,2,[6],42,[6.45,17.95,12.5,28.95]],[10,65.897,258.91,2,[6],41.7,[6.45,17.95,12.5,28.95]],[8,65.988,270.75,5,[6],57.6,[5.55,17.05,12.75,29.85]],[8,66.073,283,5,[6],57.3,[5.55,17.05,12.75,29.85]],[8,66.151,295.69,5,[6],57.1,[5.55,17,12.75,29.8]],[8,66.222,308.86,5,[6],56.8,[5.55,17,12.75,29.75]],[11,66.286,322.5,3,[6],27.1,[7.7,19,12.75,27.3]],[11,66.344,336.53,3,[6],27,[7.7,19,12.75,27.3]],[9,66.395,350.81,1,[6],76.5,[4.35,16.05,12.5,30.95]],[9,66.438,5.16,1,[6],76.4,[4.35,16.05,12.5,30.95]],[3,66.475,19.4,11,[0],54.2,[6.1,17.15,13.45,29.05]],[3,66.505,33.36,11,[0],54.1,[6.1,17.15,13.45,29]],[3,66.529,46.93,11,[0],54,[6.1,17.15,13.45,29]],[2,66.545,60.03,10,[0],103.7,[3.65,14.75,13.5,31.8]],[2,66.554,72.66,10,[0],103.7,[3.65,14.75,13.5,31.8]],[2,66.557,84.85,10,[0],103.7,[3.65,14.75,13.5,31.8]],[5,66.553,96.68,8,[0],56.5,[6.05,16.95,13.5,29.15]],[5,66.541,108.19,8,[0],56.5,[6.05,16.95,13.5,29.15]],[5,66.523,119.47,8,[0],56.6,[6.05,16.95,13.5,29.2]],[4,66.498,130.58,7,[0],107.9,[3.45,14.65,13.45,32]],[4,66.466,141.58,7,[0],108,[3.45,14.65,13.45,32.05]],[4,66.428,152.52,7,[0],108.2,[3.45,14.65,13.45,32.05]],[4,66.382,163.44,7,[0],108.4,[3.45,14.7,13.45,32.1]],[1,66.33,174.36,9,[0],19.8,[8.45,19.55,13.45,26.45]],[1,66.271,185.33,9,[0],19.9,[8.45,19.6,13.45,26.5]],[7,66.205,196.35,4,[6],69.1,[4.7,16.25,12.35,30.75]],[7,66.132,207.47,4,[6],69.4,[4.7,16.3,12.35,30.8]],[7,66.053,218.71,4,[6],69.7,[4.7,16.3,12.35,30.85]],[7,65.967,230.12,4,[6],69.9,[4.7,16.35,12.35,30.9]],[10,65.875,241.75,2,[6],41.8,[6.45,17.95,12.5,28.95]],[10,65.776,253.66,2,[6],42,[6.45,18,12.5,29]],[10,65.67,265.91,2,[6],42.3,[6.45,18,12.5,29.05]],[8,65.558,278.53,5,[6],58.9,[5.55,17.2,12.75,30.05]],[8,65.439,291.56,5,[6],59.3,[5.55,17.25,12.75,30.15]],[8,65.314,304.99,5,[6],59.6,[5.55,17.3,12.75,30.2]],[11,65.183,318.78,3,[6],28.6,[7.7,19.35,12.75,27.8]],[11,65.045,332.83,3,[6],28.7,[7.7,19.4,12.75,27.85]],[11,64.901,346.99,3,[6],28.9,[7.7,19.45,12.75,27.95]],[9,64.75,1.11,1,[6],81.8,[4.35,16.7,12.5,31.85]],[3,64.594,15.03,11,[0],58.6,[6.1,17.7,13.45,29.9]],[3,64.431,28.62,11,[0],59,[6.1,17.75,13.45,30]],[3,64.263,41.8,11,[0],59.3,[6.1,17.85,13.45,30.1]],[2,64.088,54.53,10,[0],113.2,[3.65,15.65,13.45,33.2]],[2,63.908,66.82,10,[0],113.8,[3.65,15.75,13.45,33.25]],[2,63.721,78.71,10,[0],114.3,[3.65,15.85,13.45,33.35]],[5,63.529,90.26,8,[0],63.2,[6.05,17.9,13.5,30.6]],[5,63.332,101.54,8,[0],63.5,[6.05,18,13.5,30.7]],[5,63.128,112.64,8,[0],63.9,[6.05,18.05,13.5,30.8]],[5,62.919,123.61,8,[0],64.1,[6.05,18.15,13.5,30.9]],[4,62.705,134.53,7,[0],121.1,[3.45,16.2,13.45,34.15]],[4,62.485,145.44,7,[0],121.5,[3.45,16.3,13.45,34.25]],[4,62.26,156.4,7,[0],121.9,[3.45,16.45,13.45,34.4]],[4,62.03,167.45,7,[0],122.3,[3.45,16.55,13.45,34.5]],[1,61.795,178.62,9,[0],24.8,[8.45,21,13.4,28.45]],[1,61.554,189.92,9,[0],24.8,[8.45,21.1,13.4,28.55]],[7,61.309,201.39,4,[6],79.6,[4.7,18.45,12.35,33.35]],[7,61.058,213.06,4,[6],79.8,[4.7,18.6,12.35,33.5]],[7,60.803,224.93,4,[6],79.9,[4.7,18.75,12.35,33.65]],[10,60.543,237.04,2,[6],48.8,[6.4,20.2,12.5,31.55]],[10,60.278,249.42,2,[6],48.7,[6.4,20.35,12.5,31.65]],[10,60.008,262.08,2,[6],48.7,[6.4,20.5,12.5,31.8]],[8,59.734,275.04,5,[6],66.3,[5.55,20.05,12.75,33.05]],[8,59.455,288.28,5,[6],66.1,[5.55,20.25,12.75,33.2]],[8,59.172,301.77,5,[6],65.9,[5.55,20.45,12.75,33.35]],[11,58.885,315.45,3,[6],28.3,[7.7,22.4,12.75,30.8]],[11,58.593,329.23,3,[6],27.9,[7.7,22.6,12.75,30.95]],[11,58.297,342.99,3,[6],27.4,[7.7,22.8,12.7,31.1]],[9,57.997,356.63,1,[6],85.2,[4.35,20.85,12.5,35.55]],[9,57.694,10.02,1,[6],84.6,[4.35,21.1,12.5,35.75]],[3,57.386,23.1,11,[0],61.3,[6.1,21.5,13.45,33.65]],[3,57.075,35.8,11,[0],60.8,[6.1,21.75,13.45,33.8]],[3,56.76,48.11,11,[0],60.2,[6.1,22,13.45,34]],[2,56.441,60.04,10,[0,5],115.4,[3.65,15.9,15.35,37.6]],[2,56.119,71.64,10,[0,5],115.5,[3.65,15.95,15.7,37.8]],[2,55.793,82.95,10,[0,5],115.8,[3.65,16.05,15.95,38.05]],[5,55.464,94.06,8,[0],59.2,[6.05,23.05,13.45,34.95]],[5,55.132,105.03,8,[0],58.2,[6.05,23.35,13.45,35.15]],[5,54.797,115.94,8,[0],57,[6.05,23.7,13.45,35.35]],[5,54.459,126.86,8,[0],55.8,[6.05,24.05,13.45,35.55]],[4,54.118,137.86,7,[0,2],116.6,[3.45,16.15,15.7,39.4]],[4,53.774,148.99,7,[0,2],116.7,[3.45,16.2,15.8,39.6]],[4,53.427,160.3,7,[0,2],116.8,[3.45,16.25,15.9,39.85]],[1,53.077,171.82,9,[0],13.2,[8.4,27.05,12.35,32.9]],[1,52.725,183.57,9,[0],12.3,[8.4,27.45,12.3,33.1]],[7,52.371,195.57,4,[6],59.6,[4.7,26.55,12.35,38.8]],[7,52.013,207.81,4,[6],57.8,[4.7,27,12.35,39.05]],[7,51.654,220.27,4,[6],56,[4.7,27.45,12.35,39.25]],[10,51.292,232.95,2,[7,6],47.9,[6.4,21.2,16.25,36.85]],[10,50.928,245.82,2,[7,6],48.9,[6.4,21.3,16.3,37.1]],[10,50.562,258.85,2,[7,6],50.1,[6.4,21.45,16.35,37.3]],[8,50.193,272.02,5,[10,6],75.3,[5.55,20.25,17.1,38.85]],[8,49.823,285.28,5,[10,6],76.8,[5.55,20.4,17.15,39.1]],[8,49.451,298.61,5,[10,6],78.3,[5.55,20.5,17.15,39.4]],[11,49.077,311.96,3,[8,6],4,[7.95,23.8,14.03,36.43]],[11,48.702,325.25,3,[8,6],4.2,[8.05,23.9,14.2,36.65]],[11,48.325,338.44,3,[8,6],4.6,[8.25,24.05,14.35,36.9]],[9,47.946,351.46,1,[11,6],78.4,[4.35,19.05,16.7,42.35]],[9,47.566,4.25,1,[11,6],79.3,[4.35,19.15,16.7,42.65]],[3,47.185,16.75,11,[0,1],65.2,[6.15,22,16.7,40.2]],[3,46.803,28.95,11,[0,1],66.8,[6.2,22.1,16.75,40.5]],[3,46.419,40.83,11,[0,1],68.6,[6.25,22.25,16.75,40.8]],[2,46.035,52.41,10,[0,5],139.4,[3.65,18.25,17.45,45.3]],[2,45.649,63.72,10,[0,5],141,[3.7,18.3,17.45,45.6]],[2,45.263,74.82,10,[0,5],142.7,[3.75,18.4,17.45,45.95]],[2,44.876,85.78,10,[0,5],144.4,[3.8,18.5,17.45,46.3]],[5,44.489,96.67,8,[0,3],28.7,[6.85,22.6,15.15,42.6]],[5,44.101,107.57,8,[0,3],29.7,[7.05,22.75,15.15,42.95]],[5,43.712,118.56,8,[0,3],30.9,[7.35,22.9,15.2,43.25]],[4,43.324,129.73,7,[0,2],134.1,[3.9,18.65,16.6,48.05]],[4,42.935,141.13,7,[0,2],135.6,[4,18.75,16.6,48.45]],[4,42.546,152.82,7,[0,2],137.2,[4.1,18.85,16.6,48.8]],[4,42.157,164.83,7,[0,2],138.8,[4.25,18.95,16.6,49.2]],[1,41.767,177.16,9,[4],44.1,[8.4,28,14.5,37.9]],[1,41.378,189.81,9,[4],46.6,[8.4,28.2,14.5,38.55]],[7,40.99,202.72,4,[9],50.1,[8.25,21.55,14.6,32.35]],[7,40.601,215.83,4,[9],52.7,[8.25,21.65,14.6,33]],[7,40.213,229.07,4,[9],55.2,[8.25,21.8,14.6,33.65]],[10,39.825,242.36,2,[7],141.5,[6.4,25.3,16.5,43.75]],[10,39.438,255.64,2,[7],146,[6.4,25.5,16.5,44.5]],[10,39.051,268.86,2,[7],150.5,[6.4,25.65,16.5,45.3]],[8,38.666,281.99,5,[10],192.8,[5.55,24.2,17.4,45.75]],[8,38.281,295,5,[10],199,[5.55,24.4,17.4,46.5]],[8,37.897,307.87,5,[10],205.1,[5.55,24.55,17.4,47.35]],[11,37.514,320.6,3,[8],82.2,[7.65,28.8,15.25,43.45]],[11,37.132,333.17,3,[8],85.8,[7.65,29,15.25,44.2]],[11,36.752,345.55,3,[8],89.4,[7.65,29.2,15.25,45]],[9,36.373,357.73,1,[11],187.7,[5.85,22.85,16.95,45.45]],[9,35.995,9.68,1,[11],193.2,[5.85,23,16.95,46.25]],[3,35.62,21.39,11,[1],194.4,[6.05,26.65,16.85,50.65]],[3,35.245,32.85,11,[1],198.4,[6.05,26.85,16.85,51.4]],[3,34.873,44.1,11,[1],201.6,[6.05,27.05,16.85,52.05]],[2,34.503,55.15,10,[5],253,[5.3,22.7,17.5,50.7]],[2,34.134,66.07,10,[5],255.6,[5.3,23.25,17.5,51.6]],[2,33.768,76.91,10,[5],258.3,[5.3,23.85,17.5,52.5]],[2,33.404,87.76,10,[5],261,[5.3,24.45,17.5,53.4]],[5,33.043,98.71,8,[3],113.9,[7.45,29.65,15.4,49.6]],[5,32.684,109.84,8,[3],115.1,[7.45,30.35,15.4,50.5]],[5,32.327,121.23,8,[3],116.4,[7.45,31,15.4,51.35]],[4,31.974,132.97,7,[2],201.6,[6.15,28.85,16.65,55.15]],[4,31.623,145.11,7,[2],203.8,[6.15,29.5,16.65,56.05]],[4,31.275,157.67,7,[2],206,[6.15,30.2,16.65,57]],[1,30.93,170.64,9,[4],76,[8.35,34.85,14.55,51.95]],[1,30.588,183.95,9,[4],76.8,[8.35,35.1,14.55,52.4]],[7,30.249,197.52,4,[9],83.1,[8.15,36.95,14.65,55.1]],[7,29.914,211.22,4,[9],84,[8.15,37.7,14.7,56.05]],[7,29.582,224.92,4,[9],84.9,[8.15,38.45,14.7,57]],[10,29.253,238.5,2,[7],210,[6.35,31.45,16.55,59.2]],[10,28.928,251.89,2,[7],212.2,[6.35,31.75,16.55,59.75]],[10,28.607,265.02,2,[7],214.3,[6.35,32,16.55,60.3]],[8,28.29,277.9,5,[10],293.9,[5.5,30.1,17.45,63]],[8,27.977,290.53,5,[10],296.5,[5.5,30.4,17.45,63.6]],[8,27.667,302.92,5,[10],297.9,[5.5,30.8,17.45,64.15]],[11,27.362,315.11,3,[8],123.2,[7.6,37.45,15.3,59.2]],[11,27.062,327.1,3,[8],122.1,[7.6,38.15,15.3,59.75]],[11,26.766,338.91,3,[8],120.9,[7.6,38.9,15.3,60.25]],[9,26.474,350.55,1,[11],246.3,[5.75,40.2,17.05,69.7]],[9,26.187,2,1,[11],244.6,[5.75,40.95,17.05,70.3]],[3,25.905,13.28,11,[1],238.1,[6,37.05,16.9,66.2]],[3,25.628,24.4,11,[1],236.4,[6,37.8,16.9,66.75]],[3,25.355,35.37,11,[1],234.7,[6,38.5,16.9,67.35]],[3,25.088,46.22,11,[1],232.9,[6,39.2,16.9,67.9]],[2,24.827,57.02,10,[5],296.8,[5.2,43.3,17.6,75.9]],[2,24.57,67.82,10,[5],295.1,[5.2,44.05,17.6,76.55]],[2,24.319,78.7,10,[5],293.4,[5.2,44.8,17.6,77.2]],[2,24.074,89.76,10,[5],291.6,[5.2,45.55,17.6,77.85]],[5,23.834,101.08,8,[3],103.7,[7.5,52.4,15.5,71.35]],[5,23.6,112.75,8,[3],101.8,[7.55,53.2,15.5,71.95]],[5,23.372,124.86,8,[3],99.8,[7.55,54,15.5,72.5]],[4,23.15,137.44,7,[2],234.3,[6.05,51.05,16.75,80.9]],[4,22.934,150.51,7,[2],233,[6.05,51.8,16.75,81.55]],[4,22.724,164.04,7,[2],231.6,[6.05,52.55,16.75,82.15]],[1,22.521,177.91,9,[4],87.4,[8.35,47.6,14.6,66.9]],[1,22.323,191.98,9,[4],86.5,[8.35,48.25,14.6,67.4]],[7,22.133,206.09,4,[9],90,[8.05,60.8,14.8,80]],[7,21.948,220.06,4,[9],88.9,[8.05,61.55,14.8,80.55]],[10,21.771,233.76,2,[7],218.9,[6.35,46.25,16.6,75.15]],[10,21.6,247.12,2,[7],217.6,[6.35,46.85,16.6,75.6]],[10,21.436,260.1,2,[7],216.3,[6.35,47.45,16.6,76.1]],[8,21.278,272.7,5,[10],263.4,[5.6,48.55,17.5,79.35]],[8,21.128,284.97,5,[10],262,[5.65,49.05,17.5,79.8]],[8,20.985,296.95,5,[10],260.6,[5.65,49.6,17.5,80.25]],[8,20.849,308.67,5,[10],259.2,[5.7,50.1,17.5,80.7]],[11,20.72,320.2,3,[8],73.4,[8.2,58.5,15.35,74.05]],[11,20.598,331.55,3,[8],72.3,[8.2,59,15.35,74.4]],[11,20.484,342.76,3,[8],71.1,[8.25,59.5,15.35,74.75]],[9,20.377,353.83,1,[11],192.2,[6.25,60.6,17.15,86.35]],[9,20.277,4.8,1,[11],191,[6.3,61.05,17.15,86.7]],[3,20.186,15.68,11,[1],187.2,[6.45,55.6,16.95,81.05]],[3,20.101,26.48,11,[1],186.2,[6.45,55.95,16.95,81.35]],[3,20.024,37.26,11,[1],185.3,[6.45,56.25,16.95,81.6]],[3,19.955,48.06,11,[1],184.5,[6.45,56.55,16.95,81.85]],[2,19.894,58.94,10,[5],253.1,[5.7,60.9,17.7,91.15]],[2,19.84,69.96,10,[5],252.5,[5.7,61.15,17.7,91.4]],[2,19.794,81.23,10,[5],252,[5.7,61.35,17.7,91.55]],[5,19.756,92.81,8,[3],65.3,[8.35,68.75,15.45,83.25]],[5,19.725,104.79,8,[3],65,[8.4,68.9,15.45,83.35]],[5,19.703,117.25,8,[3],64.8,[8.4,69,15.45,83.4]],[4,19.688,130.2,7,[10,2],220.9,[4.7,32.05,16.85,92.55]],[4,19.681,143.65,7,[10,2],220.9,[4.7,32.1,16.85,92.6]],[4,19.682,157.52,7,[10,2],220.9,[4.7,32.1,16.85,92.6]],[1,19.69,171.69,9,[4],68.2,[8.5,58.35,14.6,74.6]],[1,19.707,185.99,9,[4],68.4,[8.5,58.3,14.6,74.55]],[7,19.731,200.23,4,[9],72.2,[8.3,71.4,14.85,88]],[7,19.764,214.24,4,[9],72.5,[8.25,71.2,14.85,87.9]],[7,19.804,227.9,4,[9],72.8,[8.25,71,14.85,87.75]],[10,19.851,241.13,2,[7],202.4,[6.45,53.4,16.65,81.05]],[10,19.907,253.91,2,[7],202.9,[6.45,53.2,16.65,80.85]],[10,19.97,266.26,2,[7],203.5,[6.45,52.95,16.65,80.65]],[8,20.041,278.23,5,[10],250.9,[5.8,53.2,17.5,83.4]]],M=[["1",13.23,13.31],["2",9.155,9.155],["3",6.7,6.7],["4",5.215,5.215],["5",8.69,8.925],["6",7.72,7.72],["1′",12.08,12.54],["2′",10.2,10.415],["3′",7.135,7.34],["4′",4.34,4.34],["5′",9.95,10.215],["6′",7.09,7.09]],
+dates=[102,171,248,354],names=['Весна','Літо','Осінь','Зима'],order=[3,2,5,4,1,7,10,8,11,9],
+dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(a,k)=>a.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],unit=a=>mul(a,1/hypot(...a)),
+Y=([x,y,z],a)=>[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)],Z=([x,y,z],a)=>[x*cos(a)+y*sin(a),y*cos(a)-x*sin(a),z],
+norm=M.map((_,i)=>mul(i%6?unit([2*sin((1-i%6)*K),2*cos((1-i%6)*K),1]):[0,0,1],i<6?1:-1)),
+N=i=>M[i][0],angle=i=>{let [x,y]=Y(norm[i],i>5?P:0);return -atan2(x,y)},wrap=x=>atan2(sin(x),cos(x)),rot=(v,i)=>Z(Y(v,i>5?P:0),angle(i)),
+verts=[],faces=norm.map(()=>[]);
+for(let i=0;i<12;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){
+let a=norm[i],b=norm[j],d=norm[k];if(Math.min(dot(a,b),dot(a,d),dot(b,d))<.44)continue;
+let v=add(a,add(b,d));v=mul(v,23.25/dot(a,v));verts.push(v);for(let h of [i,j,k])faces[h].push(v)}
+function basis(n){let u=hypot(n[0],n[1])<.001?[1,0,0]:unit([n[1],-n[0],0]);return [u,cross(u,n)]}
+faces.forEach((f,i)=>{let [u,v]=basis(norm[i]),a=p=>atan2(dot(p,v),dot(p,u));f.sort((p,q)=>a(p)-a(q))})
+
+const cache=new Map()
+function light(t){
+if(cache.has(t))return cache.get(t)
+let [id,alt,,out,ins,area,bounds]=D[t],a=alt*P/180,pts=[]
+if(!area||!ins.length)return []
+let [x0,y0,x1,y1]=bounds,step=.13
+for(let k=0;k<16;k++){
+let r=.00465*sqrt((k+.5)/16),b=k*2.39996,L=[r*cos(b),-cos(a+r*sin(b)),sin(a+r*sin(b))]
+function gate(i){
+let n=rot(norm[i],id),[u,v]=basis(n),m=dot(n,L),du=dot(u,L)/M[i][1],dv=dot(v,L)/M[i][2],U=mul(u,1/M[i][1]),V=mul(v,1/M[i][2])
+return (x,y)=>{let h=(23.25+26.25*n[2]-x*n[0]-y*n[1])/m,s=x*U[0]+y*U[1]-26.25*U[2]+h*du,q=x*V[0]+y*V[1]-26.25*V[2]+h*dv;return h>0&&s*s+q*q<=1&&(s-3*du/m)**2+(q-3*dv/m)**2<=1}}
+let A=gate(out),B=ins.map(gate),j=0
+for(let y=y0;y<=y1;y+=step)for(let x=x0;x<=x1;x+=step){if(!k)pts.push([x,y,0]);if(A(x,y)&&B.some(f=>f(x,y)))pts[j][2]++;j++}}
+pts=pts.filter(p=>p[2]>=2);cache.set(t,pts);return pts}
+
+
+return {D, M, light, N};
+})();
+// SAGA · спільний малюнок бронзи для зал музею.
+// Геометрія: модель додекаедра Авентікума (грані за Дювалем), та сама, що в залах «Одна лука» і «Правило постановки».
+// Світ: y — північ, z — угору. Глядач стоїть з півночі (з тіньового боку, як оператор) і дивиться на південь.
+// Вісь x (схід) малюється ліворуч, бо глядач дивиться на південь: вікно зчитування за всіх 10 постановок LUNAR-10 стоїть унизу ліворуч.
+const QT = {
+  axis(ax, a) { const s = Math.sin(a / 2), l = Math.hypot(...ax); return [Math.cos(a / 2), ax[0] / l * s, ax[1] / l * s, ax[2] / l * s]; },
+  mul(a, b) {
+    return [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+      a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
+  },
+  rot(q, v) {
+    const [w, x, y, z] = q, [a, b, c] = v;
+    const ix = w * a + y * c - z * b, iy = w * b + z * a - x * c, iz = w * c + x * b - y * a, iw = -x * a - y * b - z * c;
+    return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+  },
+  norm(q) { const l = Math.hypot(...q); return q.map((x) => x / l); },
+  slerp(a, b, t) {
+    let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    if (d < 0) { b = b.map((x) => -x); d = -d; }
+    if (d > 0.9995) return QT.norm(a.map((x, i) => x + (b[i] - x) * t));
+    const th = Math.acos(d), s = Math.sin(th);
+    return a.map((x, i) => (Math.sin((1 - t) * th) * x + Math.sin(t * th) * b[i]) / s);
+  }
+};
+const FACE = {};
+GEOM.faces.forEach((f) => { FACE[f.id] = f; });
+const HC = {};
+GEOM.faces.forEach((f) => { HC[f.id] = holeC(f); });
+const AXIAL = {"1": 1, "1′": 1};
+// LUNAR-10: стан Місяця → [вгорі, на північ, вікно зчитування] (SAGA, розд. 3.2, табл. LUNAR-10 v0.1)
+const LUNAR10 = [
+  ["WAX-1", "1", "4", "6′", 31.5], ["WAX-2", "1", "3", "5′", 70.5], ["WAX-3", "1", "6", "3′", 109.5], ["WAX-4", "1", "5", "2′", 148.5], ["WAX-5", "1", "2", "4′", 180],
+  ["WAN-1", "1′", "2′", "5", 211.5], ["WAN-2", "1′", "5′", "3", 250.5], ["WAN-3", "1′", "3′", "6", 289.5], ["WAN-4", "1′", "6′", "4", 328.5], ["WAN-5", "1′", "4′", "2", 0]
+];
+// постановка: обрана грань угорі, обрана бічна грань дивиться на північ (+y)
+function settingQ(top, north) {
+  const qa = top === "1" ? [1, 0, 0, 0] : QT.axis([1, 0, 0], Math.PI);
+  const n = QT.rot(qa, FACE[north].n), th = Math.atan2(n[0], n[1]);
+  return QT.norm(QT.mul(QT.axis([0, 0, 1], th), qa));
+}
+const LIGHT = (() => { const v = [0.45, 0.62, 0.64], l = Math.hypot(...v); return v.map((x) => x / l); })();
+
+// opt: {q, cx, cy, s (px на мм), el (кут погляду над обрієм), rings, hi:{id:колір}, labels, dim:{id:1}, knobs, extra}
+// extra: [{p:[x,y,z] у координатах бронзи, draw(c)}] — те, що лежить у бронзі або поруч (трубка, держак, промінь).
+// Кульки й extra малюються після граней; кожну частину закривають лише ті грані, що справді стоять між нею і глядачем.
+function drawBronze(c, o) {
+  const el = o.el == null ? 0.42 : o.el, ce = Math.cos(el), se = Math.sin(el);
+  const eye = [0, ce, se];
+  const P = (p) => { const r = QT.rot(o.q, p); return [o.cx - r[0] * o.s, o.cy - (-r[1] * se + r[2] * ce) * o.s, r[0] * 0 + r[1] * ce + r[2] * se]; };
+  const objs = [], hits = [], fd = [], labels = [];
+  for (const f of GEOM.faces) {
+    const fi = fd.length;
+    const n = QT.rot(o.q, f.n), vis = n[0] * eye[0] + n[1] * eye[1] + n[2] * eye[2];
+    const pp = f.poly.map(P), hp = f.hole.map(P);
+    const depth = pp.reduce((a, p) => a + p[2], 0) / 5;
+    const lum = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+    fd.push({f, vis, pp, hp, d0: f.n[0] * f.poly[0][0] + f.n[1] * f.poly[0][1] + f.n[2] * f.poly[0][2],
+      bb: [Math.min(...pp.map((p) => p[0])), Math.min(...pp.map((p) => p[1])), Math.max(...pp.map((p) => p[0])), Math.max(...pp.map((p) => p[1]))]});
+    objs.push({d: depth + (vis > 0 ? 1e4 : 0), f: () => {
+      c.beginPath(); pp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath();
+      hp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath();
+      if (vis <= 0) {   // внутрішній бік дальньої стінки, видно крізь отвори
+        c.fillStyle = "#2a1b0e"; c.fill("evenodd");
+        c.lineWidth = 0.6; c.strokeStyle = "#4a3218"; c.stroke();
+        return;
+      }
+      const dim = o.dim && o.dim[f.id] ? 0.3 : 1;
+      const k = (0.32 + 0.68 * lum) * dim;
+      const g = c.createLinearGradient(pp[0][0], pp[0][1], pp[2][0], pp[2][1]);
+      const b0 = dim < 1 ? 0.42 : 1;
+      g.addColorStop(0, `rgb(${Math.round((120 + 135 * k) * b0)},${Math.round((78 + 118 * k) * b0)},${Math.round((34 + 70 * k) * b0)})`);
+      g.addColorStop(1, `rgb(${Math.round((84 + 120 * k) * b0)},${Math.round((56 + 100 * k) * b0)},${Math.round((26 + 56 * k) * b0)})`);
+      c.fillStyle = g; c.fill("evenodd");
+      c.lineWidth = Math.max(0.8, o.s * 0.08); c.strokeStyle = "#f0c47c"; c.globalAlpha = 0.85 * dim + 0.15; c.stroke(); c.globalAlpha = 1;
+      // кільця навколо 10 отворів (тип 1a)
+      if (o.rings !== false && !AXIAL[f.id]) {
+        for (const dr of [1.25, 2.3, 3.35]) {
+          c.beginPath();
+          f.hole.forEach((p, i) => {
+            const cc = HC[f.id], v = [p[0] - cc[0], p[1] - cc[1], p[2] - cc[2]], l = Math.hypot(...v), k2 = (l + dr) / l;
+            const q = P([cc[0] + v[0] * k2, cc[1] + v[1] * k2, cc[2] + v[2] * k2]);
+            c[i ? "lineTo" : "moveTo"](q[0], q[1]);
+          });
+          c.closePath(); c.lineWidth = Math.max(0.6, o.s * 0.05); c.strokeStyle = `rgba(52,30,10,${0.75 * dim})`; c.stroke();
+        }
+      }
+      const hi = o.hi && o.hi[f.id];
+      const rim = () => {
+        c.beginPath(); hp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath();
+        c.lineWidth = Math.max(1, o.s * 0.14); c.strokeStyle = "#5a3a18"; c.stroke();
+        if (hi) { c.save(); c.globalAlpha = 0.28; c.lineWidth = Math.max(7, o.s * 1.1); c.strokeStyle = hi; c.stroke(); c.globalAlpha = 1; c.lineWidth = Math.max(2.4, o.s * 0.32); c.stroke(); c.restore(); }
+      };
+      rim(); fd[fi].rim = rim;
+      if (vis > 0.15) hits.push({id: f.id, poly: hp, face: pp, vis});
+      if (o.labels && vis > 0.35) labels.push(() => {
+        const cc = P(HC[f.id]);
+        c.font = `700 ${Math.max(11, o.s * 2.1)}px InterVariable,sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+        c.lineWidth = 3; c.strokeStyle = "rgba(11,18,22,.8)"; c.strokeText(f.id, cc[0], cc[1]); c.fillStyle = hi || "#fff2da"; c.fillText(f.id, cc[0], cc[1]);
+      });
+    }});
+  }
+  objs.sort((a, b) => a.d - b.d);
+  for (const ob of objs) ob.f();
+  // грані, що стоять між точкою m (координати бронзи) і глядачем
+  const occ = (m) => fd.filter((F) => {
+    const sd = F.f.n[0] * m[0] + F.f.n[1] * m[1] + F.f.n[2] * m[2] - F.d0;
+    return F.vis > 0 ? sd < -0.05 : sd > 0.05;
+  });
+  // дальню стінку видно лише крізь отвори ближніх граней, тож і закриває вона лише там
+  const front = fd.filter((F) => F.vis > 0);
+  for (const F of front) F.hb = [Math.min(...F.hp.map((p) => p[0])), Math.min(...F.hp.map((p) => p[1])), Math.max(...F.hp.map((p) => p[0])), Math.max(...F.hp.map((p) => p[1]))];
+  const holesPath = (inv, hs) => {
+    c.beginPath(); if (inv) c.rect(-1e5, -1e5, 2e5, 2e5);
+    for (const F of hs) { F.hp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath(); }
+  };
+  const cut = (list) => { for (const F of list) {
+    c.beginPath(); c.rect(-1e5, -1e5, 2e5, 2e5);
+    F.pp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath();
+    F.hp.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath();
+    c.clip("evenodd");
+  } };
+  const solid = (x, y, F) => inPoly(x, y, F.pp) && !inPoly(x, y, F.hp);
+  const ex = (o.extra || []).map((e) => ({p: e.p, d: e.d != null ? e.d : P(e.p)[2], draw: e.draw, bb: e.bb}));
+  const knobs = [], qi = [o.q[0], -o.q[1], -o.q[2], -o.q[3]], eyeL = QT.rot(qi, eye);
+  if (o.knobs !== false) for (const v of GEOM.vertices) {
+    const l = Math.hypot(...v), w = v.map((x) => x * (l + 1.2) / l), p = P(w), r = 2.7 * o.s;
+    const kn = {p, hidden: false};
+    knobs.push(kn);
+    ex.push({p: w, d: p[2], kn, bb: [p[0] - r - 1, p[1] - r - 1, p[0] + r + 1, p[1] + r + 1], draw: () => {
+      const g = c.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.45, r * 0.1, p[0], p[1], r);
+      g.addColorStop(0, "#fff1b8"); g.addColorStop(0.45, "#c98a3c"); g.addColorStop(1, "#4a3014");
+      c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = 0.8; c.strokeStyle = "#2e1c0a"; c.stroke();
+    }});
+  }
+  ex.sort((a, b) => a.d - b.d);
+  const meet = (a, b) => !b || (a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3]);
+  // сусідні шматки з тими самими гранями-закривачами малюємо разом, під одним вирізом
+  const flush = (g) => {
+    if (!g) return;
+    const draw = () => g.items.forEach((e) => e.draw(c)), oc = g.oc;
+    if (!oc.length) { draw(); return; }
+    const oF = oc.filter((F) => F.vis > 0), hs = front.filter((F) => g.items.some((e) => meet(F.hb, e.bb)));
+    const oB = hs.length ? oc.filter((F) => F.vis <= 0) : [];
+    if (!oB.length) { if (oF.length) { c.save(); cut(oF); draw(); c.restore(); } else draw(); return; }
+    c.save(); holesPath(true, hs); c.clip("evenodd"); cut(oF); draw(); c.restore();
+    c.save(); holesPath(false, hs); c.clip(); cut(oF); cut(oB); draw(); c.restore();
+  };
+  let grp = null;
+  for (const e of ex) {
+    const all = occ(e.p);
+    if (e.kn) { const sp = e.kn.p, inH = front.some((F) => inPoly(sp[0], sp[1], F.hp)); e.kn.hidden = all.some((F) => (F.vis > 0 || inH) && solid(sp[0], sp[1], F)); }
+    const oc = all.filter((F) => meet(F.bb, e.bb));
+    if (!e.kn) oc.forEach((F) => { if (F.vis > 0) F.used = true; });
+    const key = oc.map((F) => F.f.id).join("|");
+    if (grp && grp.key === key) grp.items.push(e); else { flush(grp); grp = {key, oc, items: [e]}; }
+  }
+  flush(grp);
+  // край отвору лежить поверх того, що видно крізь отвір; підписи — поверх усього
+  for (const F of fd) if (F.used && F.rim) F.rim();
+  for (const l of labels) l();
+  hits.knobs = knobs;
+  return hits;
+}
+function holeC(f) { const h = f.hole, n = h.length; return [h.reduce((a, p) => a + p[0], 0) / n, h.reduce((a, p) => a + p[1], 0) / n, h.reduce((a, p) => a + p[2], 0) / n]; }
+function inPoly(x, y, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+// діаметр отвору (мм), середнє двох піввісей моделі
+function holeD(id) { const f = FACE[id], cc = holeC(f); const r = f.hole.map((p) => Math.hypot(p[0] - cc[0], p[1] - cc[1], p[2] - cc[2])); return [2 * Math.min(...r), 2 * Math.max(...r)]; }
+// значок Місяця (SVG) за елонгацією, північна півкуля: зростаючий світиться праворуч
+function moonSVG(phi, size = 28) {
+  const r = 12, a = phi * Math.PI / 180, k = Math.cos(a), wax = Math.sin(a) >= 0;
+  let lit = "";
+  if (Math.abs(phi % 360) > 1) {
+    const s = wax ? 1 : 0, ex = Math.abs(k) * r;
+    // світла частина: півколо зі світлого боку + еліпс термінатора
+    lit = `<path d="M14 2 A12 12 0 0 ${s} 14 26 A${ex.toFixed(2)} 12 0 0 ${k > 0 ? (wax ? 0 : 1) : (wax ? 1 : 0)} 14 2Z" fill="#f3d593"/>`;
+  }
+  return `<svg viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#1b2326" stroke="#6b5838" stroke-width="1"/>${lit}</svg>`;
+}
+
+// SAGA · спільний рушій зал (картки, мови, голос, повний екран, «Глибше»). Вигляд і поведінка — як у залі «Правило постановки».
+const LANGS = ["uk", "en", "de", "fr", "it"];
+const LOC = {uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"};
+const $ = (id) => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "uk";
+try { const q = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("saga-lang")); if (LANGS.includes(q)) lang = q; } catch (e) {}
+const T = (k) => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.uk[k]);
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const num = (x, d = 1) => x.toLocaleString(LOC[lang], {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const paras = (arr) => arr.map((p) => `<p>${esc(p)}</p>`).join("");
+const pct = (v) => (lang === "en" ? v + "%" : v + " %");
+const DAY0 = Date.UTC(2026, 0, 1);
+const dateStr = (d, o = {day: "numeric", month: "long"}) => new Date(DAY0 + d * 864e5).toLocaleDateString(LOC[lang], Object.assign({timeZone: "UTC"}, o));
+
+function runHall(H) {
+  let page = 0;
+  const N = H.cards.length;
+  const sky = $("sky"), cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 400, Hh = 300, DPR = 1;
+  function resize() {
+    const r = sky.getBoundingClientRect();
+    W = Math.max(200, r.width); Hh = Math.max(150, r.height); DPR = Math.min(2.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(Hh * DPR);
+    kick();
+  }
+  new ResizeObserver(resize).observe(sky);
+  let raf = 0, last = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(60, last ? t - last : 16); last = t;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, Hh);
+    const more = H.cards[page].draw ? H.cards[page].draw(ctx, W, Hh, t, dt) : false;
+    if (more && !document.hidden) kick(); else last = 0;
+  }
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * Hh / r.height]; };
+  let pid = null;
+  cv.addEventListener("pointerdown", (e) => { const c = H.cards[page]; if (!c.down) return; if (c.down(...pt(e), W, Hh) !== false) { pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {} } kick(); });
+  cv.addEventListener("pointermove", (e) => { const c = H.cards[page]; if (pid === e.pointerId && c.move) { c.move(...pt(e), W, Hh); kick(); } });
+  const up = (e) => { const c = H.cards[page]; if (pid === e.pointerId) { pid = null; if (c.up) c.up(...pt(e), W, Hh); kick(); } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = T("hall") + " · SAGA";
+    $("hallTitle").textContent = T("hall");
+    sky.setAttribute("aria-label", T("c" + page + "sky") || T("sky"));
+    $("credit").innerHTML = H.credit ? H.credit(page) : "";
+    $("back").setAttribute("aria-label", T("prev"));
+    document.querySelectorAll(".langs").forEach((g) => g.setAttribute("aria-label", T("langs")));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    voiceLabel(); fsLabel();
+    $("num").textContent = String(page + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+    $("progress").innerHTML = Array.from({length: N}, (_, i) => `<i class="${i <= page ? "on" : ""}"></i>`).join("");
+    $("back").disabled = page === 0;
+    const nx = $("next"), nk = page < N - 1 ? "c" + page + "b" : null;
+    nx.classList.toggle("hide", !nk);
+    if (nk) nx.textContent = T(nk);
+    nx.disabled = false;
+    $("heading").textContent = T("c" + page + "h");
+    $("copy").innerHTML = paras(T("c" + page + "p"));
+    $("qmark").classList.toggle("gone", page !== 0);
+    const c = H.cards[page];
+    const oldDoor = document.querySelector(".actionbar #doorNext"); if (oldDoor) oldDoor.remove();
+    $("ctrl").innerHTML = c.ctrl ? c.ctrl() : "";
+    if (c.bind) c.bind(render);
+    if (page === N - 1) {
+      const door = $("doorNext"); if (door) document.querySelector(".actionbar").appendChild(door);
+      $("restart").onclick = restart; $("doorDeep").onclick = openDeep;
+    }
+    renderDeep();
+    kick();
+  }
+  function show(n) {
+    stopSpeech();
+    page = Math.max(0, Math.min(N - 1, n));
+    if (H.cards[page].enter) H.cards[page].enter();
+    render();
+    if (!document.documentElement.classList.contains("deep")) {
+      const tx = document.querySelector(".text"); if (tx) tx.scrollTop = 0;
+      if (window.matchMedia("(max-width: 899px), (max-height: 559px)").matches) window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    }
+    if (voiceOn) speakCard();
+  }
+  function restart() { if (H.reset) H.reset(); show(0); }
+  $("next").onclick = () => show(page + 1);
+  $("back").onclick = () => show(page - 1);
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang; try { localStorage.setItem("saga-lang", lang); } catch (e) {}
+    stopSpeech(); render(); if (voiceOn && !deepOpen) speakCard();
+  }));
+  // голос
+  const synth = window.speechSynthesis;
+  let voiceOn = false;
+  function voiceLabel() { const b = $("voice"); const x = T(voiceOn ? "voiceOff" : "voice"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(voiceOn)); }
+  function stopSpeech() { try { if (synth) synth.cancel(); } catch (e) {} }
+  function say(t) {
+    if (!synth || !t) return;
+    const u = new SpeechSynthesisUtterance(t); u.lang = LOC[lang];
+    const v = synth.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang)); if (v) u.voice = v;
+    u.rate = 0.95; synth.speak(u);
+  }
+  function speakCard() { stopSpeech(); say([T("c" + page + "h"), ...T("c" + page + "p"), $("ctrl").innerText].join(". ")); }
+  if (synth && "SpeechSynthesisUtterance" in window) {
+    $("voice").hidden = false;
+    $("voice").onclick = () => { voiceOn = !voiceOn; voiceLabel(); if (voiceOn) speakCard(); else stopSpeech(); };
+  }
+  // повний екран
+  let fsLabel = () => {};
+  (function () {
+    const b = $("full"), d = document, el = d.documentElement;
+    if (!(d.fullscreenEnabled || d.webkitFullscreenEnabled)) return;
+    const cur = () => d.fullscreenElement || d.webkitFullscreenElement;
+    fsLabel = () => { const x = T(cur() ? "fullExit" : "full"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(!!cur())); };
+    b.hidden = false;
+    b.onclick = () => { if (cur()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen); if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } } };
+    d.addEventListener("fullscreenchange", fsLabel); d.addEventListener("webkitfullscreenchange", fsLabel);
+  })();
+  // глибше
+  let deepOpen = false;
+  function renderDeep() {
+    $("deepBack").textContent = T("dBack"); $("deepTitle").textContent = T("dTitle");
+    $("deepBody").innerHTML = H.deep() + `<div class="d-nav"><button class="smallbtn" id="deepBack2">${esc(T("dBack"))}</button></div><p class="dfoot">${esc(T("dfoot"))}</p>`;
+    $("deepBack2").onclick = closeDeep;
+  }
+  function openDeep() {
+    stopSpeech(); deepOpen = true; renderDeep();
+    document.documentElement.classList.add("deep"); $("deep").hidden = false;
+    document.title = T("dTitle") + " · SAGA";
+    try { history.replaceState(null, "", "#glybshe"); } catch (e) {}
+    window.scrollTo(0, 0); try { $("deepBack").focus({preventScroll: true}); } catch (e) {}
+  }
+  function closeDeep() {
+    deepOpen = false; document.documentElement.classList.remove("deep"); $("deep").hidden = true;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    render(); resize(); try { $("doorDeep").focus({preventScroll: true}); } catch (e) {}
+  }
+  $("deepBack").onclick = closeDeep;
+  H.kick = kick; H.render = render; H.page = () => page;
+  render();
+  if (location.hash === "#glybshe") { page = N - 1; render(); openDeep(); }
+}
+// двері останньої картки
+function doorsHTML(rule, sign, nextHall) {
+  return `<div class="rule">${esc(rule)}</div>${sign ? `<p class="sign">${esc(sign)}</p>` : ""}<div class="doors" role="group" aria-label="${esc(T("doors"))}"><p class="doorhead">${esc(T("doors"))}</p>
+${nextHall ? `<a class="door deeper" id="doorNext" href="${nextHall.url}" target="_blank" rel="noopener"><b>${esc(nextHall.title)} →</b><small>${esc(nextHall.sub)}</small></a>` : ""}
+<button class="door" id="restart"><b>↺ ${esc(T("dRestart"))}</b><small>${esc(T("dRestartS"))}</small></button>
+<button class="door ${nextHall ? "" : "deeper"}" id="doorDeep"><b>${esc(T("dDeep"))} →</b><small>${esc(T("dDeepS"))}</small></button></div>`;
+}
+// спільні підписи інтерфейсу (5 мов)
+const UI = {
+  uk: {langs: "Мова", voice: "Озвучити", voiceOff: "Вимкнути голос", full: "На весь екран", fullExit: "Вийти з повного екрана", prev: "Попередня картка",
+    doors: "Куди далі?", dAlley: "На центральну алею", dAlleyS: "Вхід до музею", dRestart: "Почати спочатку", dRestartS: "Ця зала з першої картки", dDeep: "Глибше", dDeepS: "Таблиці, числа й джерела", dBack: "← Назад до зали"},
+  en: {langs: "Language", voice: "Read aloud", voiceOff: "Stop reading", full: "Full screen", fullExit: "Exit full screen", prev: "Previous card",
+    doors: "Where next?", dAlley: "To the central alley", dAlleyS: "Museum entrance", dRestart: "Start again", dRestartS: "This hall from the first card", dDeep: "Go deeper", dDeepS: "Tables, numbers and sources", dBack: "← Back to the hall"},
+  de: {langs: "Sprache", voice: "Vorlesen", voiceOff: "Vorlesen beenden", full: "Vollbild", fullExit: "Vollbild verlassen", prev: "Vorherige Karte",
+    doors: "Wohin jetzt?", dAlley: "Zur zentralen Allee", dAlleyS: "Eingang des Museums", dRestart: "Von vorn", dRestartS: "Diesen Saal ab der ersten Karte", dDeep: "Tiefer", dDeepS: "Tabellen, Zahlen und Quellen", dBack: "← Zurück in den Saal"},
+  fr: {langs: "Langue", voice: "Lire à voix haute", voiceOff: "Arrêter la lecture", full: "Plein écran", fullExit: "Quitter le plein écran", prev: "Carte précédente",
+    doors: "Et maintenant ?", dAlley: "Vers l’allée centrale", dAlleyS: "Entrée du musée", dRestart: "Recommencer", dRestartS: "Cette salle depuis la première carte", dDeep: "Aller plus loin", dDeepS: "Tableaux, chiffres et sources", dBack: "← Retour à la salle"},
+  it: {langs: "Lingua", voice: "Leggi ad alta voce", voiceOff: "Ferma la lettura", full: "Schermo intero", fullExit: "Esci dallo schermo intero", prev: "Scheda precedente",
+    doors: "Dove adesso?", dAlley: "Al viale centrale", dAlleyS: "Ingresso del museo", dRestart: "Ricomincia", dRestartS: "Questa sala dalla prima scheda", dDeep: "Più a fondo", dDeepS: "Tabelle, numeri e fonti", dBack: "← Torna alla sala"}
+};
+for (const l of LANGS) Object.keys(UI[l]).forEach((k) => { if (I18N[l][k] === undefined) I18N[l][k] = UI[l][k]; });
+// спільний малюнок: нічне тло із зорями
+let _seed = 11;
+const _rnd = () => (_seed = (_seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({length: 140}, () => [_rnd(), _rnd(), 0.35 + _rnd() * 0.9, 0.15 + _rnd() * 0.55]);
+function nightBG(c, W, H, a = 1) {
+  const g = c.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+  g.addColorStop(0, "#1b272b"); g.addColorStop(1, "#0b1216"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#fff2da";
+  for (const [x, y, r, al] of STARS) { c.globalAlpha = al * a; c.beginPath(); c.arc(x * W, y * H, r, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+}
+function txt(c, s, x, y, o = {}) {
+  c.save(); c.globalAlpha = o.a == null ? 1 : o.a;
+  c.font = `${o.w || 600} ${o.size || 14}px InterVariable,sans-serif`; c.textAlign = o.align || "center"; c.textBaseline = o.base || "middle";
+  if (o.halo !== false) { c.lineWidth = 3.5; c.strokeStyle = "rgba(11,18,22,.85)"; c.strokeText(s, x, y); }
+  c.fillStyle = o.color || "#fff2da"; c.fillText(s, x, y); c.restore();
+}
+function fs(W, m = 1) { return Math.max(11, Math.min(17, W * 0.021)) * m; }
+
+const D = STONE.D, ALT = D.map((r) => r[1]);
+const KEY = [354, 78, 171, 265];                 // 21.12, 20.03, 21.06, 23.09 (2026)
+const REG = [[0, 59, "far"], [59, 72, "osc"], [72, 103, "cor"], [103, 120, "mid"], [120, 223, "near"], [223, 243, "mid"], [243, 268, "cor"], [268, 284, "osc"], [284, 365, "far"]];
+const COR = {spr: [72, 102], aut: [243, 267]};
+const RCOL = {far: "#24414a", osc: "#3a4440", cor: "#8a6a2c", mid: "#4a4a36", near: "#5c5a3a"};
+const st = {d: 354, cor: "spr", t0: 0};
+const deg = (x) => num(x, 1) + "°";
+const setting = (t) => { const id = D[t][0], name = STONE.N(id), top = id < 6 ? "1" : "1′"; const L = LUNAR10.find((l) => l[1] === top && l[2] === name); return L ? L[0] : name; };
+// Поворот року — лише справжні екстремуми річної кривої (сонцестояння). Для будь-якого іншого дня беремо найближчу за висотою добу протилежної гілки: навесні Сонце піднімається, восени опускається.
+const SOL = ALT.reduce((m, a, i) => [a > ALT[m[0]] ? i : m[0], a < ALT[m[1]] ? i : m[1]], [0, 0]);
+const branch = (t) => { const [hi, lo] = SOL; return lo > hi ? (t > hi && t < lo) : !(t > lo && t < hi); };
+function twin(d) {
+  if (SOL.includes(d)) return null;
+  let best = null, bd = 1e9;
+  for (let t = 0; t < 365; t++) {
+    if (t === d || SOL.includes(t) || branch(t) === branch(d)) continue;
+    const e = Math.abs(ALT[t] - ALT[d]); if (e < bd) { bd = e; best = t; }
+  }
+  return best;
+}
+function sliderHTML() {
+  return `<div class="slider"><input type="range" id="day" min="0" max="364" step="1" value="${st.d}" aria-label="${esc(dateStr(st.d))}"><div class="lab"><span>${esc(dateStr(0, {month: "short"}))}</span><span>${esc(dateStr(181, {month: "short"}))}</span><span>${esc(dateStr(364, {month: "short"}))}</span></div></div>`;
+}
+function chipsHTML() { return `<div class="chips">${KEY.map((d, i) => `<button class="${st.d === d ? "picked" : ""}" data-d="${d}">${esc(T("d" + i))}</button>`).join("")}</div>`; }
+function bindDay(render, onlyStatus) {
+  const r = $("day");
+  if (r) r.oninput = () => { st.d = +r.value; onlyStatus(); H7.kick(); };
+  document.querySelectorAll(".chips button[data-d]").forEach((b) => b.onclick = () => { st.d = +b.dataset.d; render(); });
+}
+
+// ---------- малюнки ----------
+function sky(c, W, H, gy, sunX, sunY) {
+  const g = c.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, "#0d171b"); g.addColorStop(1, "#1d2a2c"); c.fillStyle = g; c.fillRect(0, 0, W, gy);
+  if (sunX != null) {
+    const r = Math.max(W, H) * 0.35, sg = c.createRadialGradient(sunX, sunY, 0, sunX, sunY, r);
+    sg.addColorStop(0, "rgba(255,206,110,.38)"); sg.addColorStop(1, "rgba(255,206,110,0)"); c.fillStyle = sg; c.fillRect(0, 0, W, gy);
+  }
+  const gg = c.createLinearGradient(0, gy, 0, H); gg.addColorStop(0, "#28261a"); gg.addColorStop(1, "#131915"); c.fillStyle = gg; c.fillRect(0, gy, W, H - gy);
+  c.strokeStyle = "#5e4a2f"; c.lineWidth = 1; c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke();
+}
+function sunDisc(c, x, y, r) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, "#fff8d0"); g.addColorStop(0.3, "#ffd36acc"); g.addColorStop(1, "#ffb64000");
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3, 0, 7); c.fill();
+  c.fillStyle = "#fff6c4"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+}
+function gnomon(c, W, H, d, opt = {}) {
+  const gy = H * 0.74, bx = W * (opt.bx || 0.2), alt = ALT[d] * Math.PI / 180;
+  const h = Math.min(H * 0.4, (W * 0.74) / 2.9) * (opt.k || 1), tx = bx, ty = gy - h;
+  const L = h / Math.tan(alt), tip = bx + L;
+  const u = [-Math.cos(alt), -Math.sin(alt)];
+  const dist = Math.min((tx - 26) / Math.cos(alt), (ty - 26) / Math.sin(alt), Math.max(W, H));
+  const sx = tx + u[0] * dist, sy = ty + u[1] * dist;
+  sky(c, W, H, gy, sx, sy);
+  // сліди ключових днів
+  if (opt.marks !== false) KEY.forEach((k, i) => {
+    const lk = h / Math.tan(ALT[k] * Math.PI / 180), x = bx + lk;
+    c.fillStyle = "rgba(243,213,147,.55)"; c.beginPath(); c.arc(x, gy + 6, 2.6, 0, 7); c.fill();
+  });
+  // тінь
+  c.fillStyle = "rgba(4,8,10,.72)"; c.beginPath(); c.moveTo(bx - 2, gy + 1); c.lineTo(tip, gy + 1); c.lineTo(tip, gy + 5); c.lineTo(bx - 2, gy + 6); c.closePath(); c.fill();
+  // промінь
+  c.save(); c.setLineDash([5, 6]); c.strokeStyle = "rgba(255,214,130,.55)"; c.lineWidth = 1.3; c.beginPath(); c.moveTo(sx, sy); c.lineTo(tip, gy); c.stroke(); c.restore();
+  // кут
+  const ar = Math.min(48, L * 0.35, h * 0.6);
+  c.strokeStyle = "#f7c878"; c.lineWidth = 1.4; c.beginPath(); c.arc(tip, gy, ar, Math.PI, Math.PI + alt); c.stroke();
+  txt(c, deg(ALT[d]), tip - ar - 6, gy - ar * 0.38, {align: "right", size: fs(W, 0.9), color: "#f7c878"});
+  // палиця
+  c.fillStyle = "#c8a46a"; c.fillRect(bx - 2.5, ty, 5, h); c.fillStyle = "#f3d593"; c.beginPath(); c.arc(bx, ty, 3.2, 0, 7); c.fill();
+  sunDisc(c, sx, sy, Math.max(9, Math.min(W, H) * 0.028));
+  if (opt.len !== false) txt(c, num(1 / Math.tan(alt), 2) + " × h", (bx + tip) / 2, gy + fs(W, 1.4), {size: fs(W, 0.9), color: "#e7dcc6", w: 600});
+  return {gy, bx, h, tip};
+}
+// графік висоти полуденного Сонця
+let CH = null;
+function chart(c, W, H, opt = {}) {
+  c.fillStyle = "#0b1216"; c.fillRect(0, 0, W, H);
+  const ml = Math.max(36, W * 0.07), mr = W * 0.04, mt = H * 0.1, mb = Math.max(30, H * 0.13);
+  const X = (t) => ml + (W - ml - mr) * t / 364, Y = (a) => mt + (H - mt - mb) * (70 - a) / 55;
+  CH = {X, Y, ml, mr, W};
+  if (opt.bands) REG.forEach(([a, b, k]) => {
+    const on = opt.hiBand && opt.hiBand[0] >= a && opt.hiBand[1] < b;
+    c.fillStyle = RCOL[k]; c.globalAlpha = on ? 0.95 : 0.55; c.fillRect(X(a), mt, X(Math.min(b, 364)) - X(a), H - mt - mb); c.globalAlpha = 1;
+  });
+  // сітка
+  c.strokeStyle = "#243034"; c.lineWidth = 1; c.font = `500 ${fs(W, 0.78)}px InterVariable,sans-serif`; c.fillStyle = "#8f8573"; c.textAlign = "right"; c.textBaseline = "middle";
+  for (let a = 20; a <= 70; a += 10) { c.beginPath(); c.moveTo(ml, Y(a)); c.lineTo(W - mr, Y(a)); c.stroke(); c.fillText(a + "°", ml - 5, Y(a)); }
+  c.textAlign = "center"; c.textBaseline = "top";
+  const MD = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  MD.forEach((m, i) => { if (W < 520 && i % 2) return; c.fillText(dateStr(m + 14, {month: "short"}).replace(".", ""), X(m + 14), H - mb + 6); });
+  // крива
+  c.lineWidth = 2.6; c.strokeStyle = "#f3d593"; c.beginPath(); ALT.forEach((a, t) => c[t ? "lineTo" : "moveTo"](X(t), Y(a))); c.stroke();
+  return {X, Y, mt, mb};
+}
+
+const cards = [];
+// 0 — вхід
+cards.push({
+  enter() { st.t0 = performance.now(); },
+  draw(c, W, H, now) {
+    const k = Math.min(1, (now - st.t0) / 2400), e = reduced ? 1 : k * k * (3 - 2 * k);
+    sky(c, W, H, H * 0.74, W * 0.5, H * (0.74 - 0.5 * e));
+    sunDisc(c, W * 0.5, H * (0.74 - 0.5 * e), Math.min(W, H) * 0.035);
+    return k < 1;
+  }
+});
+// 1 — палиця й тінь
+const status1 = () => { const a = ALT[st.d]; const s = $("ctrl").querySelector(".status"); if (s) s.textContent = fill(T("c1st"), {date: dateStr(st.d), alt: deg(a), len: num(1 / Math.tan(a * Math.PI / 180), 2)}); document.querySelectorAll(".chips button[data-d]").forEach((b) => b.classList.toggle("picked", +b.dataset.d === st.d)); };
+cards.push({
+  draw(c, W, H) { gnomon(c, W, H, st.d); return false; },
+  ctrl() { return `${chipsHTML()}${sliderHTML()}<p class="status" aria-live="polite"></p>`; },
+  bind(render) { bindDay(render, status1); status1(); }
+});
+// 2 — рік, що повторюється
+const status2 = () => { const tw = twin(st.d), s = $("ctrl").querySelector(".status"); if (s) { const [a, b] = tw == null ? [st.d, st.d] : [Math.min(st.d, tw), Math.max(st.d, tw)]; s.textContent = tw == null ? fill(T("c2one"), {date: dateStr(st.d), alt: deg(ALT[st.d])}) : deg(ALT[a]) === deg(ALT[b]) ? fill(T("c2st"), {d1: dateStr(a), d2: dateStr(b), alt: deg(ALT[st.d])}) : fill(T("c2near"), {d1: dateStr(a), d2: dateStr(b), a1: deg(ALT[a]), a2: deg(ALT[b])}); } };
+cards.push({
+  draw(c, W, H) {
+    const {X, Y} = chart(c, W, H);
+    const tw = twin(st.d), a = ALT[st.d];
+    if (tw != null) {
+      c.save(); c.setLineDash([5, 6]); c.strokeStyle = "rgba(247,200,120,.7)"; c.lineWidth = 1.3; c.beginPath(); c.moveTo(X(Math.min(st.d, tw)), Y(a)); c.lineTo(X(Math.max(st.d, tw)), Y(a)); c.stroke(); c.restore();
+      c.fillStyle = "#f7c878"; c.beginPath(); c.arc(X(tw), Y(ALT[tw]), 6, 0, 7); c.fill();
+    }
+    c.fillStyle = "#fff6c4"; c.beginPath(); c.arc(X(st.d), Y(a), 8, 0, 7); c.fill(); c.lineWidth = 2; c.strokeStyle = "#dea447"; c.stroke();
+    return false;
+  },
+  down(x) { if (!CH) return false; st.d = Math.max(0, Math.min(364, Math.round((x - CH.ml) / (CH.W - CH.ml - CH.mr) * 364))); const r = $("day"); if (r) r.value = st.d; status2(); },
+  move(x) { this.down(x); }, up() {},
+  ctrl() { return `${sliderHTML()}<p class="status" aria-live="polite"></p><p class="fine">${esc(T("c2fine"))}</p>`; },
+  bind(render) { bindDay(render, status2); status2(); }
+});
+// 3 — бронза як гномон: світлова пляма на землі
+const status3 = () => { const s = $("ctrl").querySelector(".status"); if (s) s.textContent = fill(T("c3st"), {date: dateStr(st.d), alt: deg(ALT[st.d]), y: num(SPOTS[st.d][1], 0), code: setting(st.d)}); document.querySelectorAll(".chips button[data-d]").forEach((b) => b.classList.toggle("picked", +b.dataset.d === st.d)); };
+cards.push({
+  draw(c, W, H) {
+    c.fillStyle = "#121a17"; c.fillRect(0, 0, W, H);
+    const chartH = Math.max(70, H * 0.24), sceneH = H - chartH;
+    const sc = Math.min((sceneH - 30) / 122, W * 0.6 / 64), cx = W * 0.42, cy = 14 + 30 * sc;
+    // земля з легкою фактурою
+    const gg = c.createRadialGradient(cx, cy + 40 * sc, 10, cx, cy + 40 * sc, sceneH); gg.addColorStop(0, "#2a2a1e"); gg.addColorStop(1, "#121a17"); c.fillStyle = gg; c.fillRect(0, 0, W, sceneH);
+    // лінійка
+    const rx = cx - 30 * sc;
+    c.strokeStyle = "#8f8573"; c.lineWidth = 1; c.beginPath(); c.moveTo(rx, cy); c.lineTo(rx, cy + 90 * sc);
+    for (let m = 0; m <= 90; m += 10) { c.moveTo(rx, cy + m * sc); c.lineTo(rx - (m % 50 ? 5 : 10), cy + m * sc); }
+    c.stroke();
+    for (let m = 0; m <= 90; m += 30) txt(c, String(m), rx - 14, cy + m * sc, {align: "right", size: fs(W, 0.75), color: "#8f8573", w: 500});
+    txt(c, T("mm"), rx + 6, cy + 90 * sc, {align: "left", size: fs(W, 0.75), color: "#8f8573", w: 500});
+    // медіани SAGA
+    [[54.8, "far"], [26.9, "near"]].forEach(([m, k]) => {
+      c.save(); c.setLineDash([4, 5]); c.strokeStyle = "rgba(243,213,147,.5)"; c.beginPath(); c.moveTo(rx, cy + m * sc); c.lineTo(cx + 34 * sc, cy + m * sc); c.stroke(); c.restore();
+      txt(c, T(k), cx + 35 * sc, cy + m * sc, {align: "left", size: fs(W, 0.78), color: "#f3d593", w: 600});
+    });
+    // бронза згори в постановці цього дня (LUNAR-10)
+    const L = LUNAR10.find((l) => l[0] === setting(st.d));
+    if (L) drawBronze(c, {q: settingQ(L[1], L[2]), cx, cy, s: sc, el: Math.PI / 2 - 0.001, labels: false, rings: false});
+    // світлове поле з моделі (поверх бронзи: частина плями лягає під корпус, у щілину 3 мм)
+    const pts = STONE.light(st.d), s2 = sc;
+    c.fillStyle = "#ffe396";
+    for (const [x, y, n] of pts) { c.globalAlpha = Math.min(1, 0.35 + n / 20); c.fillRect(cx - x * s2, cy + y * s2, 0.14 * s2 + 0.7, 0.14 * s2 + 0.7); }
+    c.globalAlpha = 1;
+    // Сонце з півдня
+    txt(c, "☉ " + deg(ALT[st.d]), 12, 10, {align: "left", size: fs(W, 0.85), color: "#ffd782", base: "top"});
+    // графік відстані
+    const y0 = sceneH + 8, h = chartH - 24, x0 = Math.max(30, W * 0.06), x1 = W - W * 0.04;
+    c.fillStyle = "#0b1216"; c.fillRect(0, sceneH, W, chartH);
+    const YY = (m) => y0 + h * (1 - (m - 15) / 75), XX = (t) => x0 + (x1 - x0) * t / 364;
+    c.strokeStyle = "#243034"; c.beginPath(); c.moveTo(x0, YY(26.9)); c.lineTo(x1, YY(26.9)); c.moveTo(x0, YY(54.8)); c.lineTo(x1, YY(54.8)); c.stroke();
+    c.strokeStyle = "#ffe396"; c.lineWidth = 1.8; c.beginPath(); SPOTS.forEach((p, t) => c[t ? "lineTo" : "moveTo"](XX(t), YY(p[1]))); c.stroke();
+    c.fillStyle = "#fff6c4"; c.beginPath(); c.arc(XX(st.d), YY(SPOTS[st.d][1]), 5, 0, 7); c.fill();
+    txt(c, T("dist"), x0, sceneH + 2, {align: "left", base: "top", size: fs(W, 0.72), color: "#8f8573", w: 500});
+    CH = {ml: x0, mr: W - x1, W, top: sceneH};
+    return false;
+  },
+  down(x, y) { if (!CH || y < CH.top) return false; st.d = Math.max(0, Math.min(364, Math.round((x - CH.ml) / (CH.W - CH.ml - CH.mr) * 364))); const r = $("day"); if (r) r.value = st.d; status3(); },
+  move(x, y) { this.down(x, y); }, up() {},
+  ctrl() { return `${chipsHTML()}${sliderHTML()}<p class="status" aria-live="polite"></p><p class="fine">${esc(T("c3fine"))}</p>`; },
+  bind(render) { bindDay(render, status3); status3(); }
+});
+// 4 — коридори переходу
+cards.push({
+  draw(c, W, H) {
+    const band = COR[st.cor], {X, Y, mt} = chart(c, W, H, {bands: true, hiBand: band});
+    const al = ALT.slice(band[0], band[1] + 1), a = Math.min(...al), b = Math.max(...al);
+    c.save(); c.fillStyle = "rgba(255,214,130,.13)"; c.fillRect(CH.ml, Y(b), W - CH.ml - CH.mr, Y(a) - Y(b)); c.restore();
+    c.lineWidth = 4; c.strokeStyle = "#fff6c4"; c.beginPath(); for (let t = band[0]; t <= band[1]; t++) c[t === band[0] ? "moveTo" : "lineTo"](X(t), Y(ALT[t])); c.stroke();
+    // підписи режимів угорі
+    const R = T("reg");
+    REG.forEach(([s0, s1, k]) => { const w = X(s1) - X(s0); if (w > (k === "cor" ? 20 : 46)) txt(c, R[k], (X(s0) + X(Math.min(s1, 364))) / 2, mt - fs(W, 0.6), {size: fs(W, 0.7), color: k === "cor" ? "#ffd782" : "#c9bda6", w: 600}); });
+    return false;
+  },
+  ctrl() {
+    const band = COR[st.cor], al = ALT.slice(band[0], band[1] + 1);
+    const b = (k) => `<button class="smallbtn ${st.cor === k ? "picked" : ""}" id="k${k}">${esc(T(k))}</button>`;
+    return `<div class="twocol">${b("spr")}${b("aut")}</div><p class="status" aria-live="polite">${esc(fill(T("c4st"), {name: T(st.cor), from: dateStr(band[0]), to: dateStr(band[1]), a: deg(Math.min(...al)), b: deg(Math.max(...al))}))}</p><p class="fine">${esc(T("c4fine"))}</p>`;
+  },
+  bind(render) { ["spr", "aut"].forEach((k) => { $("k" + k).onclick = () => { st.cor = k; render(); }; }); }
+});
+// 5 — висновок і двері
+cards.push({
+  draw(c, W, H) {
+    const g = gnomon(c, W, H, 171, {bx: 0.16, k: 0.8, marks: false, len: false});
+    // бронза на землі праворуч, із плямою світла
+    // стоїть на грані 1′, грань 2 дивиться просто на глядача: силует рівний і симетричний
+    const s = Math.min(W, H) / 150, bx = W * 0.72, bq = [1, 0, 0, 0], bel = 0.34, bce = Math.cos(bel), bse = Math.sin(bel);
+    let lo = 0;   // найнижча точка кульок на екрані (мм від центру), щоб передні кульки торкались землі
+    for (const v of GEOM.vertices) { const l = Math.hypot(...v), r = QT.rot(bq, v.map((x) => x * (l + 1.2) / l)); lo = Math.max(lo, r[1] * bse - r[2] * bce + 2.7); }
+    const by = g.gy + 3 * s - lo * s;
+    c.save(); c.globalAlpha = 0.5; c.fillStyle = "#04080a"; c.beginPath(); c.ellipse(bx, g.gy + 1 * s, 27 * s, 5.5 * s, 0, 0, 7); c.fill(); c.restore();
+    drawBronze(c, {q: bq, cx: bx, cy: by, s, el: bel, labels: false});
+    const gl = c.createRadialGradient(bx + 34 * s, g.gy + 4, 0, bx + 34 * s, g.gy + 4, 12 * s); gl.addColorStop(0, "#fff3b8"); gl.addColorStop(1, "#ffd36a00");
+    c.fillStyle = gl; c.beginPath(); c.ellipse(bx + 34 * s, g.gy + 4, 12 * s, 3.5 * s, 0, 0, 7); c.fill();
+    return false;
+  },
+  ctrl() { return doorsHTML(T("rule"), T("sign"), {url: NEXT_URL, title: T("nextT"), sub: T("nextS")}); }
+});
+
+function deep() {
+  const tb = (head, rows, cls = "small") => `<div class="tbl ${cls}"><table><thead><tr><th>${head.map(esc).join("</th><th>")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const r1 = T("r1").map((r) => `<tr><td class="n">${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+  const r2 = T("r2").map((r) => `<tr><td class="k">${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+  const TH = [["4 ↔ 3′", "WAX-3", 46.21, "WAN-4", 49.08], ["5 ↔ 4′", "WAX-5", 48.15, "WAN-1", 49.67], ["2 ↔ 6′", "WAX-1", 54.39, "WAN-5", 53.69], ["3 ↔ 2′", "WAX-4", 54.12, "WAN-2", 51.29], ["6 ↔ 5′", "WAX-2", 56.44, "WAN-3", 52.26]];
+  const r3 = TH.map((r) => `<tr><td class="k">${r[0]}</td><td class="n">${r[1]}</td><td class="n">${num(r[2], 2)}°</td><td class="n">${r[3]}</td><td class="n">${num(r[4], 2)}°</td></tr>`).join("");
+  return `<h1>${esc(T("dh1"))}</h1><p class="d-lead">${esc(T("dLead"))}</p>
+<section><h2>${esc(T("s1h"))}</h2><p>${esc(T("s1p"))}</p>${tb(T("t1"), r1)}<p class="fine">${esc(T("c3fine"))}</p></section>
+<section><h2>${esc(T("s2h"))}</h2>${tb(T("t2"), r2)}</section>
+<section><h2>${esc(T("s3h"))}</h2><p>${esc(T("s3p"))}</p>${tb(T("t3"), r3, "")}</section>
+<section><h2>${esc(T("s4h"))}</h2><p>${esc(T("s4p"))}</p></section>
+<section><h2>${esc(T("s5h"))}</h2><ol class="srcs">${T("src").map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>`;
+}
+const H7 = {
+  cards, deep,
+  credit() { return esc(T("cr")); },
+  reset() { st.d = 354; st.cor = "spr"; }
+};
+runHall(H7);
+})();
+</script></body></html>

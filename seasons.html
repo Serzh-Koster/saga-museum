@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1216"><title>Додекаедр і сезони · SAGA</title><meta name="description" content="Додекаедр і сезони: сонячні спостереження та сезонні практики."><meta property="og:description" content="Додекаедр і сезони: сонячні спостереження та сезонні практики."><meta property="og:type" content="website"><meta property="og:title" content="Додекаедр і сезони · SAGA"><link rel="alternate" hreflang="uk" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=uk"><link rel="alternate" hreflang="en" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=en"><link rel="alternate" hreflang="de" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=de"><link rel="alternate" hreflang="fr" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=fr"><link rel="alternate" hreflang="it" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=it"><link rel="alternate" hreflang="x-default" href="https://serzh-koster.github.io/saga-museum/seasons.html?lang=uk"><script src="museum-seo.js"></script><style>:root{color-scheme:dark;--bg:#10181c;--bg2:#0b1216;--ink:#f8eedb;--soft:#e7dcc6;--muted:#c9bda6;--gold:#edc888;--amber:#f7c878;--line:#937548;--edge:#c2a477;--frame:#5e4a2f;--btn:#10181c88;--grad:linear-gradient(115deg,#f5d188,#dea447);--panel:linear-gradient(115deg,#192326,#0c1216)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 InterVariable,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #ffd782;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+a{color:var(--gold)}
+#app{width:100%;max-width:640px;min-width:0;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+/* шапка — як у «Луці» */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+.brand{grid-column:1;grid-row:1;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+#hallTitle{grid-column:2;grid-row:1;text-align:center;font-weight:600;font-size:17px;color:#fff2da;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:contents}
+.langs{grid-column:1/-1;grid-row:2;display:flex;gap:2px;justify-content:center}
+.langs button{color:var(--soft);background:transparent;border-radius:6px;padding:4px 10px;min-height:34px;font-size:14px;font-weight:500;letter-spacing:.03em}
+.langs button.active{background:#f3d593;color:#1c1511;font-weight:600}
+.iconbtn{grid-row:1;min-width:38px;min-height:38px;border-radius:8px;background:transparent;color:var(--soft);font-size:17px;line-height:1;border:1px solid transparent}
+#voice{grid-column:3}#full{grid-column:4}
+.iconbtn[aria-pressed=true]{background:var(--grad);color:#1c1511}
+.meta{display:flex;align-items:center;gap:12px;padding:12px 16px 2px}
+.steps{display:flex;gap:4px;flex:1}.steps i{height:3px;flex:1;background:#2e3a3e;border-radius:3px}.steps i.on{background:#dea447}
+#num{font-size:12px;letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* картка */
+.scene{padding:10px 16px 18px;flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage,.text{display:contents}
+#heading{order:-1}
+.scene h1{font:600 clamp(23px,6vw,30px)/1.15 InterVariable,sans-serif;margin:4px 0 0;color:#fff2da;letter-spacing:-.01em;overflow-wrap:anywhere}
+.copy{color:var(--soft);min-width:0}.copy p{margin:0 0 8px}.copy p:last-child{margin:0}
+.copy.fade{animation:fadein .6s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.skywrap{display:flex;flex-direction:column;gap:5px;min-width:0;width:min(100%,calc(74dvh*4/3));align-self:center}
+.sky{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b1216;border:1px solid var(--frame);box-shadow:0 14px 40px #0009;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sky.drag{touch-action:none}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#qmark{position:absolute;inset:0;display:grid;place-items:center;font:700 min(42vw,150px) InterVariable,sans-serif;color:var(--gold);text-shadow:0 0 42px #dea44770;pointer-events:none;transition:opacity 1.6s ease,transform 1.8s ease,filter 1.6s ease;animation:breathe 5s ease-in-out infinite}
+#qmark.gone{opacity:0;transform:scale(.55);filter:blur(10px)}
+@keyframes breathe{0%,100%{text-shadow:0 0 30px #dea44755}50%{text-shadow:0 0 60px #dea447a0}}
+.credit{font-size:11.5px;color:#8f8573;margin:0;text-align:right;line-height:1.3}
+.credit a{color:#b89a6a;text-decoration:none;border-bottom:1px dotted #b89a6a88}
+.ask{margin:2px 0 0;font-weight:650;color:#fff2da;font-size:17px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.smallbtn{background:var(--btn);border:1px solid var(--edge);color:var(--ink);min-height:46px;padding:8px 10px;border-radius:8px;font-weight:600;line-height:1.2}
+.smallbtn.go{background:var(--grad);color:#1c1511;border-color:#dea447}
+.smallbtn.picked{background:#584527;border-color:#ffd782;color:#fff2da}
+.smallbtn.wide{width:100%}
+.status{font-size:15px;line-height:1.45;color:var(--amber);margin:0;min-height:1.4em}
+.status:empty{display:none}
+.rule{background:#17140e;border-left:3px solid #dea447;padding:11px 14px;border-radius:0 8px 8px 0;color:#fff2da;line-height:1.5;font-weight:600}
+.fine{font-size:13px;color:#a99d88;line-height:1.45;margin:0}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:10px 12px}
+.bars .bar{height:12px;border-radius:6px;background:#2a3336;overflow:hidden}
+.bars .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.7,.3,1)}
+.bars b{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:650;min-width:3.2em;text-align:right}
+.compare{background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:6px}
+.compare svg{display:block;width:100%;height:auto}
+.compare text{font:12px InterVariable,sans-serif;fill:#c9bda6}
+.hide{display:none!important}
+.actionbar{position:sticky;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#0b1216ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5}
+.primary{background:var(--grad);color:#1c1511;min-height:48px;border-radius:9px;font-weight:700;padding:9px 14px;flex:1}
+.back{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:48px;min-width:52px;border-radius:9px;font-size:22px;line-height:1}
+/* розвилка — як у «Луці» */
+.doors{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.doors .doorhead{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;min-height:52px;justify-content:center}
+.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
+.door.deeper{background:var(--grad);border-color:#dea447;color:#1c1511}.door.deeper small{color:#3b2a14}
+@media(hover:hover){.langs button:not(.active):hover{color:#fff2da;background:#ffffff12}.iconbtn:hover{border-color:#c2a47788}.smallbtn:not(:disabled):not(.go):not(.picked):hover,.back:not(:disabled):hover,.door:not(.deeper):hover{background:#584527;outline:1px solid #ffd782}.primary:not(:disabled):hover,.smallbtn.go:hover,.door.deeper:hover{filter:brightness(1.1)}}
+@media(max-width:370px){.top{padding-inline:10px}.brand{font-size:14px}#hallTitle{font-size:15px}.langs button{padding:4px 7px}.meta{padding-inline:12px}.scene{padding:8px 12px 12px;gap:9px}.copy{font-size:15px}.scene h1{font-size:23px}.actionbar{padding-inline:12px}.smallbtn{font-size:14px}}
+/* комп: небо ліворуч, текст праворуч — як у «Луці» */
+@media(min-width:900px) and (min-height:560px){
+html{overflow:hidden}body{overflow:hidden}
+#app{max-width:none;height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,560px);grid-template-rows:auto auto minmax(0,1fr) auto}
+#app::after{content:"";grid-column:2;grid-row:2/5;background:var(--panel);border-left:1px solid var(--line);z-index:0}
+.top{grid-column:1/-1;grid-row:1;grid-template-columns:1fr auto 1fr;padding:10px 2vw;min-height:60px}
+.brand{font-size:18px}#hallTitle{grid-column:2;font-size:21px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px;grid-column:3;grid-row:1}
+.langs{grid-row:auto;grid-column:auto}#voice,#full{grid-column:auto;grid-row:auto}
+.meta{grid-column:2;grid-row:2;z-index:1;padding:24px 30px 6px}
+.scene{display:contents}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-column:1;grid-row:2/5;min-height:0;min-width:0;padding:3vh 3vw;background:radial-gradient(ellipse at 50% 45%,#1d292d 0%,#10181c 72%)}
+.skywrap{width:min(100%,1100px,calc((100dvh - 150px)*1.5))}
+.sky{aspect-ratio:3/2}
+#qmark{font-size:clamp(130px,30vh,280px)}
+.text{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:3;z-index:1;min-height:0;overflow:auto;padding:10px 30px 20px}
+#heading{order:0}
+.scene h1{font-size:clamp(26px,2.3vw,38px)}
+.copy{font-size:clamp(16px,1.15vw,19px);line-height:1.55}
+.actionbar{grid-column:2;grid-row:4;z-index:1;position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 30px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* глибше */
+html.deep,html.deep body{overflow:auto!important;height:auto!important}
+html.deep #app{display:none!important}
+#deep{min-height:100dvh;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#deep .dtop{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px max(14px,env(safe-area-inset-left)) 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+#deep .dback{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:40px;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+#deep .dtitle{flex:1;min-width:0;text-align:center;font-weight:600;font-size:17px;color:#fff2da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deep .langs{display:flex;gap:2px}
+@media(max-width:600px){#deep .langs{width:100%;justify-content:center;order:3}}
+.dwrap{max-width:900px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left)) 30px}
+#deep h1{font:600 clamp(26px,4.2vw,40px)/1.12 InterVariable,sans-serif;color:#fff2da;margin:24px 0 10px;overflow-wrap:anywhere}
+.d-lead{color:var(--soft);margin:0;font-size:16.5px;line-height:1.55}
+#deep section{background:var(--panel);border:1px solid var(--frame);border-radius:14px;padding:18px 18px 16px;margin:18px 0;min-width:0}
+#deep h2{font:600 clamp(20px,2.6vw,26px)/1.2 InterVariable,sans-serif;color:#fff2da;margin:0 0 8px}
+#deep p{color:var(--soft);line-height:1.55;margin:0 0 10px}#deep p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:0 0 10px;border:1px solid #2e3a3e;border-radius:8px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tbl.small table{min-width:0}
+.tbl th,.tbl td{padding:7px 10px;text-align:left;border-bottom:1px solid #243034;vertical-align:top}
+.tbl th{background:#0b1216;color:var(--gold);font-weight:600;font-size:13px}
+.tbl td.k{font-weight:700;color:#fff2da;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.wax td.k{color:#f3d593}.tbl tr.gap td{border-top:2px solid #5e4a2f}
+.dfoot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.d-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+/* Додекаедр і сезони */
+.sky{background:#0b1216}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene text{font-family:InterVariable,sans-serif}
+#scene .mon{font-size:22px;fill:#c9bda6}
+#scene .cy{font-size:46px;font-weight:700;fill:#fff2da;font-variant-numeric:tabular-nums}
+#scene .cl{font-size:23px;fill:#edc888;font-weight:600}
+#scene .cl.small{font-size:22px}
+#scene .yr{font-size:17px;fill:#c9bda6}
+#scene .dim{opacity:.9}
+.yearnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.yearnav .smallbtn{min-height:42px;min-width:48px;padding:6px 8px;font-size:20px}
+input[type=range].yr{width:100%;accent-color:#dea447;min-height:34px}
+.yrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ylab{font-size:26px;font-weight:700;color:#fff2da;font-variant-numeric:tabular-nums}
+.yrow .smallbtn{min-height:42px;padding:6px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.legend i.grad{width:34px;height:10px;border-radius:5px}
+.legend i.sun{background:linear-gradient(90deg,#20324e,#567c68,#b0a662,#f4c86c)}
+.legend i.moon{background:linear-gradient(90deg,#141c20,#5c6260,#efe6cc)}
+.tbl tr.bad td{color:#e9a894}
+@media(max-width:899px),(max-height:559px){.sky{aspect-ratio:16/10}
+#scene .mon{font-size:30px}#scene .cy{font-size:48px}#scene .cl{font-size:30px}#scene .cl.small{font-size:28px}#scene .yr{font-size:24px}}
+</style><script src="museum-nav.js"></script>
+<link rel="stylesheet" href="museum-type.css">
+</head><body><main id="app">
+<header class="top"><span class="brand">SAGA</span><strong id="hallTitle"></strong><div class="tools"><div class="langs" id="languages" role="group" aria-label="Мова"><button data-lang="uk" class="active" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div><button id="voice" class="iconbtn" aria-label="Озвучити" title="Озвучити" aria-pressed="false" hidden>🔊</button><button id="full" class="iconbtn" aria-label="На весь екран" title="На весь екран" hidden>⛶</button></div></header>
+<div class="meta"><div class="steps" id="progress" aria-hidden="true"></div><span id="num"></span></div>
+<section class="scene" aria-labelledby="heading">
+ <div class="stage"><div class="skywrap"><div class="sky" id="sky" role="img"><svg id="scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs><radialGradient id="bgg" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#18242a"/><stop offset="1" stop-color="#0b1216"/></radialGradient></defs>
+<rect x="-200" y="0" width="1400" height="600" fill="url(#bgg)"/>
+<g id="root"></g>
+</svg>
+</div><p class="credit" id="credit"></p></div></div>
+ <div class="text"><h1 id="heading"></h1><div class="copy" id="copy"></div><div id="ctrl" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</section>
+<nav class="actionbar"><button class="back" id="back" aria-label="Попередня картка">‹</button><button class="primary" id="next"></button></nav>
+</main>
+<div id="deep" hidden>
+<header class="dtop"><button type="button" class="dback" id="deepBack"></button><strong class="dtitle" id="deepTitle"></strong><div class="langs" role="group" aria-label="Мова"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div></header>
+<div class="dwrap" id="deepBody"></div>
+</div>
+<script>window.I18N={
+uk:{hall:"Додекаедр і сезони",langs:"Мова",voice:"Озвучити",voiceOff:"Вимкнути голос",full:"На весь екран",fullExit:"Вийти з повного екрана",prev:"Попередня картка",
+ sky:"Два кола року: ліворуч Сонце, праворуч Місяць.",
+ sky0:"Два кола {y} року: ліворуч рік Сонця, праворуч той самий рік, розмальований Місяцем.",
+ sky1:"Коло Сонця {y} року. Колір показує висоту полуденного Сонця, від темного взимку до золотого влітку.",
+ sky2:"Коло Місяця {y} року. Світлі хвилі — повні, темні — молодики. Білі крапки — повні.",
+ sky3:"Обидва кола {y} року з весняним і осіннім вікном і першими знаками бронзи.",
+ sky4:"Дев'ятнадцять кілець, 2014–2032. Ліворуч перші знаки сезонів збираються у два вікна. Праворуч повні розсипані по всьому колу.",
+ sky5:"Обидва кола 2026 року з вікнами й першими знаками.",
+ c0h:"Додекаедр і сезони",
+ c0p:["Пастух живе за Сонцем. Сонце вирішує, коли сходить сніг, коли в горах трава і коли знову закриваються перевали.","А бронзу, за робочою гіпотезою SAGA, ставлять за Місяцем. Сонце і Місяць ходять різними кроками. Ця зала про те, як додекаедр їх мирить."],
+ c0b:"Коло Сонця",
+ c1h:"Сонце стоїть на місці",
+ c1p:["Ліве коло — рік: січень угорі, далі за годинниковою стрілкою. Колір показує, як високо стоїть Сонце в полудень в Авентікумі: темний узимку, золотий улітку. Білі рисочки — рівнодення.","Гортай роки. Коло не зрушить: весняне рівнодення щороку {eqS}, осіннє {eqA}. Трава, сніг і перевали приходять у ті самі тижні."],
+ c1b:"Коло Місяця",
+ c2h:"Місяць їде",
+ c2p:["Праве коло — той самий календар, але розмальований Місяцем. Світлі хвилі — повні, темні — молодики.","Дванадцять місячних місяців коротші за рік на 11 днів. Тож щороку вся хвиля з'їжджає на 11 днів назад, а раз на два-три роки в рік вміщається тринадцята повня. Перша повня після весняного рівнодення (обведена золотим) блукає від {fa} до {fb}. Тому й Великдень щороку в інший день: його рахують від весняної повні."],
+ c2b:"Вікно",
+ c3h:"Вікно",
+ c3p:["Тепер обидва кола разом. На сонячному підсвічено два вузькі вікна. Весняне, {sw}: від найранішого до найпізнішого першого знака весни за 19 років. Осіннє, {aw}: так само для першого знака повернення.","Гортай роки. Місячна хвиля їде, а перші знаки бронзи збираються у двох вузьких вікнах. Чи завжди? Спробуй знайти винятки. Який саме день у вікні, вирішує Місяць: подивись, на яку його фазу припав знак."],
+ c3b:"Дев'ятнадцять років",
+ c4h:"Дев'ятнадцять років разом",
+ c4p:["Кожне кільце — один рік корпусу SAGA, від 2014 усередині до 2032 зовні. Ліворуч перші знаки весни й осені: два тісні грона. Праворуч повні тих самих років: розсипані по всьому колу.","{ok} сезонів із {tot} влучили у вікно. Три осені, {bad}, не дають знака повернення: у ті роки восени більша пляма лежить лише ближче до бронзи, починаючи з 4–5 вересня. Вони йдуть через вісім років не випадково. 99 місячних місяців лише на півтори доби довші за вісім років, тож Місяць повертається майже на ті самі дати, а з ним і виняток."],
+ c4b:"Що каже бронза",
+ c5h:"Сонце каже, коли",
+ c5p:["Сонце відводить вікно: ось у ці дні, раз на рік, пора. Місяць обирає в ньому день, один для всіх, хто має бронзу й правило постановки.","Календар пастуха не ламається від того, що Місяць блукає. Лишається питання, чи не збіг усе це. Його перевіряє наступна зала."],
+ rule:"Сонце каже, коли. Місяць каже, в який день.",
+ sunC:"Сонце",moonC:"Місяць",
+ phases:["молодик","молодий серп","перша чверть","росте до повні","повня","спадає після повні","остання чверть","старий серп"],
+ st1:"{y}: весняне рівнодення {s}, осіннє {a}.",
+ st2:"{y}: повень за рік — {n}. Перша повня після весняного рівнодення — {d}.",
+ st3:"{y}: вигін {s} (Місяць: {ps}), повернення {a} (Місяць: {pa}).",
+ st3x:"{y}: вигін {s} (Місяць: {ps}). Цієї осені знака повернення немає: більша пляма лежить лише ближче, вперше {a}, за межами вікна.",
+ lgSun:"висота полуденного Сонця",lgMoon:"освітлена частина Місяця",lgFull:"повня",
+ lgB:"перший знак весни: більша пляма ближче",lgD:"перший знак осені: більша пляма далі",lgX:"осінь без знака «далі»",
+ yearAria:"Рік",yPrev:"Попередній рік",yNext:"Наступний рік",play:"Гортати роки",stop:"Зупинити",
+ doors:"Куди далі?",dNext:"Далі: Випадок?",dNextS:"А може, це збіг?",dPrev:"Назад: Правило постановки",dPrevS:"Як Місяць ставить бронзу",
+ dAlley:"На центральну алею",dAlleyS:"Повернутися до двору музею",dRestart:"Почати спочатку",dRestartS:"Пройти залу ще раз",dDeep:"Глибше",dDeepS:"Дев'ятнадцять років по днях і звідки дати",dBack:"‹ До зали",dTitle:"Додекаедр і сезони · глибше",
+ dh1:"Дев'ятнадцять років по днях",
+ dLead:"Усі дати зали взято з добових записів корпусу SAGA-19.1 (2014–2032, Авентікум) і з ефемерид тієї самої моделі на істинний полудень.",
+ s1h:"Перші знаки і Місяць",
+ dt:["Рік","Вигін: перша «ближче»","Місяць","Повернення: перша «далі»","Місяць","Повень"],
+ noD:"немає (лише «ближче», з {d})",
+ s1p:["Знак — мітка самого корпусу. S3: дві плями, більша ближче до центру бронзи. S4: більша далі. Весняне вікно {sw} і осіннє {aw} — від найранішого до найпізнішого першого знака свого напряму за 19 років."],
+ s2h:"Вісім років",
+ s2p:["Три осені без знака повернення стоять через вісім років: 2015, 2023, 2031. Вісім сонячних років — це 2922 доби, 99 місячних місяців — 2923,5 доби. Тому через вісім років повні майже точно повертаються на ті самі дати, і бронза повторює той самий рік. Давні греки знали цей восьмирічний цикл як октаетериду."],
+ s3h:"Інший поріг знака",
+ s3p:["У залах «Випадок?» і «Додекаедр і люди» знак рахується за правилом: менша пляма має щонайменше чверть площі більшої. З цим правилом вікна стають 19–31 березня і 25 серпня – 2 вересня, а без знака повернення лишаються осені 2020, 2023 і 2031. Сезонів у вікні так само 35 з 38."],
+ dfoot:"SAGA · зала X з XIII. Корпус: проєкт SAGA, DOI 10.5281/zenodo.24988972.",
+ credit:"Дані: корпус SAGA-19.1, Авентікум, 2014–2032, істинний полудень."},
+en:{hall:"The Dodecahedron and the Seasons",langs:"Language",voice:"Read aloud",voiceOff:"Stop reading aloud",full:"Full screen",fullExit:"Exit full screen",prev:"Previous card",
+ sky:"Two circles of the year: the Sun on the left, the Moon on the right.",
+ sky0:"Two circles of {y}: the Sun's year on the left, the same year coloured by the Moon on the right.",
+ sky1:"The Sun's circle for {y}. The colour shows the height of the noon Sun, from dark in winter to gold in summer.",
+ sky2:"The Moon's circle for {y}. Light waves are full moons, dark ones new moons. White dots are full moons.",
+ sky3:"Both circles for {y} with the spring and autumn windows and the bronze's first signs.",
+ sky4:"Nineteen rings, 2014–2032. On the left the first signs of the seasons gather in two windows. On the right the full moons are scattered all around.",
+ sky5:"Both circles for 2026 with the windows and the first signs.",
+ c0h:"The Dodecahedron and the Seasons",
+ c0p:["A herder lives by the Sun. The Sun decides when the snow melts, when there is grass in the mountains and when the passes close again.","But the bronze, in the SAGA working hypothesis, is set by the Moon. The Sun and the Moon walk at different paces. This hall is about how the dodecahedron reconciles them."],
+ c0b:"The Sun's circle",
+ c1h:"The Sun stands still",
+ c1p:["The left circle is the year: January at the top, then clockwise. The colour shows how high the Sun stands at noon in Aventicum: dark in winter, gold in summer. The white marks are the equinoxes.","Flip through the years. The circle will not move: the spring equinox falls every year on {eqS}, the autumn one on {eqA}. Grass, snow and the passes come in the same weeks."],
+ c1b:"The Moon's circle",
+ c2h:"The Moon drifts",
+ c2p:["The right circle is the same calendar, but coloured by the Moon. Light waves are full moons, dark ones new moons.","Twelve lunar months are 11 days shorter than the year. So every year the whole wave slides back by 11 days, and every two or three years a thirteenth full moon fits into the year. The first full moon after the spring equinox (ringed in gold) wanders from {fa} to {fb}. That is why Easter falls on a different day each year: it is counted from the spring full moon."],
+ c2b:"The window",
+ c3h:"The window",
+ c3p:["Now both circles together. On the Sun's circle two narrow windows are lit. The spring one, {sw}: from the earliest to the latest first spring sign in 19 years. The autumn one, {aw}: the same for the first sign of return.","Flip through the years. The Moon's wave drifts, yet the bronze's first signs gather in two narrow windows. Always? Try to find the exceptions. Which day within the window is the Moon's choice: see which phase the sign fell on."],
+ c3b:"Nineteen years",
+ c4h:"Nineteen years together",
+ c4p:["Each ring is one year of the SAGA corpus, from 2014 inside to 2032 outside. On the left the first signs of spring and autumn: two tight clusters. On the right the full moons of the same years: scattered all around the circle.","{ok} of {tot} seasons hit the window. Three autumns, {bad}, give no sign of return: that autumn the larger spot only ever lies nearer, from 4–5 September on. They come eight years apart for a reason. 99 lunar months are only a day and a half longer than eight years, so the Moon returns to almost the same dates, and the exception with it."],
+ c4b:"What the bronze says",
+ c5h:"The Sun says when",
+ c5p:["The Sun sets the window: these days, once a year, it is time. The Moon picks the day within it, one day for everyone who has the bronze and the setting rule.","The herder's calendar does not break because the Moon wanders. The question remains whether all this is chance. The next hall puts it to the test."],
+ rule:"The Sun says when. The Moon says on which day.",
+ sunC:"Sun",moonC:"Moon",
+ phases:["new moon","young crescent","first quarter","waxing gibbous","full moon","waning gibbous","last quarter","old crescent"],
+ st1:"{y}: spring equinox {s}, autumn equinox {a}.",
+ st2:"{y}: {n} full moons in the year. First full moon after the spring equinox: {d}.",
+ st3:"{y}: drive up {s} (Moon: {ps}), return {a} (Moon: {pa}).",
+ st3x:"{y}: drive up {s} (Moon: {ps}). This autumn there is no sign of return: the larger spot only lies nearer, first on {a}, outside the window.",
+ lgSun:"height of the noon Sun",lgMoon:"lit part of the Moon",lgFull:"full moon",
+ lgB:"first spring sign: larger spot nearer",lgD:"first autumn sign: larger spot farther",lgX:"autumn without a “farther” sign",
+ yearAria:"Year",yPrev:"Previous year",yNext:"Next year",play:"Flip the years",stop:"Stop",
+ doors:"Where next?",dNext:"Next: By Chance?",dNextS:"Could it be a coincidence?",dPrev:"Back: The Setting Rule",dPrevS:"How the Moon sets the bronze",
+ dAlley:"To the central avenue",dAlleyS:"Back to the museum courtyard",dRestart:"Start again",dRestartS:"Walk through the hall again",dDeep:"Go deeper",dDeepS:"Nineteen years day by day, and where the dates come from",dBack:"‹ Back to the hall",dTitle:"The Dodecahedron and the Seasons · deeper",
+ dh1:"Nineteen years day by day",
+ dLead:"All dates in this hall come from the daily records of the SAGA-19.1 corpus (2014–2032, Aventicum) and from the same model's ephemerides for true noon.",
+ s1h:"First signs and the Moon",
+ dt:["Year","Drive up: first “nearer”","Moon","Return: first “farther”","Moon","Full moons"],
+ noD:"none (first “nearer” {d})",
+ s1p:["The sign is the corpus's own label. S3: two spots, the larger one nearer the centre of the bronze. S4: the larger one farther away. The spring window {sw} and the autumn window {aw} run from the earliest to the latest first sign of its direction in 19 years."],
+ s2h:"Eight years",
+ s2p:["The three autumns without a sign of return stand eight years apart: 2015, 2023, 2031. Eight solar years make 2922 days, 99 lunar months make 2923.5 days. So after eight years the full moons return almost exactly to the same dates, and the bronze repeats the same year. The ancient Greeks knew this eight-year cycle as the octaeteris."],
+ s3h:"Another sign threshold",
+ s3p:["In the halls “By Chance?” and “The Dodecahedron and People” the sign is counted by a rule: the smaller spot has at least a quarter of the larger one's area. With that rule the windows become 19–31 March and 25 August – 2 September, and the autumns without a sign of return are 2020, 2023 and 2031. Again 35 of 38 seasons fall in the window."],
+ dfoot:"SAGA · hall X of XIII. Corpus: SAGA project, DOI 10.5281/zenodo.24988972.",
+ credit:"Data: SAGA-19.1 corpus, Aventicum, 2014–2032, true noon."},
+de:{hall:"Der Dodekaeder und die Jahreszeiten",langs:"Sprache",voice:"Vorlesen",voiceOff:"Vorlesen beenden",full:"Vollbild",fullExit:"Vollbild beenden",prev:"Vorherige Karte",
+ sky:"Zwei Jahreskreise: links die Sonne, rechts der Mond.",
+ sky0:"Zwei Kreise des Jahres {y}: links das Sonnenjahr, rechts dasselbe Jahr, vom Mond gefärbt.",
+ sky1:"Der Sonnenkreis {y}. Die Farbe zeigt die Höhe der Mittagssonne, dunkel im Winter, golden im Sommer.",
+ sky2:"Der Mondkreis {y}. Helle Wellen sind Vollmonde, dunkle Neumonde. Weiße Punkte sind Vollmonde.",
+ sky3:"Beide Kreise {y} mit Frühlings- und Herbstfenster und den ersten Zeichen der Bronze.",
+ sky4:"Neunzehn Ringe, 2014–2032. Links sammeln sich die ersten Zeichen der Jahreszeiten in zwei Fenstern. Rechts sind die Vollmonde über den ganzen Kreis verstreut.",
+ sky5:"Beide Kreise 2026 mit den Fenstern und den ersten Zeichen.",
+ c0h:"Der Dodekaeder und die Jahreszeiten",
+ c0p:["Ein Hirte lebt nach der Sonne. Die Sonne entscheidet, wann der Schnee schmilzt, wann in den Bergen Gras steht und wann sich die Pässe wieder schließen.","Die Bronze aber wird nach der Arbeitshypothese von SAGA nach dem Mond aufgestellt. Sonne und Mond gehen in verschiedenem Schritt. Dieser Saal handelt davon, wie der Dodekaeder sie versöhnt."],
+ c0b:"Der Sonnenkreis",
+ c1h:"Die Sonne steht still",
+ c1p:["Der linke Kreis ist das Jahr: Januar oben, dann im Uhrzeigersinn. Die Farbe zeigt, wie hoch die Sonne mittags in Aventicum steht: dunkel im Winter, golden im Sommer. Die weißen Striche sind die Tagundnachtgleichen.","Blättere durch die Jahre. Der Kreis rührt sich nicht: Die Frühlings-Tagundnachtgleiche fällt jedes Jahr auf den {eqS}, die herbstliche auf den {eqA}. Gras, Schnee und Pässe kommen in denselben Wochen."],
+ c1b:"Der Mondkreis",
+ c2h:"Der Mond wandert",
+ c2p:["Der rechte Kreis ist derselbe Kalender, aber vom Mond gefärbt. Helle Wellen sind Vollmonde, dunkle Neumonde.","Zwölf Mondmonate sind 11 Tage kürzer als das Jahr. Deshalb rutscht die ganze Welle jedes Jahr um 11 Tage zurück, und alle zwei bis drei Jahre passt ein dreizehnter Vollmond ins Jahr. Der erste Vollmond nach der Frühlings-Tagundnachtgleiche (golden umrandet) wandert zwischen dem {fa} und dem {fb}. Darum fällt auch Ostern jedes Jahr auf einen anderen Tag: Es wird vom Frühlingsvollmond aus gezählt."],
+ c2b:"Das Fenster",
+ c3h:"Das Fenster",
+ c3p:["Jetzt beide Kreise zusammen. Auf dem Sonnenkreis leuchten zwei schmale Fenster. Das Frühlingsfenster, {sw}: vom frühesten bis zum spätesten ersten Frühlingszeichen in 19 Jahren. Das Herbstfenster, {aw}: ebenso für das erste Zeichen der Rückkehr.","Blättere durch die Jahre. Die Mondwelle wandert, und doch sammeln sich die ersten Zeichen der Bronze in zwei schmalen Fenstern. Immer? Versuch, die Ausnahmen zu finden. Welcher Tag im Fenster, entscheidet der Mond: Sieh, auf welche Phase das Zeichen fiel."],
+ c3b:"Neunzehn Jahre",
+ c4h:"Neunzehn Jahre zusammen",
+ c4p:["Jeder Ring ist ein Jahr des SAGA-Korpus, von 2014 innen bis 2032 außen. Links die ersten Zeichen von Frühling und Herbst: zwei enge Trauben. Rechts die Vollmonde derselben Jahre: über den ganzen Kreis verstreut.","{ok} von {tot} Jahreszeiten treffen das Fenster. Drei Herbste, {bad}, geben kein Zeichen der Rückkehr: In jenem Herbst liegt der größere Fleck ab dem 4.–5. September nur näher. Sie liegen nicht zufällig acht Jahre auseinander. 99 Mondmonate sind nur anderthalb Tage länger als acht Jahre, so kehrt der Mond fast auf dieselben Daten zurück, und mit ihm die Ausnahme."],
+ c4b:"Was die Bronze sagt",
+ c5h:"Die Sonne sagt, wann",
+ c5p:["Die Sonne gibt das Fenster vor: an diesen Tagen, einmal im Jahr, ist es Zeit. Der Mond wählt darin den Tag, einen für alle, die die Bronze und die Aufstellregel haben.","Der Kalender des Hirten bricht nicht, weil der Mond wandert. Bleibt die Frage, ob das alles Zufall ist. Der nächste Saal prüft sie."],
+ rule:"Die Sonne sagt, wann. Der Mond sagt, an welchem Tag.",
+ sunC:"Sonne",moonC:"Mond",
+ phases:["Neumond","junge Sichel","erstes Viertel","zunehmender Mond","Vollmond","abnehmender Mond","letztes Viertel","alte Sichel"],
+ st1:"{y}: Frühlings-Tagundnachtgleiche {s}, herbstliche {a}.",
+ st2:"{y}: {n} Vollmonde im Jahr. Erster Vollmond nach der Frühlings-Tagundnachtgleiche: {d}.",
+ st3:"{y}: Auftrieb {s} (Mond: {ps}), Rückkehr {a} (Mond: {pa}).",
+ st3x:"{y}: Auftrieb {s} (Mond: {ps}). In diesem Herbst gibt es kein Zeichen der Rückkehr: der größere Fleck liegt nur näher, zuerst am {a}, außerhalb des Fensters.",
+ lgSun:"Höhe der Mittagssonne",lgMoon:"beleuchteter Teil des Mondes",lgFull:"Vollmond",
+ lgB:"erstes Frühlingszeichen: größerer Fleck näher",lgD:"erstes Herbstzeichen: größerer Fleck weiter",lgX:"Herbst ohne Zeichen „weiter“",
+ yearAria:"Jahr",yPrev:"Vorheriges Jahr",yNext:"Nächstes Jahr",play:"Jahre blättern",stop:"Anhalten",
+ doors:"Wohin jetzt?",dNext:"Weiter: Zufall?",dNextS:"Ist es vielleicht ein Zufall?",dPrev:"Zurück: Die Aufstellregel",dPrevS:"Wie der Mond die Bronze aufstellt",
+ dAlley:"Zur Hauptallee",dAlleyS:"Zurück in den Museumshof",dRestart:"Von vorn beginnen",dRestartS:"Den Saal noch einmal gehen",dDeep:"Tiefer",dDeepS:"Neunzehn Jahre Tag für Tag und woher die Daten stammen",dBack:"‹ Zurück zum Saal",dTitle:"Der Dodekaeder und die Jahreszeiten · tiefer",
+ dh1:"Neunzehn Jahre Tag für Tag",
+ dLead:"Alle Daten des Saals stammen aus den Tagesdatensätzen des Korpus SAGA-19.1 (2014–2032, Aventicum) und aus den Ephemeriden desselben Modells für den wahren Mittag.",
+ s1h:"Erste Zeichen und der Mond",
+ dt:["Jahr","Auftrieb: erstes „näher“","Mond","Rückkehr: erstes „weiter“","Mond","Vollmonde"],
+ noD:"keines (erstes „näher“ {d})",
+ s1p:["Das Zeichen ist die Markierung des Korpus selbst. S3: zwei Flecken, der größere näher an der Mitte der Bronze. S4: der größere weiter weg. Das Frühlingsfenster {sw} und das Herbstfenster {aw} reichen vom frühesten bis zum spätesten ersten Zeichen seiner Richtung in 19 Jahren."],
+ s2h:"Acht Jahre",
+ s2p:["Die drei Herbste ohne Zeichen der Rückkehr liegen acht Jahre auseinander: 2015, 2023, 2031. Acht Sonnenjahre sind 2922 Tage, 99 Mondmonate 2923,5 Tage. Deshalb kehren die Vollmonde nach acht Jahren fast genau auf dieselben Daten zurück, und die Bronze wiederholt dasselbe Jahr. Die alten Griechen kannten diesen Achtjahreszyklus als Oktaëteris."],
+ s3h:"Eine andere Zeichenschwelle",
+ s3p:["In den Sälen „Zufall?“ und „Der Dodekaeder und die Menschen“ wird das Zeichen nach einer Regel gezählt: Der kleinere Fleck hat mindestens ein Viertel der Fläche des größeren. Mit dieser Regel werden die Fenster zum 19.–31. März und 25. August – 2. September, und ohne Zeichen der Rückkehr bleiben die Herbste 2020, 2023 und 2031. Wieder fallen 35 von 38 Jahreszeiten ins Fenster."],
+ dfoot:"SAGA · Saal X von XIII. Korpus: Projekt SAGA, DOI 10.5281/zenodo.24988972.",
+ credit:"Daten: Korpus SAGA-19.1, Aventicum, 2014–2032, wahrer Mittag."},
+fr:{hall:"Le dodécaèdre et les saisons",langs:"Langue",voice:"Lire à voix haute",voiceOff:"Arrêter la lecture",full:"Plein écran",fullExit:"Quitter le plein écran",prev:"Carte précédente",
+ sky:"Deux cercles de l’année : le Soleil à gauche, la Lune à droite.",
+ sky0:"Deux cercles de l’année {y} : à gauche l’année du Soleil, à droite la même année colorée par la Lune.",
+ sky1:"Le cercle du Soleil en {y}. La couleur montre la hauteur du Soleil à midi, sombre en hiver, dorée en été.",
+ sky2:"Le cercle de la Lune en {y}. Les vagues claires sont les pleines lunes, les sombres les nouvelles lunes. Les points blancs sont les pleines lunes.",
+ sky3:"Les deux cercles de {y} avec la fenêtre de printemps, celle d’automne et les premiers signes du bronze.",
+ sky4:"Dix-neuf anneaux, 2014–2032. À gauche, les premiers signes des saisons se rassemblent dans deux fenêtres. À droite, les pleines lunes sont dispersées sur tout le cercle.",
+ sky5:"Les deux cercles de 2026 avec les fenêtres et les premiers signes.",
+ c0h:"Le dodécaèdre et les saisons",
+ c0p:["Un berger vit au rythme du Soleil. C’est le Soleil qui décide quand la neige fond, quand l’herbe pousse en montagne et quand les cols se ferment de nouveau.","Mais le bronze, selon l’hypothèse de travail de SAGA, se pose d’après la Lune. Le Soleil et la Lune marchent d’un pas différent. Cette salle montre comment le dodécaèdre les réconcilie."],
+ c0b:"Le cercle du Soleil",
+ c1h:"Le Soleil reste en place",
+ c1p:["Le cercle de gauche est l’année : janvier en haut, puis dans le sens des aiguilles d’une montre. La couleur montre la hauteur du Soleil à midi à Aventicum : sombre en hiver, dorée en été. Les traits blancs sont les équinoxes.","Fais défiler les années. Le cercle ne bouge pas : l’équinoxe de printemps tombe chaque année le {eqS}, celui d’automne le {eqA}. L’herbe, la neige et les cols reviennent les mêmes semaines."],
+ c1b:"Le cercle de la Lune",
+ c2h:"La Lune se décale",
+ c2p:["Le cercle de droite est le même calendrier, mais coloré par la Lune. Les vagues claires sont les pleines lunes, les sombres les nouvelles lunes.","Douze mois lunaires sont plus courts que l’année de 11 jours. Chaque année toute la vague recule donc de 11 jours, et tous les deux ou trois ans une treizième pleine lune trouve place dans l’année. La première pleine lune après l’équinoxe de printemps (cerclée d’or) erre du {fa} au {fb}. C’est pourquoi Pâques change de date chaque année : on la compte à partir de la pleine lune de printemps."],
+ c2b:"La fenêtre",
+ c3h:"La fenêtre",
+ c3p:["Voici les deux cercles ensemble. Sur celui du Soleil, deux fenêtres étroites sont éclairées. Celle de printemps, {sw} : du plus précoce au plus tardif premier signe de printemps en 19 ans. Celle d’automne, {aw} : de même pour le premier signe du retour.","Fais défiler les années. La vague de la Lune se décale, et pourtant les premiers signes du bronze se rassemblent dans deux fenêtres étroites. Toujours ? Essaie de trouver les exceptions. Quel jour dans la fenêtre, c’est la Lune qui le choisit : regarde sur quelle phase le signe est tombé."],
+ c3b:"Dix-neuf ans",
+ c4h:"Dix-neuf ans ensemble",
+ c4p:["Chaque anneau est une année du corpus SAGA, de 2014 au centre à 2032 à l’extérieur. À gauche, les premiers signes du printemps et de l’automne : deux grappes serrées. À droite, les pleines lunes des mêmes années : dispersées sur tout le cercle.","{ok} saisons sur {tot} tombent dans la fenêtre. Trois automnes, {bad}, ne donnent pas de signe du retour : cet automne-là, à partir du 4–5 septembre, la grande tache n’est que plus près. Ils sont espacés de huit ans, et ce n’est pas un hasard. 99 mois lunaires ne dépassent huit ans que d’un jour et demi, si bien que la Lune revient presque aux mêmes dates, et l’exception avec elle."],
+ c4b:"Ce que dit le bronze",
+ c5h:"Le Soleil dit quand",
+ c5p:["Le Soleil fixe la fenêtre : c’est en ces jours, une fois par an, qu’il est temps. La Lune y choisit le jour, le même pour tous ceux qui ont le bronze et la règle de pose.","Le calendrier du berger ne se brise pas parce que la Lune erre. Reste à savoir si tout cela n’est pas un hasard. La salle suivante le met à l’épreuve."],
+ rule:"Le Soleil dit quand. La Lune dit quel jour.",
+ sunC:"Soleil",moonC:"Lune",
+ phases:["nouvelle lune","jeune croissant","premier quartier","lune gibbeuse croissante","pleine lune","lune gibbeuse décroissante","dernier quartier","vieux croissant"],
+ st1:"{y} : équinoxe de printemps le {s}, équinoxe d’automne le {a}.",
+ st2:"{y} : {n} pleines lunes dans l’année. Première pleine lune après l’équinoxe de printemps : {d}.",
+ st3:"{y} : montée le {s} (Lune : {ps}), retour le {a} (Lune : {pa}).",
+ st3x:"{y} : montée le {s} (Lune : {ps}). Cet automne il n’y a pas de signe du retour : la grande tache n’est que plus près, d’abord le {a}, hors de la fenêtre.",
+ lgSun:"hauteur du Soleil à midi",lgMoon:"partie éclairée de la Lune",lgFull:"pleine lune",
+ lgB:"premier signe de printemps : grande tache plus près",lgD:"premier signe d’automne : grande tache plus loin",lgX:"automne sans signe « plus loin »",
+ yearAria:"Année",yPrev:"Année précédente",yNext:"Année suivante",play:"Faire défiler les années",stop:"Arrêter",
+ doors:"Et maintenant ?",dNext:"Suite : Un hasard ?",dNextS:"Et si c’était une coïncidence ?",dPrev:"Retour : La règle de pose",dPrevS:"Comment la Lune pose le bronze",
+ dAlley:"Vers l’allée centrale",dAlleyS:"Retour à la cour du musée",dRestart:"Recommencer",dRestartS:"Parcourir la salle à nouveau",dDeep:"Aller plus loin",dDeepS:"Dix-neuf ans jour par jour, et d’où viennent les dates",dBack:"‹ Retour à la salle",dTitle:"Le dodécaèdre et les saisons · plus loin",
+ dh1:"Dix-neuf ans jour par jour",
+ dLead:"Toutes les dates de la salle viennent des relevés quotidiens du corpus SAGA-19.1 (2014–2032, Aventicum) et des éphémérides du même modèle pour le midi vrai.",
+ s1h:"Les premiers signes et la Lune",
+ dt:["Année","Montée : premier « plus près »","Lune","Retour : premier « plus loin »","Lune","Pleines lunes"],
+ noD:"aucun (premier « plus près » le {d})",
+ s1p:["Le signe est l’étiquette du corpus lui-même. S3 : deux taches, la plus grande plus près du centre du bronze. S4 : la plus grande plus loin. La fenêtre de printemps {sw} et celle d’automne {aw} vont du plus précoce au plus tardif premier signe de leur sens en 19 ans."],
+ s2h:"Huit ans",
+ s2p:["Les trois automnes sans signe du retour sont espacés de huit ans : 2015, 2023, 2031. Huit années solaires font 2922 jours, 99 mois lunaires 2923,5 jours. Après huit ans, les pleines lunes reviennent donc presque exactement aux mêmes dates, et le bronze répète la même année. Les Grecs anciens connaissaient ce cycle de huit ans sous le nom d’octaétéride."],
+ s3h:"Un autre seuil du signe",
+ s3p:["Dans les salles « Un hasard ? » et « Le dodécaèdre et les hommes », le signe est compté selon une règle : la plus petite tache a au moins le quart de la surface de la plus grande. Avec cette règle, les fenêtres deviennent du 19 au 31 mars et du 25 août au 2 septembre, et les automnes sans signe du retour sont 2020, 2023 et 2031. Là encore, 35 saisons sur 38 tombent dans la fenêtre."],
+ dfoot:"SAGA · salle X sur XIII. Corpus : projet SAGA, DOI 10.5281/zenodo.24988972.",
+ credit:"Données : corpus SAGA-19.1, Aventicum, 2014–2032, midi vrai."},
+it:{hall:"Il dodecaedro e le stagioni",langs:"Lingua",voice:"Leggi ad alta voce",voiceOff:"Interrompi la lettura",full:"Schermo intero",fullExit:"Esci da schermo intero",prev:"Scheda precedente",
+ sky:"Due cerchi dell’anno: a sinistra il Sole, a destra la Luna.",
+ sky0:"Due cerchi dell’anno {y}: a sinistra l’anno del Sole, a destra lo stesso anno colorato dalla Luna.",
+ sky1:"Il cerchio del Sole nel {y}. Il colore mostra l’altezza del Sole a mezzogiorno, scuro d’inverno, dorato d’estate.",
+ sky2:"Il cerchio della Luna nel {y}. Le onde chiare sono lune piene, quelle scure lune nuove. I punti bianchi sono lune piene.",
+ sky3:"Entrambi i cerchi del {y} con la finestra di primavera, quella d’autunno e i primi segni del bronzo.",
+ sky4:"Diciannove anelli, 2014–2032. A sinistra i primi segni delle stagioni si raccolgono in due finestre. A destra le lune piene sono sparse su tutto il cerchio.",
+ sky5:"Entrambi i cerchi del 2026 con le finestre e i primi segni.",
+ c0h:"Il dodecaedro e le stagioni",
+ c0p:["Un pastore vive secondo il Sole. È il Sole a decidere quando si scioglie la neve, quando in montagna c’è erba e quando i passi si richiudono.","Ma il bronzo, secondo l’ipotesi di lavoro di SAGA, si posa secondo la Luna. Il Sole e la Luna camminano con passo diverso. Questa sala racconta come il dodecaedro li mette d’accordo."],
+ c0b:"Il cerchio del Sole",
+ c1h:"Il Sole resta fermo",
+ c1p:["Il cerchio a sinistra è l’anno: gennaio in alto, poi in senso orario. Il colore mostra quanto è alto il Sole a mezzogiorno ad Aventicum: scuro d’inverno, dorato d’estate. I trattini bianchi sono gli equinozi.","Sfoglia gli anni. Il cerchio non si sposta: l’equinozio di primavera cade ogni anno il {eqS}, quello d’autunno il {eqA}. Erba, neve e passi arrivano nelle stesse settimane."],
+ c1b:"Il cerchio della Luna",
+ c2h:"La Luna si sposta",
+ c2p:["Il cerchio a destra è lo stesso calendario, ma colorato dalla Luna. Le onde chiare sono lune piene, quelle scure lune nuove.","Dodici mesi lunari sono 11 giorni più corti dell’anno. Così ogni anno tutta l’onda scivola indietro di 11 giorni, e ogni due o tre anni nell’anno entra una tredicesima luna piena. La prima luna piena dopo l’equinozio di primavera (cerchiata d’oro) vaga dal {fa} al {fb}. Per questo anche la Pasqua cambia data ogni anno: si conta dalla luna piena di primavera."],
+ c2b:"La finestra",
+ c3h:"La finestra",
+ c3p:["Ora i due cerchi insieme. Su quello del Sole si accendono due finestre strette. Quella di primavera, {sw}: dal primo segno di primavera più precoce al più tardivo in 19 anni. Quella d’autunno, {aw}: lo stesso per il primo segno del ritorno.","Sfoglia gli anni. L’onda della Luna si sposta, eppure i primi segni del bronzo si raccolgono in due finestre strette. Sempre? Prova a trovare le eccezioni. Quale giorno nella finestra lo sceglie la Luna: guarda su quale fase è caduto il segno."],
+ c3b:"Diciannove anni",
+ c4h:"Diciannove anni insieme",
+ c4p:["Ogni anello è un anno del corpus SAGA, dal 2014 all’interno al 2032 all’esterno. A sinistra i primi segni di primavera e d’autunno: due grappoli stretti. A destra le lune piene degli stessi anni: sparse su tutto il cerchio.","{ok} stagioni su {tot} cadono nella finestra. Tre autunni, {bad}, non danno il segno del ritorno: quell’autunno, dal 4–5 settembre, la macchia grande è solo più vicina. Non per caso distano otto anni. 99 mesi lunari superano otto anni di appena un giorno e mezzo, così la Luna torna quasi alle stesse date, e con lei l’eccezione."],
+ c4b:"Che cosa dice il bronzo",
+ c5h:"Il Sole dice quando",
+ c5p:["Il Sole stabilisce la finestra: in questi giorni, una volta l’anno, è tempo. La Luna sceglie al suo interno il giorno, uno per tutti quelli che hanno il bronzo e la regola di posa.","Il calendario del pastore non si spezza perché la Luna vaga. Resta da chiedersi se tutto questo non sia un caso. La sala successiva lo mette alla prova."],
+ rule:"Il Sole dice quando. La Luna dice in quale giorno.",
+ sunC:"Sole",moonC:"Luna",
+ phases:["luna nuova","falce crescente","primo quarto","gibbosa crescente","luna piena","gibbosa calante","ultimo quarto","falce calante"],
+ st1:"{y}: equinozio di primavera il {s}, d’autunno il {a}.",
+ st2:"{y}: {n} lune piene nell’anno. Prima luna piena dopo l’equinozio di primavera: {d}.",
+ st3:"{y}: salita il {s} (Luna: {ps}), ritorno il {a} (Luna: {pa}).",
+ st3x:"{y}: salita il {s} (Luna: {ps}). Quest’autunno non c’è il segno del ritorno: la macchia grande è solo più vicina, prima il {a}, fuori dalla finestra.",
+ lgSun:"altezza del Sole a mezzogiorno",lgMoon:"parte illuminata della Luna",lgFull:"luna piena",
+ lgB:"primo segno di primavera: macchia grande più vicina",lgD:"primo segno d’autunno: macchia grande più lontana",lgX:"autunno senza segno «più lontana»",
+ yearAria:"Anno",yPrev:"Anno precedente",yNext:"Anno successivo",play:"Sfoglia gli anni",stop:"Ferma",
+ doors:"Dove adesso?",dNext:"Avanti: Un caso?",dNextS:"E se fosse una coincidenza?",dPrev:"Indietro: La regola di posa",dPrevS:"Come la Luna posa il bronzo",
+ dAlley:"Al viale centrale",dAlleyS:"Torna al cortile del museo",dRestart:"Ricomincia",dRestartS:"Ripercorri la sala",dDeep:"Più a fondo",dDeepS:"Diciannove anni giorno per giorno, e da dove vengono le date",dBack:"‹ Torna alla sala",dTitle:"Il dodecaedro e le stagioni · più a fondo",
+ dh1:"Diciannove anni giorno per giorno",
+ dLead:"Tutte le date della sala vengono dai record giornalieri del corpus SAGA-19.1 (2014–2032, Aventicum) e dalle effemeridi dello stesso modello per il mezzogiorno vero.",
+ s1h:"I primi segni e la Luna",
+ dt:["Anno","Salita: primo «più vicina»","Luna","Ritorno: primo «più lontana»","Luna","Lune piene"],
+ noD:"nessuno (primo «più vicina» il {d})",
+ s1p:["Il segno è l’etichetta del corpus stesso. S3: due macchie, la più grande più vicina al centro del bronzo. S4: la più grande più lontana. La finestra di primavera {sw} e quella d’autunno {aw} vanno dal primo segno della propria direzione più precoce al più tardivo in 19 anni."],
+ s2h:"Otto anni",
+ s2p:["I tre autunni senza segno del ritorno distano otto anni: 2015, 2023, 2031. Otto anni solari fanno 2922 giorni, 99 mesi lunari 2923,5 giorni. Perciò dopo otto anni le lune piene tornano quasi esattamente alle stesse date, e il bronzo ripete lo stesso anno. Gli antichi Greci conoscevano questo ciclo di otto anni come octaeteride."],
+ s3h:"Un’altra soglia del segno",
+ s3p:["Nelle sale «Un caso?» e «Il dodecaedro e le persone» il segno si conta con una regola: la macchia più piccola ha almeno un quarto dell’area della più grande. Con questa regola le finestre diventano 19–31 marzo e 25 agosto – 2 settembre, e gli autunni senza segno del ritorno sono il 2020, il 2023 e il 2031. Di nuovo 35 stagioni su 38 cadono nella finestra."],
+ dfoot:"SAGA · sala X di XIII. Corpus: progetto SAGA, DOI 10.5281/zenodo.24988972.",
+ credit:"Dati: corpus SAGA-19.1, Aventicum, 2014–2032, mezzogiorno vero."}
+};
+// SAGA · зала 9 «Додекаедр і сезони». Сонце щороку однакове, місячні місяці щороку зсуваються,
+// а перший знак бронзи падає в те саме вікно. Дані: корпус SAGA-19.1 (мітки S3 = Б, S4 = Д),
+// висота полуденного Сонця й елонгація Місяця з моделі SAGA (Авентікум, істинний полудень). model/prep.py.
+window.HALL = (() => {
+const D = {"years":{"2014":{"n":365,"eq":[79.23,265.62],"full":[15.72,45.5,75.23,104.84,134.32,163.69,192.99,222.27,251.59,280.98,310.47,340.05],"new":[30.41,59.85,89.3,118.78,148.3,177.86,207.46,237.11,266.78,296.44,326.05,355.59],"el":[0,15,29,43,56,69,82,94,106,117,128,140,150,161,172,183,194,205,216,227,238,250,261,273,286,299,312,326,340,354,8,22,36,49,62,74,86,98,109,120,131,142,153,163,174,185,197,208,219,231,243,255,267,280,293,306,320,334,348,2,16,29,42,54,66,78,89,100,111,122,133,144,155,166,177,189,201,213,225,237,250,262,275,289,302,316,329,343,356,9,22,34,46,58,69,80,91,102,113,124,135,147,158,170,182,194,207,220,233,246,259,272,285,298,312,325,338,350,3,15,27,38,50,61,72,83,94,105,116,127,139,151,163,176,189,202,215,229,242,256,269,282,295,308,320,333,345,356,8,20,31,42,53,64,75,86,97,108,120,132,144,157,171,184,198,212,226,240,253,266,279,291,304,316,327,339,350,2,13,24,35,46,56,67,79,90,101,113,126,139,152,166,180,194,209,223,236,250,262,275,287,299,310,322,333,344,355,6,17,28,39,50,61,72,83,95,108,121,134,148,162,176,190,205,218,232,245,257,270,281,293,304,315,326,337,348,359,10,21,32,43,54,66,78,90,103,116,129,143,157,172,186,200,213,226,239,251,263,274,286,297,308,318,329,340,351,2,14,25,37,49,61,73,86,99,112,125,139,153,167,180,194,207,219,232,244,255,266,277,288,299,310,321,332,343,355,7,18,31,43,56,69,82,95,108,121,134,148,161,174,187,199,212,223,235,246,257,268,279,290,301,312,323,335,347,359,12,25,38,51,64,78,91,104,117,130,142,155,167,179,191,203,215,226,237,248,259,269,280,291,303,315,327,339,352,6,19,33,46,60,73,86,99,112,124],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.8,20.9,21.0,21.2,21.3,21.5,21.7,21.9,22.0,22.2,22.4,22.6,22.8,23.0,23.3,23.5,23.7,24.0,24.2,24.5,24.7,25.0,25.2,25.5,25.8,26.1,26.4,26.7,27.0,27.3,27.6,27.9,28.2,28.5,28.8,29.2,29.5,29.8,30.2,30.5,30.9,31.2,31.6,31.9,32.3,32.6,33.0,33.4,33.7,34.1,34.5,34.8,35.2,35.6,36.0,36.4,36.8,37.1,37.5,37.9,38.3,38.7,39.1,39.5,39.9,40.3,40.7,41.1,41.5,41.8,42.2,42.6,43.0,43.4,43.8,44.2,44.6,45.0,45.4,45.8,46.2,46.6,47.0,47.3,47.7,48.1,48.5,48.9,49.3,49.6,50.0,50.4,50.8,51.1,51.5,51.9,52.2,52.6,52.9,53.3,53.7,54.0,54.4,54.7,55.0,55.4,55.7,56.0,56.4,56.7,57.0,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60.0,60.3,60.5,60.8,61.0,61.3,61.5,61.8,62.0,62.3,62.5,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.3,64.4,64.6,64.8,64.9,65.1,65.2,65.3,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.4,65.3,65.2,65.1,64.9,64.8,64.6,64.4,64.3,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.5,62.3,62.1,61.8,61.6,61.3,61.1,60.8,60.6,60.3,60.0,59.8,59.5,59.2,58.9,58.6,58.3,58.0,57.7,57.4,57.1,56.8,56.5,56.2,55.8,55.5,55.2,54.8,54.5,54.2,53.8,53.5,53.1,52.8,52.4,52.0,51.7,51.3,51.0,50.6,50.2,49.9,49.5,49.1,48.7,48.4,48.0,47.6,47.2,46.8,46.5,46.1,45.7,45.3,44.9,44.5,44.1,43.8,43.4,43.0,42.6,42.2,41.8,41.4,41.0,40.6,40.2,39.9,39.5,39.1,38.7,38.3,37.9,37.6,37.2,36.8,36.4,36.0,35.7,35.3,34.9,34.5,34.2,33.8,33.4,33.1,32.7,32.4,32.0,31.7,31.3,31.0,30.6,30.3,29.9,29.6,29.3,29.0,28.6,28.3,28.0,27.7,27.4,27.1,26.8,26.5,26.2,25.9,25.7,25.4,25.1,24.9,24.6,24.3,24.1,23.9,23.6,23.4,23.2,23.0,22.7,22.5,22.3,22.2,22.0,21.8,21.6,21.5,21.3,21.1,21.0,20.9,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[89,1],[90,1],[91,1],[92,1],[93,1],[94,2],[95,2],[96,2],[101,2],[242,2],[243,2],[244,2],[248,2],[249,2],[250,2],[251,1],[253,2],[254,2],[255,2]],"fs":[89,1],"fa":[242,2],"nB":1,"nD":9,"opS":"WAN-5","opA":"WAX-2"},"2015":{"n":365,"eq":[79.47,265.87],"full":[4.72,34.48,64.27,94.02,123.67,153.2,182.61,211.96,241.29,270.64,300.03,329.48,358.99],"new":[20.06,49.5,78.92,108.31,137.7,167.11,196.58,226.14,255.8,285.53,315.27,344.96],"el":[136,148,160,172,183,194,206,217,227,238,249,260,271,282,294,306,319,332,345,359,13,27,41,55,68,81,94,106,118,130,141,152,164,175,186,197,207,218,229,240,251,262,274,286,298,311,325,339,353,7,21,35,49,62,75,87,99,111,122,133,145,155,166,177,188,199,210,221,232,243,255,267,279,292,305,319,333,347,1,15,29,42,55,68,80,92,103,114,125,136,147,158,169,180,191,202,213,225,237,249,261,274,287,301,314,328,342,356,9,23,36,49,61,73,84,95,106,117,128,139,150,161,172,184,195,207,220,232,245,257,270,284,297,310,324,337,351,4,17,29,42,54,65,76,87,98,109,120,131,142,154,165,178,190,203,215,228,241,255,268,281,294,307,320,333,346,359,11,23,35,46,57,68,79,90,101,112,123,135,147,159,172,185,198,212,225,239,252,265,278,291,304,317,329,341,353,5,17,28,39,50,61,72,82,94,105,116,128,141,154,167,181,194,208,222,236,249,262,275,288,300,312,324,336,347,358,10,21,31,42,53,64,75,86,98,110,122,135,148,162,176,190,204,218,232,245,258,271,283,295,307,318,329,340,351,2,13,24,35,46,57,68,79,91,103,116,129,143,157,171,185,199,213,227,240,253,265,277,289,300,311,322,333,343,354,5,16,27,38,50,61,73,85,98,111,124,137,151,165,180,194,207,221,233,246,258,269,281,292,303,313,324,335,346,357,8,20,31,43,55,67,80,93,106,119,132,146,160,174,187,200,213,226,238,249,261,272,283,293,304,315,326,337,349,0,12,25,37,50,62,75,88,101,114,127,141,154,167,180,193,205,217,229,240,251],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.9,21.0,21.2,21.3,21.5,21.6,21.8,22.0,22.2,22.4,22.6,22.8,23.0,23.2,23.4,23.7,23.9,24.1,24.4,24.7,24.9,25.2,25.4,25.7,26.0,26.3,26.6,26.9,27.2,27.5,27.8,28.1,28.4,28.8,29.1,29.4,29.7,30.1,30.4,30.8,31.1,31.5,31.8,32.2,32.5,32.9,33.3,33.6,34.0,34.4,34.8,35.1,35.5,35.9,36.3,36.7,37.0,37.4,37.8,38.2,38.6,39.0,39.4,39.8,40.2,40.6,41.0,41.4,41.7,42.1,42.5,42.9,43.3,43.7,44.1,44.5,44.9,45.3,45.7,46.1,46.5,46.9,47.3,47.6,48.0,48.4,48.8,49.2,49.5,49.9,50.3,50.7,51.0,51.4,51.8,52.1,52.5,52.9,53.2,53.6,53.9,54.3,54.6,55.0,55.3,55.6,56.0,56.3,56.6,56.9,57.2,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.6,59.9,60.2,60.5,60.7,61.0,61.2,61.5,61.7,62.0,62.2,62.4,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.2,64.4,64.6,64.7,64.9,65.0,65.2,65.3,65.4,65.5,65.7,65.8,65.9,66.0,66.0,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.2,65.1,64.9,64.8,64.6,64.5,64.3,64.1,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.3,62.1,61.9,61.6,61.4,61.1,60.9,60.6,60.4,60.1,59.8,59.5,59.3,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.9,56.6,56.2,55.9,55.6,55.2,54.9,54.6,54.2,53.9,53.5,53.2,52.8,52.5,52.1,51.8,51.4,51.1,50.7,50.3,50.0,49.6,49.2,48.8,48.5,48.1,47.7,47.3,46.9,46.6,46.2,45.8,45.4,45.0,44.6,44.2,43.8,43.5,43.1,42.7,42.3,41.9,41.5,41.1,40.7,40.3,40.0,39.6,39.2,38.8,38.4,38.0,37.6,37.3,36.9,36.5,36.1,35.7,35.4,35.0,34.6,34.3,33.9,33.5,33.2,32.8,32.4,32.1,31.7,31.4,31.0,30.7,30.4,30.0,29.7,29.4,29.0,28.7,28.4,28.1,27.8,27.5,27.2,26.9,26.6,26.3,26.0,25.7,25.4,25.2,24.9,24.7,24.4,24.2,23.9,23.7,23.5,23.2,23.0,22.8,22.6,22.4,22.2,22.0,21.8,21.7,21.5,21.3,21.2,21.0,20.9,20.8,20.6,20.5,20.4,20.3,20.2,20.1,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[83,1],[84,1],[85,1],[86,1],[88,2],[89,2],[90,2],[91,2],[92,2],[93,1],[94,1],[95,1],[101,2],[102,2],[103,2],[104,2],[247,1],[248,1],[249,1],[250,1],[251,1],[252,1],[255,1],[256,1],[257,1],[258,1],[261,1],[262,1],[263,1],[267,1],[268,1]],"fs":[83,1],"fa":[247,1],"nB":15,"nD":0,"opS":"WAX-2","opA":"WAN-2"},"2016":{"n":366,"eq":[79.71,266.12],"full":[23.59,53.28,83.02,112.75,142.41,171.98,201.47,230.91,260.32,289.71,319.11,348.53],"new":[9.58,39.12,68.59,97.99,127.34,156.65,185.98,215.38,244.9,274.54,304.27,334.04,363.8],"el":[262,273,284,294,306,317,329,340,353,5,18,31,44,57,70,84,97,110,123,135,148,161,173,185,197,208,219,230,241,252,263,274,285,296,308,320,332,345,358,12,25,39,52,66,79,92,105,117,130,142,154,165,177,188,199,210,221,232,243,254,265,276,288,300,312,325,338,352,6,20,34,48,61,74,87,100,112,124,135,147,158,169,180,191,202,212,223,234,245,257,268,280,292,305,318,332,346,0,14,28,42,56,69,82,94,106,117,128,139,150,161,172,183,194,205,216,227,238,250,262,274,287,300,313,327,341,355,9,23,37,50,63,75,87,99,110,121,132,143,154,164,175,187,198,209,221,233,245,257,270,282,296,309,323,337,351,5,19,32,45,57,69,80,92,103,113,124,135,146,157,169,180,192,204,216,228,241,253,266,279,293,306,320,333,347,0,13,26,38,50,62,73,84,95,106,117,128,139,151,162,174,187,199,212,224,237,251,264,277,290,304,317,330,343,355,8,20,31,43,54,65,76,87,98,109,120,132,144,156,168,181,194,208,221,234,248,261,274,287,300,313,325,338,349,1,13,24,35,46,57,68,79,90,101,113,124,137,149,162,176,189,203,217,231,244,258,271,283,296,308,320,331,343,354,5,16,27,38,49,60,71,82,93,105,117,130,143,156,170,184,198,212,226,240,253,266,278,290,302,313,324,335,346,357,8,19,30,41,52,63,74,86,98,110,123,136,150,164,178,193,207,221,234,247,259,271,283,294,305,316,327,338,349,360,11,22,33,44,55,67,79,91,104,117,130,144,158,173,187,201,214,227,240,252,263,274,286,296,307,318,329,340,351,2,14,25],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,21.0,21.1,21.3,21.4,21.6,21.8,21.9,22.1,22.3,22.5,22.7,22.9,23.2,23.4,23.6,23.8,24.1,24.3,24.6,24.8,25.1,25.4,25.7,25.9,26.2,26.5,26.8,27.1,27.4,27.7,28.0,28.4,28.7,29.0,29.3,29.7,30.0,30.3,30.7,31.0,31.4,31.7,32.1,32.5,32.8,33.2,33.6,33.9,34.3,34.7,35.0,35.4,35.8,36.2,36.6,37.0,37.3,37.7,38.1,38.5,38.9,39.3,39.7,40.1,40.5,40.9,41.3,41.7,42.1,42.4,42.8,43.2,43.6,44.0,44.4,44.8,45.2,45.6,46.0,46.4,46.8,47.2,47.5,47.9,48.3,48.7,49.1,49.5,49.8,50.2,50.6,51.0,51.3,51.7,52.1,52.4,52.8,53.1,53.5,53.8,54.2,54.5,54.9,55.2,55.5,55.9,56.2,56.5,56.9,57.2,57.5,57.8,58.1,58.4,58.7,59.0,59.3,59.6,59.8,60.1,60.4,60.7,60.9,61.2,61.4,61.7,61.9,62.1,62.4,62.6,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.2,64.4,64.5,64.7,64.8,65.0,65.1,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.4,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.3,65.1,65.0,64.8,64.7,64.5,64.4,64.2,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.4,62.2,61.9,61.7,61.5,61.2,61.0,60.7,60.4,60.2,59.9,59.6,59.3,59.1,58.8,58.5,58.2,57.9,57.6,57.3,56.9,56.6,56.3,56.0,55.7,55.3,55.0,54.7,54.3,54.0,53.6,53.3,52.9,52.6,52.2,51.9,51.5,51.1,50.8,50.4,50.0,49.7,49.3,48.9,48.5,48.2,47.8,47.4,47.0,46.6,46.3,45.9,45.5,45.1,44.7,44.3,43.9,43.6,43.2,42.8,42.4,42.0,41.6,41.2,40.8,40.4,40.1,39.7,39.3,38.9,38.5,38.1,37.7,37.4,37.0,36.6,36.2,35.8,35.5,35.1,34.7,34.4,34.0,33.6,33.3,32.9,32.5,32.2,31.8,31.5,31.1,30.8,30.4,30.1,29.8,29.4,29.1,28.8,28.5,28.2,27.8,27.5,27.2,26.9,26.6,26.4,26.1,25.8,25.5,25.2,25.0,24.7,24.5,24.2,24.0,23.7,23.5,23.3,23.1,22.8,22.6,22.4,22.2,22.1,21.9,21.7,21.5,21.4,21.2,21.1,20.9,20.8,20.7,20.6,20.4,20.3,20.2,20.2,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[79,1],[80,1],[81,1],[85,1],[87,2],[92,1],[93,1],[94,1],[95,2],[98,2],[99,2],[100,2],[101,2],[102,2],[103,2],[104,2],[238,2],[239,2],[240,2],[244,2],[245,2],[246,2],[247,2],[248,2],[249,2],[250,2],[251,2],[252,2],[253,2],[254,2],[255,2],[256,2],[259,1],[262,1],[263,1],[264,1]],"fs":[79,1],"fa":[238,2],"nB":4,"nD":16,"opS":"WAX-4","opA":"WAN-3"},"2017":{"n":365,"eq":[78.96,265.35],"full":[12.0,41.54,71.14,100.78,130.43,160.07,189.69,219.27,248.81,278.3,307.75,337.18],"new":[27.51,57.13,86.64,116.03,145.34,174.62,203.92,233.29,262.76,292.33,322.02,351.79],"el":[37,49,61,73,86,99,112,125,139,153,166,180,193,206,219,231,243,254,265,276,287,298,309,320,331,342,354,6,18,30,43,55,68,81,94,107,121,134,147,160,173,186,198,210,222,233,245,256,266,277,288,299,311,322,334,346,358,11,24,37,50,64,77,90,103,116,129,142,154,166,178,190,202,213,224,235,246,257,268,279,290,302,314,326,338,351,5,18,32,46,60,73,86,99,112,124,136,148,160,171,183,194,205,216,227,238,249,260,271,282,294,306,319,332,346,360,14,28,42,56,69,82,95,107,119,130,142,153,164,175,186,197,208,219,230,241,252,264,275,288,300,313,327,341,355,9,24,38,51,64,77,89,101,113,124,135,146,157,168,179,190,201,212,223,235,246,258,270,283,295,309,323,337,351,5,19,33,46,59,72,84,95,106,118,129,140,150,161,172,183,195,206,217,229,241,253,266,279,292,306,319,333,347,1,15,28,41,53,65,77,88,99,110,121,132,143,154,165,177,188,200,212,224,237,250,263,276,289,302,316,330,343,356,9,22,34,46,58,69,81,92,102,113,124,135,147,158,170,182,195,207,220,233,246,260,273,286,299,312,325,338,351,3,15,27,39,50,61,72,83,94,105,116,127,139,151,163,176,189,202,216,229,243,256,269,282,295,308,320,332,344,356,8,19,30,41,52,63,74,85,96,107,119,131,143,156,170,183,197,211,225,239,252,265,278,290,302,314,326,337,349,360,11,22,33,43,54,65,76,87,99,111,123,136,149,163,177,192,206,220,233,247,259,272,284,296,307,318,329,340,351,2,13,24,35,46,57,68,79,91,103,116,129,143,157],"alt":[20.2,20.2,20.3,20.5,20.6,20.7,20.8,20.9,21.1,21.2,21.4,21.6,21.7,21.9,22.1,22.3,22.5,22.7,22.9,23.1,23.3,23.6,23.8,24.0,24.3,24.5,24.8,25.0,25.3,25.6,25.9,26.2,26.4,26.7,27.0,27.3,27.6,28.0,28.3,28.6,28.9,29.3,29.6,29.9,30.3,30.6,30.9,31.3,31.7,32.0,32.4,32.7,33.1,33.5,33.8,34.2,34.6,35.0,35.3,35.7,36.1,36.5,36.9,37.2,37.6,38.0,38.4,38.8,39.2,39.6,40.0,40.4,40.8,41.2,41.6,42.0,42.3,42.7,43.1,43.5,43.9,44.3,44.7,45.1,45.5,45.9,46.3,46.7,47.1,47.4,47.8,48.2,48.6,49.0,49.4,49.7,50.1,50.5,50.9,51.2,51.6,52.0,52.3,52.7,53.0,53.4,53.8,54.1,54.4,54.8,55.1,55.5,55.8,56.1,56.5,56.8,57.1,57.4,57.7,58.0,58.3,58.6,58.9,59.2,59.5,59.8,60.1,60.3,60.6,60.9,61.1,61.4,61.6,61.9,62.1,62.3,62.5,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.1,64.3,64.5,64.6,64.8,65.0,65.1,65.2,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.0,65.9,65.9,65.8,65.6,65.5,65.4,65.3,65.2,65.0,64.9,64.7,64.6,64.4,64.2,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.4,62.2,62.0,61.8,61.5,61.3,61.0,60.8,60.5,60.2,60.0,59.7,59.4,59.1,58.8,58.5,58.2,57.9,57.6,57.3,57.0,56.7,56.4,56.1,55.7,55.4,55.1,54.7,54.4,54.1,53.7,53.4,53.0,52.7,52.3,52.0,51.6,51.2,50.9,50.5,50.1,49.8,49.4,49.0,48.6,48.3,47.9,47.5,47.1,46.7,46.4,46.0,45.6,45.2,44.8,44.4,44.0,43.6,43.3,42.9,42.5,42.1,41.7,41.3,40.9,40.5,40.1,39.8,39.4,39.0,38.6,38.2,37.8,37.4,37.1,36.7,36.3,35.9,35.6,35.2,34.8,34.4,34.1,33.7,33.3,33.0,32.6,32.3,31.9,31.6,31.2,30.9,30.5,30.2,29.9,29.5,29.2,28.9,28.6,28.2,27.9,27.6,27.3,27.0,26.7,26.4,26.1,25.9,25.6,25.3,25.0,24.8,24.5,24.3,24.0,23.8,23.6,23.3,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.7,21.6,21.4,21.3,21.1,21.0,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,19.9,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[86,1],[87,1],[88,1],[89,1],[90,1],[92,2],[93,2],[97,2],[98,2],[99,2],[106,2],[240,2],[245,2],[246,2],[247,2],[248,2],[249,2],[253,1]],"fs":[86,1],"fa":[240,2],"nB":1,"nD":6,"opS":"WAN-5","opA":"WAX-2"},"2018":{"n":365,"eq":[79.2,265.6],"full":[1.62,31.07,60.55,90.04,119.56,149.12,178.72,208.36,238.02,267.64,297.23,326.76,356.26],"new":[16.61,46.39,76.06,105.6,135.01,164.34,193.63,222.93,252.27,281.69,311.2,340.83],"el":[171,185,200,213,227,240,253,265,276,288,299,310,321,332,343,353,4,15,26,37,49,60,72,84,97,110,123,137,151,165,179,193,206,220,232,245,257,268,279,290,301,312,323,334,345,356,7,18,30,42,54,66,79,92,105,118,132,145,159,173,186,199,212,224,236,248,259,270,281,292,303,314,325,336,347,359,11,24,36,49,62,75,88,101,114,127,141,154,167,179,192,204,216,228,239,250,261,272,283,294,305,316,328,340,352,5,18,31,45,58,71,84,97,110,123,136,149,161,173,185,197,208,220,231,242,252,263,274,285,297,309,321,333,346,360,13,27,41,55,68,81,94,107,119,132,144,156,167,179,190,201,212,223,234,245,256,267,278,290,302,315,328,341,355,9,23,37,51,65,78,90,103,115,127,138,150,161,172,183,194,205,216,227,238,249,260,272,284,297,310,323,337,351,5,19,33,47,60,73,86,98,110,121,132,143,154,165,176,187,198,209,220,231,243,254,267,279,292,305,319,333,347,1,15,29,42,55,68,80,92,103,114,125,136,147,158,169,180,191,202,214,225,237,250,262,275,288,301,315,328,342,356,10,23,36,49,61,73,84,96,107,117,128,139,150,161,173,184,196,208,220,233,245,258,271,284,297,311,324,338,351,4,17,30,42,53,65,76,87,98,109,119,130,142,153,165,177,190,202,215,228,241,254,267,280,293,306,319,332,345,358,10,22,33,45,56,67,78,88,99,110,122,133,145,157,170,183,196,210,223,236,250,263,276,289,301,314,326,338,350,2,13,25,36,46,57,68,79,90,101,113,125,137,150,163,176,190,204,218,232,245,258,271,284,296],"alt":[20.1,20.2,20.3,20.4,20.5,20.7,20.8,20.9,21.1,21.2,21.4,21.5,21.7,21.9,22.0,22.2,22.4,22.6,22.8,23.0,23.3,23.5,23.7,24.0,24.2,24.5,24.7,25.0,25.3,25.5,25.8,26.1,26.4,26.7,27.0,27.3,27.6,27.9,28.2,28.5,28.8,29.2,29.5,29.8,30.2,30.5,30.9,31.2,31.6,31.9,32.3,32.6,33.0,33.4,33.7,34.1,34.5,34.9,35.2,35.6,36.0,36.4,36.8,37.1,37.5,37.9,38.3,38.7,39.1,39.5,39.9,40.3,40.7,41.1,41.5,41.9,42.3,42.6,43.0,43.4,43.8,44.2,44.6,45.0,45.4,45.8,46.2,46.6,47.0,47.4,47.7,48.1,48.5,48.9,49.3,49.6,50.0,50.4,50.8,51.1,51.5,51.9,52.2,52.6,53.0,53.3,53.7,54.0,54.4,54.7,55.0,55.4,55.7,56.0,56.4,56.7,57.0,57.3,57.6,58.0,58.3,58.6,58.9,59.1,59.4,59.7,60.0,60.3,60.5,60.8,61.1,61.3,61.6,61.8,62.0,62.3,62.5,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.3,64.4,64.6,64.8,64.9,65.1,65.2,65.3,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.4,65.3,65.2,65.1,64.9,64.8,64.6,64.4,64.3,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.5,62.3,62.0,61.8,61.6,61.3,61.1,60.8,60.6,60.3,60.0,59.8,59.5,59.2,58.9,58.6,58.3,58.0,57.7,57.4,57.1,56.8,56.5,56.1,55.8,55.5,55.2,54.8,54.5,54.1,53.8,53.5,53.1,52.8,52.4,52.0,51.7,51.3,51.0,50.6,50.2,49.9,49.5,49.1,48.7,48.4,48.0,47.6,47.2,46.8,46.4,46.1,45.7,45.3,44.9,44.5,44.1,43.7,43.4,43.0,42.6,42.2,41.8,41.4,41.0,40.6,40.2,39.9,39.5,39.1,38.7,38.3,37.9,37.5,37.2,36.8,36.4,36.0,35.6,35.3,34.9,34.5,34.2,33.8,33.4,33.1,32.7,32.4,32.0,31.6,31.3,31.0,30.6,30.3,29.9,29.6,29.3,29.0,28.6,28.3,28.0,27.7,27.4,27.1,26.8,26.5,26.2,25.9,25.6,25.4,25.1,24.8,24.6,24.3,24.1,23.9,23.6,23.4,23.2,23.0,22.7,22.5,22.3,22.1,22.0,21.8,21.6,21.4,21.3,21.1,21.0,20.9,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.0],"sig":[[81,1],[82,1],[83,1],[84,1],[85,1],[86,1],[87,1],[89,2],[91,2],[92,2],[95,1],[96,1],[97,1],[98,1],[100,2],[101,2],[243,2],[244,2],[247,1],[248,1],[250,2],[254,1],[255,1],[256,1],[257,1],[258,1],[259,1],[260,1],[261,1],[262,1],[264,1],[265,1],[266,1]],"fs":[81,1],"fa":[243,2],"nB":14,"nD":3,"opS":"WAX-2","opA":"WAN-2"},"2019":{"n":365,"eq":[79.43,265.85],"full":[20.73,50.17,79.59,108.99,138.41,167.88,197.42,227.04,256.71,286.41,316.1,345.74],"new":[5.58,35.39,65.18,94.89,124.47,153.94,183.32,212.65,241.96,271.3,300.68,330.16,359.74],"el":[308,320,331,342,354,5,16,26,37,48,59,70,81,92,104,116,129,142,156,170,184,198,212,226,239,252,265,277,289,301,312,323,334,345,356,7,17,28,39,50,61,73,85,97,109,122,136,149,163,178,192,206,220,233,246,258,270,282,293,304,315,326,336,347,358,9,20,31,43,54,66,78,91,103,116,130,144,158,172,186,200,213,226,239,251,262,273,284,295,306,317,328,339,350,1,13,25,36,48,61,73,86,99,112,126,139,153,167,180,193,206,219,231,243,254,265,276,287,298,309,320,331,343,354,6,19,31,44,57,69,82,96,109,122,136,149,162,175,187,200,212,223,235,246,257,268,279,290,301,312,324,336,348,1,14,27,40,53,67,80,93,106,119,132,145,157,170,181,193,205,216,227,238,249,260,271,282,293,305,317,330,343,356,9,23,37,50,64,77,90,103,116,128,140,152,164,175,187,198,209,220,230,241,252,264,275,287,299,311,324,337,351,5,19,33,47,61,74,87,99,112,123,135,146,158,169,180,191,201,212,223,234,245,257,268,280,293,305,319,332,346,1,15,29,43,56,69,82,94,106,117,129,140,150,161,172,183,194,205,216,227,239,250,262,274,287,300,314,327,342,356,10,24,38,51,63,76,87,99,110,121,132,143,153,164,175,187,198,209,221,233,245,257,269,282,295,309,323,337,351,4,18,31,44,56,68,79,90,101,112,123,134,145,156,167,179,191,202,214,227,239,252,265,278,291,304,318,331,345,358,11,23,36,47,59,70,81,92,103,114,125,136,147,159,171,183,196,208,221,234,247,260,274,287,300,313,326,338,351,3,15,27,38,49,60],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.9,21.0,21.2,21.3,21.5,21.6,21.8,22.0,22.2,22.4,22.6,22.8,23.0,23.2,23.4,23.7,23.9,24.2,24.4,24.7,24.9,25.2,25.5,25.7,26.0,26.3,26.6,26.9,27.2,27.5,27.8,28.1,28.4,28.8,29.1,29.4,29.8,30.1,30.4,30.8,31.1,31.5,31.8,32.2,32.6,32.9,33.3,33.6,34.0,34.4,34.8,35.1,35.5,35.9,36.3,36.7,37.1,37.4,37.8,38.2,38.6,39.0,39.4,39.8,40.2,40.6,41.0,41.4,41.8,42.2,42.6,42.9,43.3,43.7,44.1,44.5,44.9,45.3,45.7,46.1,46.5,46.9,47.3,47.6,48.0,48.4,48.8,49.2,49.6,49.9,50.3,50.7,51.1,51.4,51.8,52.2,52.5,52.9,53.2,53.6,53.9,54.3,54.6,55.0,55.3,55.6,56.0,56.3,56.6,56.9,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.6,59.9,60.2,60.5,60.7,61.0,61.2,61.5,61.7,62.0,62.2,62.4,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.2,64.4,64.6,64.7,64.9,65.0,65.2,65.3,65.4,65.5,65.7,65.8,65.9,66.0,66.0,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.2,65.1,64.9,64.8,64.6,64.5,64.3,64.1,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.3,62.1,61.9,61.6,61.4,61.1,60.9,60.6,60.4,60.1,59.8,59.5,59.3,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.9,56.5,56.2,55.9,55.6,55.2,54.9,54.6,54.2,53.9,53.5,53.2,52.8,52.5,52.1,51.8,51.4,51.0,50.7,50.3,49.9,49.6,49.2,48.8,48.4,48.1,47.7,47.3,46.9,46.5,46.2,45.8,45.4,45.0,44.6,44.2,43.8,43.4,43.1,42.7,42.3,41.9,41.5,41.1,40.7,40.3,39.9,39.6,39.2,38.8,38.4,38.0,37.6,37.3,36.9,36.5,36.1,35.7,35.4,35.0,34.6,34.3,33.9,33.5,33.2,32.8,32.4,32.1,31.7,31.4,31.0,30.7,30.4,30.0,29.7,29.4,29.0,28.7,28.4,28.1,27.8,27.5,27.2,26.9,26.6,26.3,26.0,25.7,25.4,25.2,24.9,24.7,24.4,24.2,23.9,23.7,23.4,23.2,23.0,22.8,22.6,22.4,22.2,22.0,21.8,21.7,21.5,21.3,21.2,21.0,20.9,20.8,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[77,1],[78,1],[81,1],[82,1],[83,1],[89,1],[90,1],[93,1],[94,2],[95,2],[96,2],[97,2],[98,2],[99,2],[100,2],[101,2],[102,2],[237,2],[238,2],[243,2],[244,2],[245,2],[246,2],[247,2],[248,2],[253,2],[254,2],[255,2],[258,2],[260,1],[261,1]],"fs":[77,1],"fa":[237,2],"nB":2,"nD":12,"opS":"WAX-4","opA":"WAN-3"},"2020":{"n":366,"eq":[79.68,266.08],"full":[10.32,39.82,69.25,98.63,127.97,157.32,186.72,216.18,245.75,275.41,305.15,334.92,364.66],"new":[24.42,54.16,83.91,113.62,143.26,172.8,202.24,231.63,260.98,290.34,319.74,349.2],"el":[71,82,93,104,115,127,138,151,163,176,189,202,216,229,243,256,269,282,295,307,320,332,344,355,7,18,29,40,51,62,73,84,95,106,118,130,142,155,169,182,196,210,224,238,251,264,277,289,301,313,325,336,347,358,9,20,31,42,53,64,75,86,98,110,122,135,148,162,176,191,205,219,233,246,259,271,283,295,306,317,328,339,350,1,12,23,34,45,56,67,79,91,103,116,129,143,157,171,185,200,213,227,240,252,264,276,287,299,310,320,331,342,353,4,15,26,38,49,61,73,85,98,111,124,138,152,166,180,194,208,221,233,246,257,269,280,291,302,313,324,335,346,357,8,20,32,44,56,69,81,94,108,121,135,149,162,176,189,202,214,227,239,250,261,272,283,294,305,316,327,339,351,2,15,27,40,52,65,79,92,105,118,132,145,158,171,184,196,208,220,231,243,254,265,276,286,298,309,320,332,344,357,10,23,36,49,63,76,89,103,116,128,141,154,166,178,190,201,213,224,235,246,257,268,279,290,301,313,326,338,352,5,19,33,46,60,73,87,99,112,124,136,148,160,172,183,194,205,216,227,238,249,260,271,282,294,307,319,333,346,0,14,29,43,56,69,82,95,107,119,131,142,153,164,176,186,197,208,219,230,241,252,264,275,287,300,313,327,341,355,9,24,38,51,64,77,89,101,112,124,135,146,157,168,178,189,200,211,222,233,245,257,269,281,294,307,321,335,349,4,18,31,44,57,70,82,93,104,115,126,137,148,159,170,181,192,203,215,226,238,251,263,276,289,302,316,330,344,357,11,24,37,49,61,73,84,95,106,117,128,139,150,161,172,184,196],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,21.0,21.1,21.3,21.4,21.6,21.8,21.9,22.1,22.3,22.5,22.7,22.9,23.2,23.4,23.6,23.9,24.1,24.3,24.6,24.9,25.1,25.4,25.7,25.9,26.2,26.5,26.8,27.1,27.4,27.7,28.0,28.4,28.7,29.0,29.3,29.7,30.0,30.4,30.7,31.0,31.4,31.7,32.1,32.5,32.8,33.2,33.6,33.9,34.3,34.7,35.1,35.4,35.8,36.2,36.6,37.0,37.4,37.7,38.1,38.5,38.9,39.3,39.7,40.1,40.5,40.9,41.3,41.7,42.1,42.5,42.9,43.2,43.6,44.0,44.4,44.8,45.2,45.6,46.0,46.4,46.8,47.2,47.6,47.9,48.3,48.7,49.1,49.5,49.8,50.2,50.6,51.0,51.3,51.7,52.1,52.4,52.8,53.1,53.5,53.8,54.2,54.5,54.9,55.2,55.6,55.9,56.2,56.5,56.9,57.2,57.5,57.8,58.1,58.4,58.7,59.0,59.3,59.6,59.9,60.1,60.4,60.7,60.9,61.2,61.4,61.7,61.9,62.2,62.4,62.6,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.2,64.4,64.5,64.7,64.8,65.0,65.1,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.4,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.3,65.1,65.0,64.8,64.7,64.5,64.4,64.2,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.4,62.2,61.9,61.7,61.4,61.2,60.9,60.7,60.4,60.2,59.9,59.6,59.3,59.0,58.8,58.5,58.2,57.9,57.6,57.2,56.9,56.6,56.3,56.0,55.6,55.3,55.0,54.6,54.3,54.0,53.6,53.3,52.9,52.6,52.2,51.9,51.5,51.1,50.8,50.4,50.0,49.7,49.3,48.9,48.5,48.2,47.8,47.4,47.0,46.6,46.3,45.9,45.5,45.1,44.7,44.3,43.9,43.5,43.2,42.8,42.4,42.0,41.6,41.2,40.8,40.4,40.0,39.7,39.3,38.9,38.5,38.1,37.7,37.3,37.0,36.6,36.2,35.8,35.5,35.1,34.7,34.3,34.0,33.6,33.2,32.9,32.5,32.2,31.8,31.5,31.1,30.8,30.4,30.1,29.8,29.4,29.1,28.8,28.5,28.2,27.8,27.5,27.2,26.9,26.6,26.3,26.1,25.8,25.5,25.2,25.0,24.7,24.5,24.2,24.0,23.7,23.5,23.3,23.1,22.8,22.6,22.4,22.2,22.0,21.9,21.7,21.5,21.4,21.2,21.1,20.9,20.8,20.7,20.5,20.4,20.3,20.2,20.1,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[83,1],[84,1],[85,1],[88,1],[89,1],[90,1],[92,2],[96,2],[97,2],[103,2],[104,2],[105,2],[106,2],[107,2],[108,2],[244,2],[251,1],[252,1],[253,1],[254,1],[255,1],[256,1],[261,1],[265,1],[266,1],[267,1]],"fs":[83,1],"fa":[244,2],"nB":10,"nD":1,"opS":"WAN-5","opA":"WAX-4"},"2021":{"n":365,"eq":[78.92,265.33],"full":[28.31,57.86,87.3,116.67,145.99,175.3,204.63,234.02,263.52,293.15,322.9,352.71],"new":[12.72,42.31,71.95,101.63,131.31,160.97,190.57,220.09,249.55,278.99,308.42,337.85],"el":[208,220,233,245,258,271,284,297,311,324,337,351,4,16,29,41,52,64,75,86,97,107,118,129,141,152,164,176,189,201,214,227,241,254,267,280,293,306,319,331,344,356,8,20,32,43,54,65,76,87,98,109,120,132,144,156,169,182,195,209,222,236,249,263,275,288,301,313,325,337,349,1,12,23,34,45,56,67,78,89,100,111,123,136,149,162,176,190,204,218,231,245,258,271,283,295,307,319,331,342,353,4,15,26,37,48,58,69,81,92,104,117,129,143,156,171,185,199,213,227,240,253,266,278,290,301,313,324,335,346,357,7,18,29,40,51,63,74,86,98,111,124,138,152,166,180,194,208,222,235,248,260,272,284,295,306,317,328,339,349,0,11,22,34,45,57,69,81,94,107,120,134,148,162,176,190,203,217,229,242,254,265,277,288,299,310,320,331,342,354,5,17,28,40,53,65,78,91,104,117,131,144,158,172,185,198,211,223,235,247,258,269,280,291,302,313,324,335,347,359,11,23,36,49,62,75,88,101,114,128,141,154,167,180,192,204,216,228,239,250,261,272,283,294,305,316,328,340,353,6,19,32,45,59,72,85,98,111,124,137,149,162,174,186,197,209,220,231,242,253,263,274,285,297,309,321,334,347,0,14,27,41,55,68,81,94,107,119,132,144,155,167,178,189,200,211,222,233,244,255,266,277,289,301,314,327,340,354,8,22,36,50,63,76,89,102,114,125,137,148,159,170,181,192,203,213,224,235,246,258,269,281,294,307,320,334,348,2,16,30,44,58,70,83,95,107,118,129,140,151,162,172,183,194,205,216,227,239,250,262,275,287,300,314,328],"alt":[20.2,20.2,20.3,20.5,20.6,20.7,20.8,20.9,21.1,21.2,21.4,21.6,21.7,21.9,22.1,22.3,22.5,22.7,22.9,23.1,23.3,23.6,23.8,24.0,24.3,24.5,24.8,25.1,25.3,25.6,25.9,26.2,26.4,26.7,27.0,27.3,27.7,28.0,28.3,28.6,28.9,29.3,29.6,29.9,30.3,30.6,31.0,31.3,31.7,32.0,32.4,32.7,33.1,33.5,33.8,34.2,34.6,35.0,35.3,35.7,36.1,36.5,36.9,37.3,37.6,38.0,38.4,38.8,39.2,39.6,40.0,40.4,40.8,41.2,41.6,42.0,42.4,42.8,43.2,43.5,43.9,44.3,44.7,45.1,45.5,45.9,46.3,46.7,47.1,47.5,47.8,48.2,48.6,49.0,49.4,49.8,50.1,50.5,50.9,51.2,51.6,52.0,52.3,52.7,53.1,53.4,53.8,54.1,54.5,54.8,55.1,55.5,55.8,56.1,56.5,56.8,57.1,57.4,57.7,58.0,58.3,58.6,58.9,59.2,59.5,59.8,60.1,60.3,60.6,60.9,61.1,61.4,61.6,61.9,62.1,62.3,62.6,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.2,64.3,64.5,64.7,64.8,65.0,65.1,65.2,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.4,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.0,65.9,65.9,65.8,65.6,65.5,65.4,65.3,65.2,65.0,64.9,64.7,64.6,64.4,64.2,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.4,62.2,62.0,61.7,61.5,61.3,61.0,60.8,60.5,60.2,60.0,59.7,59.4,59.1,58.8,58.5,58.2,57.9,57.6,57.3,57.0,56.7,56.4,56.1,55.7,55.4,55.1,54.7,54.4,54.1,53.7,53.4,53.0,52.7,52.3,51.9,51.6,51.2,50.9,50.5,50.1,49.7,49.4,49.0,48.6,48.2,47.9,47.5,47.1,46.7,46.3,46.0,45.6,45.2,44.8,44.4,44.0,43.6,43.2,42.9,42.5,42.1,41.7,41.3,40.9,40.5,40.1,39.7,39.4,39.0,38.6,38.2,37.8,37.4,37.1,36.7,36.3,35.9,35.5,35.2,34.8,34.4,34.1,33.7,33.3,33.0,32.6,32.3,31.9,31.6,31.2,30.9,30.5,30.2,29.8,29.5,29.2,28.9,28.5,28.2,27.9,27.6,27.3,27.0,26.7,26.4,26.1,25.8,25.6,25.3,25.0,24.8,24.5,24.3,24.0,23.8,23.6,23.3,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.7,21.6,21.4,21.2,21.1,21.0,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[78,1],[79,1],[80,1],[82,1],[83,1],[84,1],[85,1],[86,1],[89,2],[90,2],[91,1],[92,1],[93,1],[94,1],[95,1],[96,1],[97,1],[101,2],[239,2],[240,2],[241,2],[242,2],[243,2],[244,2],[249,2],[250,2],[251,1],[252,1],[253,1],[255,1],[256,1],[257,2],[258,1],[259,1],[260,1],[261,1],[262,1]],"fs":[78,1],"fa":[239,2],"nB":10,"nD":9,"opS":"WAX-2","opA":"WAN-2"},"2022":{"n":365,"eq":[79.17,265.56],"full":[17.5,47.21,76.82,106.31,135.7,165.01,194.29,223.58,252.94,282.4,311.99,341.7],"new":[2.29,31.75,61.25,90.79,120.38,150.0,179.64,209.26,238.86,268.44,297.98,327.48,356.95],"el":[342,356,10,24,37,50,63,75,87,98,109,120,131,142,152,163,174,186,197,208,220,232,244,256,269,282,295,308,322,336,350,3,17,30,43,55,67,78,89,100,111,122,132,143,154,166,177,189,201,214,226,239,251,264,277,290,304,317,330,344,357,10,22,34,46,57,69,80,90,101,112,123,134,146,158,170,182,195,208,221,234,247,260,273,286,299,312,325,338,350,3,15,26,37,49,60,70,81,92,103,115,126,138,150,163,176,189,203,216,230,243,257,270,283,295,308,320,332,344,356,7,18,29,40,51,62,73,84,95,107,119,131,144,157,170,184,198,212,226,240,253,266,279,291,303,315,326,338,349,360,11,22,33,44,55,66,77,88,100,112,125,138,152,166,180,194,208,222,236,249,262,274,286,298,309,320,331,342,353,4,15,26,37,48,59,71,83,95,107,120,134,147,162,176,190,204,218,231,244,257,269,280,292,303,314,324,335,346,357,8,19,31,42,54,66,78,90,103,116,130,144,158,172,186,200,213,226,238,250,262,273,284,295,306,317,328,339,350,2,13,25,37,49,61,74,86,99,113,126,140,154,167,181,194,207,219,231,243,254,265,276,287,298,309,320,331,343,355,7,19,31,44,57,70,83,96,109,123,136,149,162,175,187,200,212,223,234,245,256,267,278,289,300,312,323,335,348,0,13,26,39,53,66,79,93,106,119,131,144,156,168,180,192,203,214,225,236,247,258,269,280,291,303,315,327,340,353,7,21,34,48,62,75,88,101,113,126,138,149,161,172,183,194,205,216,227,238,249,260,271,283,295,307,320,333,347,1,15,29,43,57,70,83,95,107],"alt":[20.1,20.2,20.3,20.4,20.5,20.7,20.8,20.9,21.1,21.2,21.4,21.5,21.7,21.9,22.0,22.2,22.4,22.6,22.8,23.1,23.3,23.5,23.7,24.0,24.2,24.5,24.7,25.0,25.3,25.5,25.8,26.1,26.4,26.7,27.0,27.3,27.6,27.9,28.2,28.5,28.8,29.2,29.5,29.8,30.2,30.5,30.9,31.2,31.6,31.9,32.3,32.6,33.0,33.4,33.7,34.1,34.5,34.9,35.2,35.6,36.0,36.4,36.8,37.2,37.5,37.9,38.3,38.7,39.1,39.5,39.9,40.3,40.7,41.1,41.5,41.9,42.3,42.7,43.1,43.4,43.8,44.2,44.6,45.0,45.4,45.8,46.2,46.6,47.0,47.4,47.8,48.1,48.5,48.9,49.3,49.7,50.0,50.4,50.8,51.2,51.5,51.9,52.3,52.6,53.0,53.3,53.7,54.0,54.4,54.7,55.1,55.4,55.7,56.1,56.4,56.7,57.0,57.3,57.7,58.0,58.3,58.6,58.9,59.2,59.4,59.7,60.0,60.3,60.5,60.8,61.1,61.3,61.6,61.8,62.0,62.3,62.5,62.7,62.9,63.1,63.4,63.6,63.7,63.9,64.1,64.3,64.5,64.6,64.8,64.9,65.1,65.2,65.3,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.4,65.3,65.2,65.0,64.9,64.8,64.6,64.4,64.3,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.5,62.3,62.0,61.8,61.6,61.3,61.1,60.8,60.6,60.3,60.0,59.7,59.5,59.2,58.9,58.6,58.3,58.0,57.7,57.4,57.1,56.8,56.5,56.1,55.8,55.5,55.1,54.8,54.5,54.1,53.8,53.4,53.1,52.7,52.4,52.0,51.7,51.3,50.9,50.6,50.2,49.8,49.5,49.1,48.7,48.3,48.0,47.6,47.2,46.8,46.4,46.1,45.7,45.3,44.9,44.5,44.1,43.7,43.3,43.0,42.6,42.2,41.8,41.4,41.0,40.6,40.2,39.8,39.5,39.1,38.7,38.3,37.9,37.5,37.1,36.8,36.4,36.0,35.6,35.3,34.9,34.5,34.1,33.8,33.4,33.1,32.7,32.3,32.0,31.6,31.3,30.9,30.6,30.3,29.9,29.6,29.3,28.9,28.6,28.3,28.0,27.7,27.4,27.1,26.8,26.5,26.2,25.9,25.6,25.4,25.1,24.8,24.6,24.3,24.1,23.8,23.6,23.4,23.2,22.9,22.7,22.5,22.3,22.1,22.0,21.8,21.6,21.4,21.3,21.1,21.0,20.9,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[80,1],[90,1],[91,1],[92,1],[93,1],[94,1],[96,2],[97,2],[98,2],[242,2],[243,2],[244,2],[245,2],[246,2],[250,2],[251,2],[252,2],[254,2],[255,2],[256,2]],"fs":[80,1],"fa":[242,2],"nB":0,"nD":11,"opS":"WAN-1","opA":"WAX-1"},"2023":{"n":365,"eq":[79.41,265.8],"full":[6.48,36.28,66.04,95.71,125.25,154.67,184.0,213.29,242.59,271.94,301.38,330.92,360.54],"new":[21.38,50.81,80.24,109.7,139.19,168.71,198.29,227.92,257.59,287.27,316.92,346.5],"el":[119,130,142,153,164,175,186,197,207,218,229,240,251,263,275,287,300,313,326,340,355,9,23,37,51,64,76,88,100,111,122,133,144,155,166,177,188,199,210,221,232,244,256,268,280,293,307,320,334,349,3,17,30,44,56,68,80,92,103,114,125,136,146,157,168,180,191,202,214,226,238,250,262,275,288,302,315,329,343,357,10,23,36,48,60,72,83,94,105,116,127,138,149,160,172,183,195,207,220,232,245,258,271,285,298,311,325,338,351,4,16,29,41,52,63,75,86,96,107,118,130,141,153,165,177,189,202,215,228,242,255,268,282,295,308,320,333,346,358,10,21,33,44,55,66,77,88,99,110,122,134,146,158,171,184,198,212,225,239,252,266,279,291,304,316,328,340,352,3,15,26,37,48,59,70,81,92,103,115,127,140,153,166,180,194,208,222,236,249,262,275,288,300,311,323,334,346,357,8,19,30,41,51,62,74,85,97,109,121,134,148,162,176,190,204,219,232,245,258,271,283,294,306,317,328,339,350,1,12,23,34,45,56,67,79,91,103,116,129,143,157,172,186,200,214,227,240,253,265,276,288,299,310,321,332,343,354,4,16,27,38,50,61,73,86,98,112,125,139,153,167,181,195,208,221,234,246,257,269,280,291,302,313,324,335,346,357,8,20,32,44,56,68,81,94,107,121,134,148,162,175,188,201,214,226,238,249,260,271,282,293,304,315,326,337,349,1,13,26,38,51,64,77,90,103,117,130,143,156,168,181,193,205,217,229,240,251,262,272,283,294,306,317,329,341,354,6,20,33,46,60,73,86,99,112,125,137,149,162,174,185,197,208,219,230],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.9,21.0,21.2,21.3,21.5,21.6,21.8,22.0,22.2,22.4,22.6,22.8,23.0,23.2,23.4,23.7,23.9,24.2,24.4,24.7,24.9,25.2,25.5,25.7,26.0,26.3,26.6,26.9,27.2,27.5,27.8,28.1,28.4,28.8,29.1,29.4,29.8,30.1,30.4,30.8,31.1,31.5,31.8,32.2,32.6,32.9,33.3,33.7,34.0,34.4,34.8,35.2,35.5,35.9,36.3,36.7,37.1,37.5,37.8,38.2,38.6,39.0,39.4,39.8,40.2,40.6,41.0,41.4,41.8,42.2,42.6,43.0,43.4,43.7,44.1,44.5,44.9,45.3,45.7,46.1,46.5,46.9,47.3,47.7,48.0,48.4,48.8,49.2,49.6,49.9,50.3,50.7,51.1,51.4,51.8,52.2,52.5,52.9,53.2,53.6,53.9,54.3,54.6,55.0,55.3,55.7,56.0,56.3,56.6,57.0,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,59.9,60.2,60.5,60.7,61.0,61.3,61.5,61.7,62.0,62.2,62.4,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.2,64.4,64.6,64.7,64.9,65.0,65.2,65.3,65.4,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.3,65.2,65.1,64.9,64.8,64.6,64.5,64.3,64.1,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.5,62.3,62.1,61.9,61.6,61.4,61.1,60.9,60.6,60.4,60.1,59.8,59.5,59.3,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.8,56.5,56.2,55.9,55.6,55.2,54.9,54.6,54.2,53.9,53.5,53.2,52.8,52.5,52.1,51.8,51.4,51.0,50.7,50.3,49.9,49.6,49.2,48.8,48.4,48.1,47.7,47.3,46.9,46.5,46.1,45.8,45.4,45.0,44.6,44.2,43.8,43.4,43.0,42.7,42.3,41.9,41.5,41.1,40.7,40.3,39.9,39.5,39.2,38.8,38.4,38.0,37.6,37.2,36.9,36.5,36.1,35.7,35.4,35.0,34.6,34.2,33.9,33.5,33.1,32.8,32.4,32.1,31.7,31.4,31.0,30.7,30.3,30.0,29.7,29.3,29.0,28.7,28.4,28.1,27.8,27.4,27.1,26.8,26.6,26.3,26.0,25.7,25.4,25.2,24.9,24.6,24.4,24.1,23.9,23.7,23.4,23.2,23.0,22.8,22.6,22.4,22.2,22.0,21.8,21.6,21.5,21.3,21.2,21.0,20.9,20.8,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[85,1],[86,1],[87,1],[88,2],[89,2],[90,2],[91,2],[92,2],[93,2],[94,2],[96,2],[101,2],[102,2],[103,2],[104,2],[105,2],[247,1],[248,1],[249,1],[250,1],[251,1],[252,1],[257,1],[258,1],[263,1],[264,1],[265,1]],"fs":[85,1],"fa":[247,1],"nB":11,"nD":0,"opS":"WAX-2","opA":"WAN-2"},"2024":{"n":366,"eq":[79.65,266.05],"full":[25.26,55.03,84.81,114.51,144.1,173.56,202.94,232.28,261.63,291.01,320.43,349.9],"new":[11.01,40.47,69.89,99.28,128.66,158.05,187.48,216.98,246.6,276.31,306.06,335.79,365.45],"el":[241,252,263,274,285,296,308,320,333,346,360,14,27,41,55,68,81,94,107,119,131,143,154,166,177,188,199,210,221,232,243,253,265,276,288,300,313,326,339,353,8,22,36,49,63,76,88,101,112,124,135,147,158,169,180,190,201,212,223,234,245,256,268,280,293,306,319,333,347,2,16,30,43,57,69,82,94,105,117,128,139,150,160,171,182,193,204,215,226,238,250,262,274,287,300,314,328,342,356,10,24,37,50,63,75,86,98,109,120,131,141,152,163,174,185,197,208,220,232,245,257,270,283,296,310,324,337,351,5,18,31,43,55,67,79,90,101,112,123,133,144,156,167,179,191,203,215,228,241,254,267,280,293,307,320,333,346,359,12,25,37,48,60,71,82,93,104,115,126,137,149,161,173,186,198,211,225,238,251,264,277,291,304,316,329,342,354,6,18,30,41,52,63,74,85,96,107,118,130,142,155,168,181,194,208,221,235,248,262,275,288,300,313,325,337,349,0,12,23,34,45,55,66,77,88,100,111,123,136,149,162,176,190,204,218,232,245,258,271,284,296,308,319,331,342,353,4,15,26,37,48,59,70,81,93,105,117,130,143,157,171,185,199,213,227,241,254,266,278,290,302,313,324,335,346,357,7,18,29,40,51,63,74,86,98,111,124,138,152,166,180,194,208,222,235,247,260,272,283,294,305,316,327,338,348,359,10,21,33,44,56,68,80,93,106,119,132,146,160,174,188,202,215,228,240,252,263,275,285,296,307,318,329,340,351,2,14,26,38,50,62,75,88,101,114,127,141,154,168,181,194,207,219,231,243,254,265,276,287,298,308,320,331,343,355,7],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,21.0,21.1,21.3,21.4,21.6,21.8,22.0,22.1,22.3,22.5,22.7,22.9,23.2,23.4,23.6,23.9,24.1,24.3,24.6,24.9,25.1,25.4,25.7,26.0,26.2,26.5,26.8,27.1,27.4,27.7,28.1,28.4,28.7,29.0,29.3,29.7,30.0,30.4,30.7,31.1,31.4,31.8,32.1,32.5,32.8,33.2,33.6,33.9,34.3,34.7,35.1,35.4,35.8,36.2,36.6,37.0,37.4,37.7,38.1,38.5,38.9,39.3,39.7,40.1,40.5,40.9,41.3,41.7,42.1,42.5,42.9,43.3,43.7,44.0,44.4,44.8,45.2,45.6,46.0,46.4,46.8,47.2,47.6,48.0,48.3,48.7,49.1,49.5,49.9,50.2,50.6,51.0,51.3,51.7,52.1,52.4,52.8,53.2,53.5,53.9,54.2,54.6,54.9,55.2,55.6,55.9,56.2,56.6,56.9,57.2,57.5,57.8,58.1,58.4,58.7,59.0,59.3,59.6,59.9,60.1,60.4,60.7,60.9,61.2,61.4,61.7,61.9,62.2,62.4,62.6,62.8,63.0,63.3,63.5,63.7,63.8,64.0,64.2,64.4,64.5,64.7,64.9,65.0,65.1,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.4,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.3,65.1,65.0,64.8,64.7,64.5,64.4,64.2,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.4,62.2,61.9,61.7,61.4,61.2,60.9,60.7,60.4,60.1,59.9,59.6,59.3,59.0,58.7,58.5,58.2,57.9,57.5,57.2,56.9,56.6,56.3,56.0,55.6,55.3,55.0,54.6,54.3,54.0,53.6,53.3,52.9,52.6,52.2,51.8,51.5,51.1,50.8,50.4,50.0,49.6,49.3,48.9,48.5,48.1,47.8,47.4,47.0,46.6,46.2,45.9,45.5,45.1,44.7,44.3,43.9,43.5,43.1,42.8,42.4,42.0,41.6,41.2,40.8,40.4,40.0,39.6,39.3,38.9,38.5,38.1,37.7,37.3,37.0,36.6,36.2,35.8,35.4,35.1,34.7,34.3,34.0,33.6,33.2,32.9,32.5,32.2,31.8,31.5,31.1,30.8,30.4,30.1,29.8,29.4,29.1,28.8,28.5,28.1,27.8,27.5,27.2,26.9,26.6,26.3,26.1,25.8,25.5,25.2,25.0,24.7,24.4,24.2,24.0,23.7,23.5,23.3,23.0,22.8,22.6,22.4,22.2,22.0,21.9,21.7,21.5,21.4,21.2,21.1,20.9,20.8,20.7,20.5,20.4,20.3,20.2,20.1,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[81,1],[82,1],[83,1],[87,2],[88,2],[89,2],[92,1],[93,1],[94,1],[95,1],[99,2],[100,2],[101,2],[102,2],[103,2],[104,2],[238,2],[239,2],[240,2],[241,2],[242,2],[246,2],[247,2],[248,2],[249,2],[251,1],[252,2],[253,2],[255,2],[256,2],[257,2],[258,1],[259,1],[260,1],[263,1],[264,1],[265,1]],"fs":[81,1],"fa":[238,2],"nB":7,"nD":14,"opS":"WAX-4","opA":"WAN-2"},"2025":{"n":365,"eq":[78.89,265.28],"full":[13.45,43.09,72.8,102.54,132.23,161.84,191.37,220.84,250.28,279.68,309.09,338.5],"new":[29.04,58.54,87.97,117.34,146.65,175.96,205.32,234.77,264.36,294.05,323.81,353.59],"el":[19,32,44,57,70,83,96,109,123,136,149,162,174,187,199,211,222,233,244,255,266,277,288,299,310,322,334,347,360,13,26,39,52,66,79,92,105,118,130,143,155,167,179,191,202,213,224,235,246,256,267,278,290,302,314,326,339,353,6,20,34,48,61,74,87,100,113,125,137,148,160,171,182,193,204,215,226,237,248,259,270,282,294,306,319,333,346,0,15,29,43,56,69,82,95,107,119,130,141,152,163,174,185,196,207,218,229,240,251,263,275,287,300,313,327,341,355,10,24,38,51,64,77,89,101,112,123,134,145,156,167,178,188,200,211,222,234,245,257,270,282,295,309,323,337,351,5,19,32,46,58,70,82,94,105,116,127,138,148,159,171,182,193,205,217,229,241,253,266,279,292,306,319,333,347,1,14,27,40,52,64,75,86,97,108,119,130,141,152,164,176,187,200,212,224,237,250,263,276,289,303,316,330,343,356,9,21,33,45,56,68,79,90,100,111,123,134,145,157,169,182,195,208,221,234,247,260,274,287,300,313,326,338,351,3,15,26,37,49,60,70,81,92,103,115,126,138,151,163,176,190,203,217,230,244,257,270,283,296,309,321,333,344,356,7,18,30,40,51,62,73,84,95,107,119,131,144,157,171,184,198,212,226,240,253,266,279,291,303,315,326,337,348,359,10,21,32,43,54,65,76,88,99,111,124,137,151,165,179,193,207,221,235,248,261,273,285,296,307,318,329,340,351,2,13,24,35,46,57,69,80,92,105,117,131,145,159,173,187,201,215,228,241,254,265,277,288,299,310,321,332,343,353,4,16,27,38,50,62,74,86,99,112,125,139],"alt":[20.2,20.3,20.3,20.5,20.6,20.7,20.8,20.9,21.1,21.2,21.4,21.6,21.7,21.9,22.1,22.3,22.5,22.7,22.9,23.1,23.3,23.6,23.8,24.0,24.3,24.5,24.8,25.1,25.3,25.6,25.9,26.2,26.5,26.8,27.1,27.4,27.7,28.0,28.3,28.6,28.9,29.3,29.6,29.9,30.3,30.6,31.0,31.3,31.7,32.0,32.4,32.7,33.1,33.5,33.8,34.2,34.6,35.0,35.4,35.7,36.1,36.5,36.9,37.3,37.7,38.0,38.4,38.8,39.2,39.6,40.0,40.4,40.8,41.2,41.6,42.0,42.4,42.8,43.2,43.6,44.0,44.3,44.7,45.1,45.5,45.9,46.3,46.7,47.1,47.5,47.9,48.2,48.6,49.0,49.4,49.8,50.1,50.5,50.9,51.3,51.6,52.0,52.4,52.7,53.1,53.4,53.8,54.1,54.5,54.8,55.2,55.5,55.8,56.2,56.5,56.8,57.1,57.4,57.7,58.0,58.4,58.7,58.9,59.2,59.5,59.8,60.1,60.3,60.6,60.9,61.1,61.4,61.6,61.9,62.1,62.3,62.6,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.2,64.3,64.5,64.7,64.8,65.0,65.1,65.2,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.4,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.0,65.9,65.9,65.8,65.6,65.5,65.4,65.3,65.2,65.0,64.9,64.7,64.6,64.4,64.2,64.0,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.4,62.2,62.0,61.7,61.5,61.2,61.0,60.7,60.5,60.2,59.9,59.7,59.4,59.1,58.8,58.5,58.2,57.9,57.6,57.3,57.0,56.7,56.4,56.0,55.7,55.4,55.1,54.7,54.4,54.0,53.7,53.3,53.0,52.6,52.3,51.9,51.6,51.2,50.8,50.5,50.1,49.7,49.4,49.0,48.6,48.2,47.9,47.5,47.1,46.7,46.3,45.9,45.6,45.2,44.8,44.4,44.0,43.6,43.2,42.8,42.5,42.1,41.7,41.3,40.9,40.5,40.1,39.7,39.3,39.0,38.6,38.2,37.8,37.4,37.0,36.7,36.3,35.9,35.5,35.2,34.8,34.4,34.0,33.7,33.3,33.0,32.6,32.2,31.9,31.5,31.2,30.8,30.5,30.2,29.8,29.5,29.2,28.8,28.5,28.2,27.9,27.6,27.3,27.0,26.7,26.4,26.1,25.8,25.6,25.3,25.0,24.8,24.5,24.3,24.0,23.8,23.5,23.3,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.7,21.6,21.4,21.2,21.1,21.0,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[88,1],[89,1],[90,1],[91,1],[92,2],[93,2],[94,2],[98,2],[99,2],[100,2],[240,2],[241,2],[242,2],[247,2],[248,2],[249,2],[250,1],[251,1],[253,2],[254,2]],"fs":[88,1],"fa":[240,2],"nB":2,"nD":8,"opS":"WAN-5","opA":"WAX-2"},"2026":{"n":365,"eq":[79.13,265.52],"full":[2.94,32.44,62.0,91.61,121.25,150.89,180.51,210.12,239.7,269.22,298.7,328.15,357.58],"new":[18.34,48.01,77.57,107.01,136.36,165.64,194.92,224.25,253.67,283.19,312.83,342.56],"el":[153,167,181,195,208,221,233,245,257,268,279,290,301,312,323,334,345,356,8,19,31,43,56,68,81,94,107,120,134,147,161,174,187,200,213,225,236,248,259,270,280,291,302,313,325,336,348,360,12,25,37,50,63,76,90,103,116,129,142,155,168,180,192,204,216,227,238,249,260,271,282,293,304,316,328,340,353,6,19,32,46,59,73,86,99,112,124,137,149,161,173,185,196,207,218,229,240,251,262,273,284,296,308,320,333,346,360,14,28,42,55,69,82,95,107,119,131,143,155,166,177,188,199,210,221,232,243,254,265,277,289,301,314,327,341,355,9,23,38,51,65,78,90,102,114,126,137,148,159,170,181,192,203,214,225,236,247,259,271,283,296,309,322,337,351,5,19,33,47,60,73,85,97,108,119,131,142,153,163,174,185,196,207,219,230,242,254,266,279,292,305,319,333,347,1,15,29,42,55,67,79,90,102,113,124,135,145,156,167,179,190,201,213,225,237,249,262,275,288,302,315,329,343,357,10,23,36,48,60,72,83,94,105,116,127,138,149,160,172,184,196,208,220,233,246,259,272,285,299,312,325,338,351,4,17,29,41,52,64,75,86,97,108,119,130,141,153,165,177,190,203,216,229,242,256,269,282,295,308,321,333,346,358,10,21,33,44,55,66,77,88,99,110,121,133,145,158,171,184,198,211,225,238,252,265,278,291,303,315,327,339,351,2,13,24,35,46,57,68,79,90,101,113,125,137,151,164,178,192,206,220,234,247,260,273,285,297,309,320,332,343,354,5,16,26,37,48,59,70,81,93,105,117,130,144,158,172,186,200,214,228,241,254,266,278],"alt":[20.1,20.2,20.3,20.4,20.5,20.7,20.8,20.9,21.1,21.2,21.4,21.5,21.7,21.9,22.0,22.2,22.4,22.6,22.8,23.1,23.3,23.5,23.7,24.0,24.2,24.5,24.7,25.0,25.3,25.5,25.8,26.1,26.4,26.7,27.0,27.3,27.6,27.9,28.2,28.5,28.9,29.2,29.5,29.9,30.2,30.5,30.9,31.2,31.6,31.9,32.3,32.7,33.0,33.4,33.8,34.1,34.5,34.9,35.3,35.6,36.0,36.4,36.8,37.2,37.6,37.9,38.3,38.7,39.1,39.5,39.9,40.3,40.7,41.1,41.5,41.9,42.3,42.7,43.1,43.5,43.9,44.3,44.6,45.0,45.4,45.8,46.2,46.6,47.0,47.4,47.8,48.2,48.5,48.9,49.3,49.7,50.0,50.4,50.8,51.2,51.5,51.9,52.3,52.6,53.0,53.3,53.7,54.0,54.4,54.7,55.1,55.4,55.7,56.1,56.4,56.7,57.0,57.4,57.7,58.0,58.3,58.6,58.9,59.2,59.5,59.7,60.0,60.3,60.5,60.8,61.1,61.3,61.6,61.8,62.1,62.3,62.5,62.7,62.9,63.2,63.4,63.6,63.8,63.9,64.1,64.3,64.5,64.6,64.8,64.9,65.1,65.2,65.3,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.4,65.3,65.2,65.0,64.9,64.8,64.6,64.4,64.3,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.5,62.3,62.0,61.8,61.6,61.3,61.1,60.8,60.5,60.3,60.0,59.7,59.5,59.2,58.9,58.6,58.3,58.0,57.7,57.4,57.1,56.8,56.4,56.1,55.8,55.5,55.1,54.8,54.5,54.1,53.8,53.4,53.1,52.7,52.4,52.0,51.7,51.3,50.9,50.6,50.2,49.8,49.5,49.1,48.7,48.3,47.9,47.6,47.2,46.8,46.4,46.0,45.6,45.3,44.9,44.5,44.1,43.7,43.3,42.9,42.5,42.2,41.8,41.4,41.0,40.6,40.2,39.8,39.4,39.1,38.7,38.3,37.9,37.5,37.1,36.8,36.4,36.0,35.6,35.2,34.9,34.5,34.1,33.8,33.4,33.0,32.7,32.3,32.0,31.6,31.3,30.9,30.6,30.2,29.9,29.6,29.3,28.9,28.6,28.3,28.0,27.7,27.4,27.1,26.8,26.5,26.2,25.9,25.6,25.4,25.1,24.8,24.6,24.3,24.1,23.8,23.6,23.4,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.8,21.6,21.4,21.3,21.1,21.0,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.0],"sig":[[82,1],[83,1],[84,1],[85,1],[86,1],[89,2],[90,2],[97,1],[98,1],[100,2],[101,2],[102,2],[103,2],[244,2],[246,1],[247,1],[248,1],[249,1],[250,2],[251,1],[252,1],[254,1],[255,1],[256,1],[257,1],[258,1],[259,1],[260,1],[261,1],[262,1],[265,1],[266,1],[267,1],[268,1]],"fs":[82,1],"fa":[244,2],"nB":19,"nD":2,"opS":"WAX-2","opA":"WAN-2"},"2027":{"n":365,"eq":[79.37,265.77],"full":[22.02,51.49,80.96,110.46,139.98,169.55,199.17,228.83,258.48,288.1,317.67,347.2],"new":[7.37,37.17,66.91,96.51,125.98,155.34,184.64,213.94,243.26,272.64,302.1,331.67,361.36],"el":[290,301,312,323,334,345,356,7,18,29,40,51,62,74,85,98,111,124,137,151,165,180,194,208,221,234,247,259,270,282,293,304,315,326,336,347,358,9,20,32,43,55,67,79,92,105,118,132,146,159,173,187,200,214,226,238,250,262,273,284,295,306,316,327,338,350,1,13,25,37,49,62,74,87,101,114,127,141,154,167,180,193,206,218,230,242,253,264,275,286,297,307,319,330,342,354,6,19,31,44,57,71,84,97,110,123,136,149,162,174,187,199,211,222,233,244,255,266,277,288,299,311,322,335,347,0,14,27,40,54,67,81,94,107,119,132,144,156,168,180,192,203,214,225,236,247,258,269,280,292,303,316,329,342,355,9,23,37,51,64,77,90,103,115,127,139,151,163,174,185,196,207,218,229,239,251,262,273,285,297,310,323,337,351,5,19,33,47,61,74,86,99,111,122,134,145,156,167,178,189,200,211,222,233,244,256,267,280,292,305,319,333,347,1,15,29,43,56,69,81,93,105,116,127,138,149,160,171,182,193,204,215,227,238,250,262,275,288,301,314,328,342,356,10,24,37,50,63,75,87,98,109,120,131,142,152,163,175,186,197,209,221,233,245,258,271,284,297,310,324,338,351,5,18,31,44,56,67,79,90,101,111,122,133,144,156,167,179,191,203,215,228,241,254,267,280,293,306,319,333,346,359,11,24,36,47,59,70,81,91,102,113,124,136,147,159,172,184,197,210,223,236,249,263,276,289,302,314,327,340,352,4,16,27,38,49,60,71,82,93,104,115,127,139,151,164,177,191,204,218,232,245,258,271,284,297,309,321,333,344,356,7,18,29,40],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.8,20.9,21.0,21.2,21.3,21.5,21.6,21.8,22.0,22.2,22.4,22.6,22.8,23.0,23.2,23.5,23.7,23.9,24.2,24.4,24.7,24.9,25.2,25.5,25.7,26.0,26.3,26.6,26.9,27.2,27.5,27.8,28.1,28.5,28.8,29.1,29.4,29.8,30.1,30.5,30.8,31.2,31.5,31.9,32.2,32.6,32.9,33.3,33.7,34.0,34.4,34.8,35.2,35.5,35.9,36.3,36.7,37.1,37.5,37.9,38.2,38.6,39.0,39.4,39.8,40.2,40.6,41.0,41.4,41.8,42.2,42.6,43.0,43.4,43.8,44.2,44.6,44.9,45.3,45.7,46.1,46.5,46.9,47.3,47.7,48.1,48.4,48.8,49.2,49.6,50.0,50.3,50.7,51.1,51.4,51.8,52.2,52.5,52.9,53.3,53.6,54.0,54.3,54.7,55.0,55.3,55.7,56.0,56.3,56.6,57.0,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,59.9,60.2,60.5,60.8,61.0,61.3,61.5,61.8,62.0,62.2,62.5,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.3,64.4,64.6,64.7,64.9,65.0,65.2,65.3,65.4,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.3,65.2,65.1,64.9,64.8,64.6,64.5,64.3,64.1,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.5,62.3,62.1,61.9,61.6,61.4,61.1,60.9,60.6,60.3,60.1,59.8,59.5,59.2,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.8,56.5,56.2,55.9,55.5,55.2,54.9,54.5,54.2,53.9,53.5,53.2,52.8,52.5,52.1,51.7,51.4,51.0,50.6,50.3,49.9,49.5,49.2,48.8,48.4,48.0,47.7,47.3,46.9,46.5,46.1,45.7,45.4,45.0,44.6,44.2,43.8,43.4,43.0,42.6,42.3,41.9,41.5,41.1,40.7,40.3,39.9,39.5,39.1,38.8,38.4,38.0,37.6,37.2,36.8,36.5,36.1,35.7,35.3,35.0,34.6,34.2,33.9,33.5,33.1,32.8,32.4,32.1,31.7,31.4,31.0,30.7,30.3,30.0,29.7,29.3,29.0,28.7,28.4,28.1,27.7,27.4,27.1,26.8,26.5,26.3,26.0,25.7,25.4,25.2,24.9,24.6,24.4,24.1,23.9,23.7,23.4,23.2,23.0,22.8,22.6,22.4,22.2,22.0,21.8,21.6,21.5,21.3,21.2,21.0,20.9,20.8,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[78,1],[79,1],[80,1],[82,1],[83,1],[84,1],[85,1],[89,1],[90,1],[91,1],[92,1],[93,1],[94,2],[95,2],[96,2],[97,2],[98,2],[99,2],[100,2],[101,2],[102,2],[103,2],[237,2],[238,2],[239,2],[244,2],[245,2],[246,2],[247,2],[248,2],[249,2],[250,2],[254,2],[255,2],[260,1],[261,1],[262,1]],"fs":[78,1],"fa":[237,2],"nB":3,"nD":12,"opS":"WAX-4","opA":"WAN-3"},"2028":{"n":366,"eq":[79.61,266.01],"full":[11.68,41.14,70.56,99.95,129.35,158.78,188.28,217.86,247.51,277.21,306.92,336.59],"new":[26.15,55.95,85.7,115.34,144.87,174.29,203.64,232.96,262.29,291.65,321.09,350.61],"el":[51,62,72,83,95,106,118,131,144,157,171,184,198,212,226,240,253,266,278,291,302,314,325,336,348,358,9,20,31,42,53,64,75,86,98,110,123,136,150,164,178,192,206,220,234,247,260,272,284,295,306,317,328,339,350,1,11,22,33,44,56,67,79,91,104,117,130,144,158,172,186,200,214,227,240,252,264,276,287,298,309,320,330,341,352,3,15,26,38,49,61,73,86,99,112,125,139,153,167,181,194,208,220,233,245,256,268,279,290,300,311,322,333,344,356,8,20,32,44,56,69,82,95,108,122,135,149,162,175,188,201,214,225,237,248,259,270,281,292,303,314,326,337,349,2,14,27,40,53,66,79,92,105,119,132,145,158,170,183,195,207,218,229,240,251,262,273,284,296,307,319,331,343,356,9,23,36,50,63,76,90,103,116,128,141,153,165,177,188,200,211,222,233,244,255,266,277,288,300,312,325,338,351,5,19,33,47,60,74,87,100,112,124,136,148,159,170,182,193,204,214,225,236,247,259,270,282,294,306,319,333,346,0,15,29,43,57,70,83,95,107,119,130,141,153,164,174,185,196,207,218,229,240,252,263,275,288,301,314,328,342,356,10,24,38,52,65,77,89,101,112,123,134,145,156,167,178,189,200,211,222,234,245,257,270,282,295,309,323,337,351,5,19,32,45,58,70,82,93,104,115,126,137,148,159,170,181,192,204,216,228,240,252,265,277,291,304,318,332,345,359,12,25,38,50,62,73,84,95,106,117,128,139,150,161,173,185,197,209,222,234,247,260,273,286,300,313,326,339,352,5,17,29,41,52,64,74,85,96,107,118,129,141,153,165,177],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.9,21.0,21.1,21.3,21.4,21.6,21.8,22.0,22.1,22.3,22.5,22.7,23.0,23.2,23.4,23.6,23.9,24.1,24.4,24.6,24.9,25.1,25.4,25.7,26.0,26.2,26.5,26.8,27.1,27.4,27.8,28.1,28.4,28.7,29.0,29.4,29.7,30.0,30.4,30.7,31.1,31.4,31.8,32.1,32.5,32.9,33.2,33.6,34.0,34.3,34.7,35.1,35.5,35.8,36.2,36.6,37.0,37.4,37.8,38.2,38.5,38.9,39.3,39.7,40.1,40.5,40.9,41.3,41.7,42.1,42.5,42.9,43.3,43.7,44.1,44.5,44.9,45.2,45.6,46.0,46.4,46.8,47.2,47.6,48.0,48.4,48.7,49.1,49.5,49.9,50.2,50.6,51.0,51.4,51.7,52.1,52.5,52.8,53.2,53.5,53.9,54.2,54.6,54.9,55.2,55.6,55.9,56.2,56.6,56.9,57.2,57.5,57.8,58.1,58.4,58.7,59.0,59.3,59.6,59.9,60.2,60.4,60.7,60.9,61.2,61.5,61.7,61.9,62.2,62.4,62.6,62.8,63.1,63.3,63.5,63.7,63.8,64.0,64.2,64.4,64.5,64.7,64.9,65.0,65.1,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.4,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.2,65.1,65.0,64.8,64.7,64.5,64.3,64.2,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.4,62.1,61.9,61.7,61.4,61.2,60.9,60.7,60.4,60.1,59.9,59.6,59.3,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.9,56.6,56.3,56.0,55.6,55.3,55.0,54.6,54.3,53.9,53.6,53.2,52.9,52.5,52.2,51.8,51.5,51.1,50.7,50.4,50.0,49.6,49.3,48.9,48.5,48.1,47.8,47.4,47.0,46.6,46.2,45.8,45.5,45.1,44.7,44.3,43.9,43.5,43.1,42.7,42.3,42.0,41.6,41.2,40.8,40.4,40.0,39.6,39.2,38.9,38.5,38.1,37.7,37.3,36.9,36.6,36.2,35.8,35.4,35.1,34.7,34.3,33.9,33.6,33.2,32.9,32.5,32.1,31.8,31.4,31.1,30.8,30.4,30.1,29.7,29.4,29.1,28.8,28.4,28.1,27.8,27.5,27.2,26.9,26.6,26.3,26.0,25.8,25.5,25.2,25.0,24.7,24.4,24.2,24.0,23.7,23.5,23.3,23.0,22.8,22.6,22.4,22.2,22.0,21.9,21.7,21.5,21.4,21.2,21.1,20.9,20.8,20.7,20.5,20.4,20.3,20.2,20.1,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[85,1],[86,1],[87,1],[88,1],[89,1],[90,1],[93,2],[97,2],[98,2],[99,2],[104,2],[105,2],[106,2],[107,2],[108,2],[244,2],[245,2],[246,2],[248,2],[253,1],[254,1],[256,1],[262,1],[266,1],[267,1]],"fs":[85,1],"fa":[244,2],"nB":6,"nD":4,"opS":"WAN-5","opA":"WAX-4"},"2029":{"n":365,"eq":[78.85,265.25],"full":[29.76,59.23,88.62,117.96,147.3,176.66,206.08,235.6,265.21,294.93,324.7,354.47],"new":[14.24,43.95,73.69,103.42,133.09,162.68,192.17,221.59,250.97,280.33,309.72,339.15],"el":[190,203,216,229,243,256,269,282,295,308,321,333,345,357,9,20,32,43,54,65,76,86,98,109,120,132,144,157,170,183,197,211,224,238,251,265,277,290,302,314,326,338,349,1,12,23,34,45,55,66,77,88,100,112,124,136,149,163,177,191,205,219,233,246,259,272,284,296,308,319,330,341,352,3,14,25,36,47,58,69,80,92,104,117,130,143,157,171,185,200,214,228,241,254,266,278,289,301,312,323,334,345,355,6,17,28,39,51,62,74,86,98,111,124,138,152,166,181,195,208,222,235,247,259,271,282,293,304,315,326,337,348,359,10,21,33,45,56,69,81,94,107,120,134,148,162,176,190,203,216,228,240,252,264,275,286,297,308,319,330,341,352,4,16,28,40,52,65,78,91,104,118,131,145,158,171,184,197,210,222,233,245,256,267,278,289,300,311,322,334,346,358,10,23,36,49,62,75,89,102,115,128,141,154,167,179,191,203,215,226,237,248,259,270,281,292,304,315,327,340,352,5,19,32,46,59,73,86,99,112,125,137,149,161,173,185,196,207,219,229,240,251,262,273,285,296,308,321,333,347,0,14,28,42,56,69,82,95,108,120,132,143,155,166,178,189,200,211,221,232,243,254,265,277,289,301,314,327,341,355,10,24,38,51,65,78,90,102,114,125,137,148,159,170,181,192,202,213,224,235,247,258,270,282,295,308,322,336,350,4,18,32,46,59,71,83,95,107,118,129,140,151,162,172,183,194,205,216,228,239,251,264,276,289,302,316,330,344,358,12,25,39,51,64,75,87,98,109,120,131,142,153,164,175,186,197,209,221,233,245,258,271,284,297,311],"alt":[20.2,20.3,20.4,20.5,20.6,20.7,20.8,21.0,21.1,21.2,21.4,21.6,21.7,21.9,22.1,22.3,22.5,22.7,22.9,23.1,23.3,23.6,23.8,24.1,24.3,24.6,24.8,25.1,25.3,25.6,25.9,26.2,26.5,26.8,27.1,27.4,27.7,28.0,28.3,28.6,29.0,29.3,29.6,30.0,30.3,30.6,31.0,31.3,31.7,32.0,32.4,32.8,33.1,33.5,33.9,34.2,34.6,35.0,35.4,35.7,36.1,36.5,36.9,37.3,37.7,38.1,38.4,38.8,39.2,39.6,40.0,40.4,40.8,41.2,41.6,42.0,42.4,42.8,43.2,43.6,44.0,44.4,44.8,45.1,45.5,45.9,46.3,46.7,47.1,47.5,47.9,48.3,48.6,49.0,49.4,49.8,50.2,50.5,50.9,51.3,51.6,52.0,52.4,52.7,53.1,53.4,53.8,54.1,54.5,54.8,55.2,55.5,55.8,56.2,56.5,56.8,57.1,57.4,57.8,58.1,58.4,58.7,59.0,59.2,59.5,59.8,60.1,60.4,60.6,60.9,61.1,61.4,61.6,61.9,62.1,62.3,62.6,62.8,63.0,63.2,63.4,63.6,63.8,64.0,64.2,64.3,64.5,64.7,64.8,65.0,65.1,65.2,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.4,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.3,65.1,65.0,64.9,64.7,64.5,64.4,64.2,64.0,63.9,63.7,63.5,63.3,63.1,62.9,62.6,62.4,62.2,62.0,61.7,61.5,61.2,61.0,60.7,60.5,60.2,59.9,59.7,59.4,59.1,58.8,58.5,58.2,57.9,57.6,57.3,57.0,56.7,56.4,56.0,55.7,55.4,55.0,54.7,54.4,54.0,53.7,53.3,53.0,52.6,52.3,51.9,51.6,51.2,50.8,50.5,50.1,49.7,49.3,49.0,48.6,48.2,47.8,47.5,47.1,46.7,46.3,45.9,45.5,45.2,44.8,44.4,44.0,43.6,43.2,42.8,42.4,42.1,41.7,41.3,40.9,40.5,40.1,39.7,39.3,38.9,38.6,38.2,37.8,37.4,37.0,36.6,36.3,35.9,35.5,35.1,34.8,34.4,34.0,33.7,33.3,32.9,32.6,32.2,31.9,31.5,31.2,30.8,30.5,30.2,29.8,29.5,29.2,28.8,28.5,28.2,27.9,27.6,27.3,27.0,26.7,26.4,26.1,25.8,25.6,25.3,25.0,24.8,24.5,24.3,24.0,23.8,23.5,23.3,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.7,21.6,21.4,21.2,21.1,20.9,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[79,1],[80,1],[81,1],[82,1],[83,1],[84,1],[85,1],[86,1],[90,2],[91,2],[93,1],[94,1],[95,1],[96,1],[97,1],[241,2],[242,2],[243,2],[244,2],[247,1],[250,2],[251,2],[252,1],[253,1],[254,1],[255,1],[256,1],[257,1],[258,1],[259,1],[260,1],[261,1],[262,1],[263,1],[264,1]],"fs":[79,1],"fa":[241,2],"nB":14,"nD":6,"opS":"WAX-2","opA":"WAN-2"},"2030":{"n":365,"eq":[79.1,265.5],"full":[19.17,48.77,78.26,107.66,136.99,166.3,195.61,224.96,254.41,283.98,313.68,343.47],"new":[3.64,33.18,62.79,92.44,122.11,151.79,181.41,210.98,240.48,269.94,299.37,328.81,358.25],"el":[324,338,352,5,18,31,43,55,67,78,89,100,111,121,132,143,155,166,178,190,202,215,228,240,253,266,280,293,306,319,332,345,358,10,22,34,46,57,68,79,90,101,112,123,134,146,158,170,183,196,209,222,236,249,262,275,288,301,314,326,338,351,3,14,26,37,48,59,70,80,91,102,114,125,138,150,163,176,190,204,218,231,245,258,271,284,296,308,320,332,344,355,6,17,28,39,50,61,72,83,94,106,118,130,143,157,171,185,199,213,227,240,253,266,279,291,303,314,326,337,348,359,10,20,31,42,53,64,76,87,99,112,125,138,152,166,180,194,208,222,236,249,261,273,285,297,308,319,330,341,351,2,13,24,35,46,58,70,82,94,107,120,134,148,162,176,190,204,217,230,243,255,267,279,290,301,312,323,333,344,355,7,18,29,41,53,65,78,90,103,117,130,144,158,172,185,199,212,225,237,249,260,272,283,294,304,315,326,337,349,0,12,24,36,49,61,74,87,100,114,127,140,154,167,180,193,206,218,230,242,253,264,275,286,296,307,319,330,342,354,6,19,32,45,58,71,84,97,111,124,137,150,162,175,187,199,211,222,234,244,255,266,277,288,299,311,323,335,348,1,14,27,41,54,68,81,94,107,120,132,144,157,169,180,192,203,214,225,236,247,257,268,280,291,303,315,328,341,355,9,22,36,50,64,77,90,102,115,127,138,150,161,173,184,194,205,216,227,238,249,260,271,283,295,308,321,335,349,3,17,31,45,58,71,84,96,108,120,131,142,153,164,175,186,197,207,218,229,241,252,264,276,288,301,314,328,342,356,11,25,38,52,65,77,89],"alt":[20.1,20.2,20.3,20.4,20.5,20.7,20.8,20.9,21.1,21.2,21.4,21.5,21.7,21.9,22.1,22.2,22.4,22.6,22.9,23.1,23.3,23.5,23.8,24.0,24.2,24.5,24.7,25.0,25.3,25.5,25.8,26.1,26.4,26.7,27.0,27.3,27.6,27.9,28.2,28.6,28.9,29.2,29.5,29.9,30.2,30.6,30.9,31.2,31.6,32.0,32.3,32.7,33.0,33.4,33.8,34.1,34.5,34.9,35.3,35.7,36.0,36.4,36.8,37.2,37.6,38.0,38.4,38.7,39.1,39.5,39.9,40.3,40.7,41.1,41.5,41.9,42.3,42.7,43.1,43.5,43.9,44.3,44.7,45.1,45.4,45.8,46.2,46.6,47.0,47.4,47.8,48.2,48.5,48.9,49.3,49.7,50.1,50.4,50.8,51.2,51.5,51.9,52.3,52.6,53.0,53.4,53.7,54.1,54.4,54.7,55.1,55.4,55.8,56.1,56.4,56.7,57.1,57.4,57.7,58.0,58.3,58.6,58.9,59.2,59.5,59.7,60.0,60.3,60.6,60.8,61.1,61.3,61.6,61.8,62.1,62.3,62.5,62.7,63.0,63.2,63.4,63.6,63.8,63.9,64.1,64.3,64.5,64.6,64.8,64.9,65.1,65.2,65.3,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.0,66.0,65.9,65.8,65.7,65.5,65.4,65.3,65.2,65.0,64.9,64.7,64.6,64.4,64.3,64.1,63.9,63.7,63.5,63.3,63.1,62.9,62.7,62.5,62.2,62.0,61.8,61.5,61.3,61.0,60.8,60.5,60.3,60.0,59.7,59.4,59.2,58.9,58.6,58.3,58.0,57.7,57.4,57.1,56.7,56.4,56.1,55.8,55.5,55.1,54.8,54.4,54.1,53.8,53.4,53.1,52.7,52.4,52.0,51.6,51.3,50.9,50.5,50.2,49.8,49.4,49.1,48.7,48.3,47.9,47.6,47.2,46.8,46.4,46.0,45.6,45.3,44.9,44.5,44.1,43.7,43.3,42.9,42.5,42.1,41.8,41.4,41.0,40.6,40.2,39.8,39.4,39.0,38.7,38.3,37.9,37.5,37.1,36.7,36.4,36.0,35.6,35.2,34.9,34.5,34.1,33.8,33.4,33.0,32.7,32.3,32.0,31.6,31.3,30.9,30.6,30.2,29.9,29.6,29.2,28.9,28.6,28.3,28.0,27.7,27.4,27.1,26.8,26.5,26.2,25.9,25.6,25.4,25.1,24.8,24.6,24.3,24.1,23.8,23.6,23.4,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.8,21.6,21.4,21.3,21.1,21.0,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.8,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.9,19.9,20.0,20.0],"sig":[[77,1],[80,1],[81,1],[93,2],[94,1],[96,2],[97,2],[98,2],[99,2],[100,2],[236,2],[242,2],[243,2],[244,2],[245,2],[246,2],[247,2],[251,2],[252,2],[253,2],[256,2],[257,2],[258,2]],"fs":[77,1],"fa":[236,2],"nB":0,"nD":13,"opS":"WAX-4","opA":"WAN-3"},"2031":{"n":365,"eq":[79.34,265.74],"full":[8.28,38.04,67.7,97.24,126.67,156.02,185.31,214.59,243.91,273.32,302.85,332.5,362.25],"new":[22.7,52.17,81.68,111.23,140.83,170.45,200.08,229.71,259.3,288.88,318.41,347.9],"el":[101,112,123,134,144,155,166,177,188,199,210,222,233,245,257,269,282,295,309,322,336,350,4,18,31,44,57,69,81,92,103,114,125,135,146,157,168,180,191,203,215,227,239,251,264,277,290,303,317,331,344,358,11,24,36,48,60,72,83,93,104,115,126,137,148,160,172,184,196,208,221,234,247,260,273,286,299,312,326,339,351,4,16,28,40,51,62,73,84,95,106,117,128,140,152,164,177,190,203,216,229,243,256,269,282,295,308,321,333,345,357,9,20,32,43,54,65,75,86,98,109,121,133,145,158,171,184,198,212,226,239,253,266,279,291,304,316,328,339,351,2,13,24,35,46,57,68,79,90,102,114,126,139,152,166,180,194,208,222,236,249,262,275,287,299,310,322,333,344,355,6,17,28,39,50,61,72,84,96,108,121,134,147,161,176,190,204,218,232,245,258,270,282,293,304,316,326,337,348,359,10,21,32,43,55,66,78,91,103,116,129,143,157,172,186,200,214,227,240,252,264,275,287,298,308,319,330,341,352,3,15,26,38,49,61,74,86,99,112,126,140,153,167,181,195,208,221,233,245,257,268,279,290,301,311,322,334,345,356,8,20,32,44,57,70,82,96,109,122,136,149,163,176,189,201,214,225,237,248,259,270,281,292,303,314,326,337,349,2,14,27,40,53,66,79,92,105,118,131,144,157,170,182,194,206,217,228,239,250,261,272,283,294,306,317,329,342,355,8,21,35,48,62,75,88,101,114,126,139,151,163,174,186,197,208,219,230,241,252,263,274,285,297,309,321,334,348,1,15,29,43,57,70,83,96,108,120,132,144,155,166,177,188,199,210],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.8,20.9,21.0,21.2,21.3,21.5,21.7,21.8,22.0,22.2,22.4,22.6,22.8,23.0,23.2,23.5,23.7,23.9,24.2,24.4,24.7,24.9,25.2,25.5,25.8,26.0,26.3,26.6,26.9,27.2,27.5,27.8,28.2,28.5,28.8,29.1,29.5,29.8,30.1,30.5,30.8,31.2,31.5,31.9,32.2,32.6,33.0,33.3,33.7,34.1,34.4,34.8,35.2,35.6,35.9,36.3,36.7,37.1,37.5,37.9,38.3,38.7,39.0,39.4,39.8,40.2,40.6,41.0,41.4,41.8,42.2,42.6,43.0,43.4,43.8,44.2,44.6,45.0,45.4,45.7,46.1,46.5,46.9,47.3,47.7,48.1,48.5,48.8,49.2,49.6,50.0,50.3,50.7,51.1,51.5,51.8,52.2,52.6,52.9,53.3,53.6,54.0,54.3,54.7,55.0,55.3,55.7,56.0,56.3,56.7,57.0,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60.0,60.2,60.5,60.8,61.0,61.3,61.5,61.8,62.0,62.2,62.5,62.7,62.9,63.1,63.3,63.5,63.7,63.9,64.1,64.3,64.4,64.6,64.7,64.9,65.0,65.2,65.3,65.4,65.6,65.7,65.8,65.9,66.0,66.1,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.5,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.1,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.3,65.2,65.1,64.9,64.8,64.6,64.5,64.3,64.1,63.9,63.8,63.6,63.4,63.2,63.0,62.7,62.5,62.3,62.1,61.8,61.6,61.4,61.1,60.9,60.6,60.3,60.1,59.8,59.5,59.2,58.9,58.7,58.4,58.1,57.8,57.4,57.1,56.8,56.5,56.2,55.9,55.5,55.2,54.9,54.5,54.2,53.8,53.5,53.1,52.8,52.4,52.1,51.7,51.4,51.0,50.6,50.3,49.9,49.5,49.2,48.8,48.4,48.0,47.6,47.3,46.9,46.5,46.1,45.7,45.3,45.0,44.6,44.2,43.8,43.4,43.0,42.6,42.2,41.9,41.5,41.1,40.7,40.3,39.9,39.5,39.1,38.7,38.4,38.0,37.6,37.2,36.8,36.5,36.1,35.7,35.3,35.0,34.6,34.2,33.9,33.5,33.1,32.8,32.4,32.1,31.7,31.4,31.0,30.7,30.3,30.0,29.7,29.3,29.0,28.7,28.4,28.0,27.7,27.4,27.1,26.8,26.5,26.3,26.0,25.7,25.4,25.1,24.9,24.6,24.4,24.1,23.9,23.7,23.4,23.2,23.0,22.8,22.6,22.4,22.2,22.0,21.8,21.6,21.5,21.3,21.2,21.0,20.9,20.8,20.6,20.5,20.4,20.3,20.2,20.1,20.0,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,20.0,20.0],"sig":[[86,1],[87,1],[88,1],[89,1],[90,2],[91,2],[94,2],[95,2],[96,2],[97,2],[102,2],[103,2],[104,2],[105,2],[106,2],[107,2],[248,1],[249,1],[250,1],[251,1],[252,1],[253,1],[254,1],[259,1],[260,1],[264,1],[265,1],[266,1]],"fs":[86,1],"fa":[248,1],"nB":12,"nD":0,"opS":"WAX-2","opA":"WAN-2"},"2032":{"n":366,"eq":[79.58,265.99],"full":[27.05,56.83,86.55,116.15,145.63,175.0,204.3,233.59,262.92,292.32,321.81,351.39],"new":[12.35,41.78,71.2,100.63,130.09,159.59,189.13,218.73,248.39,278.09,307.77,337.39],"el":[221,232,243,254,265,277,289,301,314,327,341,355,9,24,38,51,65,77,90,102,113,125,136,147,158,169,179,190,201,212,223,234,246,257,269,281,294,307,321,335,349,3,17,31,45,58,70,82,94,105,116,127,138,149,160,171,182,193,204,215,227,239,250,263,275,288,302,315,329,343,357,11,25,38,50,62,74,86,97,108,119,130,140,151,163,174,185,197,209,221,233,245,258,271,284,297,311,325,338,352,5,18,30,43,54,66,77,88,99,110,121,132,143,155,166,178,190,203,215,228,241,254,267,281,294,307,320,333,346,359,11,23,35,47,58,69,80,91,102,113,124,136,147,159,172,185,198,211,225,238,252,265,278,291,304,316,329,341,353,5,16,28,39,50,61,72,83,94,105,117,129,141,153,167,180,194,208,222,235,249,262,275,288,300,312,324,336,347,359,10,21,32,43,54,65,76,87,98,110,122,135,148,162,176,190,204,218,232,246,259,271,283,295,307,318,330,341,352,3,14,25,36,47,58,69,80,92,104,117,130,143,157,172,186,200,214,228,241,254,266,278,289,301,312,323,334,345,356,7,18,29,40,51,62,74,86,99,112,125,139,153,167,181,195,209,222,235,247,259,271,282,293,304,315,326,337,348,359,10,21,33,45,57,69,81,94,107,121,134,148,162,176,189,202,215,228,240,252,263,274,285,296,307,318,329,340,351,3,14,27,39,51,64,77,90,103,116,130,143,156,169,182,195,208,220,231,243,254,265,276,286,297,308,320,331,343,355,8,20,33,46,59,73,86,99,112,125,138,150,163,175,187,199,211,222,233,244,255,266,277,288,299,311,322,335,348],"alt":[20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.9,21.0,21.1,21.3,21.5,21.6,21.8,22.0,22.2,22.3,22.5,22.8,23.0,23.2,23.4,23.6,23.9,24.1,24.4,24.6,24.9,25.1,25.4,25.7,26.0,26.3,26.6,26.8,27.1,27.5,27.8,28.1,28.4,28.7,29.0,29.4,29.7,30.0,30.4,30.7,31.1,31.4,31.8,32.1,32.5,32.9,33.2,33.6,34.0,34.3,34.7,35.1,35.5,35.9,36.2,36.6,37.0,37.4,37.8,38.2,38.6,38.9,39.3,39.7,40.1,40.5,40.9,41.3,41.7,42.1,42.5,42.9,43.3,43.7,44.1,44.5,44.9,45.3,45.6,46.0,46.4,46.8,47.2,47.6,48.0,48.4,48.7,49.1,49.5,49.9,50.3,50.6,51.0,51.4,51.7,52.1,52.5,52.8,53.2,53.5,53.9,54.2,54.6,54.9,55.3,55.6,55.9,56.3,56.6,56.9,57.2,57.5,57.8,58.1,58.4,58.7,59.0,59.3,59.6,59.9,60.2,60.4,60.7,61.0,61.2,61.5,61.7,61.9,62.2,62.4,62.6,62.8,63.1,63.3,63.5,63.7,63.9,64.0,64.2,64.4,64.5,64.7,64.9,65.0,65.1,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66.0,66.1,66.2,66.3,66.3,66.4,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.5,66.5,66.5,66.5,66.4,66.4,66.3,66.3,66.2,66.2,66.1,66.0,65.9,65.8,65.7,65.6,65.5,65.4,65.2,65.1,65.0,64.8,64.7,64.5,64.3,64.2,64.0,63.8,63.6,63.4,63.2,63.0,62.8,62.6,62.4,62.1,61.9,61.7,61.4,61.2,60.9,60.7,60.4,60.1,59.9,59.6,59.3,59.0,58.7,58.4,58.1,57.8,57.5,57.2,56.9,56.6,56.3,55.9,55.6,55.3,54.9,54.6,54.3,53.9,53.6,53.2,52.9,52.5,52.2,51.8,51.5,51.1,50.7,50.4,50.0,49.6,49.2,48.9,48.5,48.1,47.7,47.4,47.0,46.6,46.2,45.8,45.4,45.1,44.7,44.3,43.9,43.5,43.1,42.7,42.3,41.9,41.6,41.2,40.8,40.4,40.0,39.6,39.2,38.8,38.5,38.1,37.7,37.3,36.9,36.5,36.2,35.8,35.4,35.0,34.7,34.3,33.9,33.6,33.2,32.9,32.5,32.1,31.8,31.4,31.1,30.7,30.4,30.1,29.7,29.4,29.1,28.8,28.4,28.1,27.8,27.5,27.2,26.9,26.6,26.3,26.0,25.8,25.5,25.2,25.0,24.7,24.4,24.2,23.9,23.7,23.5,23.3,23.0,22.8,22.6,22.4,22.2,22.0,21.9,21.7,21.5,21.4,21.2,21.1,20.9,20.8,20.7,20.5,20.4,20.3,20.2,20.1,20.1,20.0,19.9,19.9,19.8,19.8,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.9,19.9,20.0,20.1],"sig":[[82,1],[83,1],[84,1],[85,1],[88,2],[89,2],[90,2],[92,1],[93,1],[94,1],[95,1],[96,1],[100,2],[101,2],[102,2],[103,2],[238,2],[239,2],[240,2],[241,2],[242,2],[243,2],[248,2],[249,2],[251,1],[252,1],[253,1],[256,1],[257,2],[259,1],[260,1],[261,1],[262,1],[264,1],[265,1]],"fs":[82,1],"fa":[238,2],"nB":10,"nD":9,"opS":"WAX-4","opA":"WAN-2"}},"win":{"spring":[[3,18],[3,30]],"autumn":[[8,24],[9,1]]},"bad":[2015,2023,2031]};
+const YEARS = Object.keys(D.years).map(Number);
+const Y0 = YEARS[0], Y1 = YEARS[YEARS.length - 1];
+const NS = "http://www.w3.org/2000/svg";
+const GOLD = "#f3c76a", TEAL = "#8fd3cb", CORAL = "#e58b72", PALE = "#efe6cc";
+const SHIFT = 360 * (365.2422 - 12 * 29.530589) / 365.2422; // кут, на який щороку з'їжджає місячна хвиля
+let A = null, year = 2026, playT = null, tween = null, W = 900;
+const q = (id) => document.getElementById(id);
+const Yd = (y) => D.years[y];
+const leap = (y) => (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0));
+const doyOf = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5) + 1;
+const rd = (x) => Math.floor(x + 0.5); // дробова доба (ціле = полудень) → день
+const good = (y) => { const v = Yd(y); return v.fs && v.fs[1] === 1 && v.fa && v.fa[1] === 2; };
+const BAD = YEARS.filter((y) => !(Yd(y).fa && Yd(y).fa[1] === 2));
+const OK = YEARS.reduce((n, y) => n + (Yd(y).fs && Yd(y).fs[1] === 1 ? 1 : 0) + (Yd(y).fa && Yd(y).fa[1] === 2 ? 1 : 0), 0);
+const springFull = (y) => { const v = Yd(y); const f = v.full.find((x) => x > v.eq[0]); return rd(f); };
+const phaseIdx = (y, d) => Math.round(Yd(y).el[d - 1] / 45) % 8;
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function lerp(stops, t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i], k = (t - t0) / (t1 - t0);
+    return "rgb(" + [0, 1, 2].map((j) => Math.round(c0[j] + (c1[j] - c0[j]) * k)).join(",") + ")";
+  }
+  return "rgb(" + stops[stops.length - 1][1].join(",") + ")";
+}
+const SUNC = [[0, [32, 50, 78]], [0.45, [86, 124, 104]], [0.75, [176, 166, 98]], [1, [244, 200, 108]]];
+const MOONC = [[0, [20, 28, 32]], [0.5, [92, 98, 96]], [1, [239, 230, 204]]];
+
+// ---------- геометрія ----------
+function geo() {
+  const sky = q("sky"), r = sky ? sky.getBoundingClientRect() : {width: 900, height: 600};
+  W = Math.max(780, Math.min(1000, 600 * (r.width / (r.height || 600) || 1.5)));
+  q("scene").setAttribute("viewBox", `0 0 ${W} 600`);
+  const R = Math.min(W / 4 - 30, 230);
+  return {R, S: [W * 0.25, 296], M: [W * 0.75, 296]};
+}
+const ang = (y, d) => -Math.PI / 2 + (d - 0.5) / Yd(y).n * 2 * Math.PI;
+const pt = (c, a, r) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
+function wedge(c, a0, a1, r0, r1) {
+  const [x0, y0] = pt(c, a0, r1), [x1, y1] = pt(c, a1, r1), [x2, y2] = pt(c, a1, r0), [x3, y3] = pt(c, a0, r0);
+  const lg = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${lg} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
+}
+function dayRing(g, c, y, r0, r1, colorOf) {
+  const n = Yd(y).n;
+  for (let d = 1; d <= n; d++) { const col = colorOf(d); el("path", {d: wedge(c, ang(y, d - 0.5) - 0.003, ang(y, d + 0.5) + 0.003, r0, r1), fill: col, stroke: col, "stroke-width": 0.7}, g); }
+}
+function months(g, c, R, inner) {
+  // січень і липень — над і під колом, квітень і жовтень — усередині кільця
+  const loc = {uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"}[A.lang];
+  for (let m = 0; m < 12; m++) {
+    const a = ang(2026, doyOf(2026, m + 1, 1) - 0.5), [x0, y0] = pt(c, a, R + 3), [x1, y1] = pt(c, a, R + 11);
+    el("line", {x1: x0, y1: y0, x2: x1, y2: y1, stroke: "#937548", "stroke-width": 2}, g);
+    if (m % 3 === 0 && (inner || m % 6 === 0)) {
+      const am = ang(2026, doyOf(2026, m + 1, 15)), out = m % 6 === 0, [x, yy] = pt(c, am, out ? R + 30 : R * 0.7 - 24);
+      const t = el("text", {x, y: yy + (m === 6 ? 16 : 8), "text-anchor": "middle", class: "mon"}, g);
+      t.textContent = new Date(Date.UTC(2026, m, 1)).toLocaleDateString(loc, {month: "short", timeZone: "UTC"}).replace(".", "");
+    }
+  }
+}
+function windows(g, c, y, r0, r1, ghost) {
+  const w = D.win;
+  [[w.spring, GOLD], [w.autumn, TEAL]].forEach(([[a, b], col]) => {
+    const d0 = doyOf(y, a[0], a[1]), d1 = doyOf(y, b[0], b[1]);
+    el("path", {d: wedge(c, ang(y, d0 - 0.5), ang(y, d1 + 0.5), r0, r1), fill: col, "fill-opacity": ghost ? 0.1 : 0.2, stroke: col, "stroke-width": ghost ? 1.6 : 2.4, "stroke-dasharray": ghost ? "5 5" : "none"}, g);
+  });
+}
+function marker(g, c, y, d, R, kind) {
+  const a = ang(y, d), col = kind === "B" ? GOLD : kind === "D" ? TEAL : CORAL;
+  const [x0, y0] = pt(c, a, R * 0.7), [x1, y1] = pt(c, a, R + 4), [mx, my] = pt(c, a, R + 16);
+  el("line", {x1: x0, y1: y0, x2: x1, y2: y1, stroke: col, "stroke-width": 2.5}, g);
+  if (kind === "X") el("circle", {cx: mx, cy: my, r: 7.5, fill: "#0b1216", stroke: col, "stroke-width": 3}, g);
+  else el("circle", {cx: mx, cy: my, r: 8, fill: col, stroke: "#0b1216", "stroke-width": 2}, g);
+}
+function centre(g, c, R, big, small, dim) {
+  const t1 = el("text", {x: c[0], y: c[1] + 4, "text-anchor": "middle", class: "cy" + (dim ? " dim" : "")}, g); t1.textContent = big;
+  const t2 = el("text", {x: c[0], y: c[1] + 34, "text-anchor": "middle", class: "cl" + (dim ? " dim" : "")}, g); t2.textContent = small;
+}
+
+// ---------- кола ----------
+function sunDisc(g, G, y, dim) {
+  const {R, S} = G, v = Yd(y), gg = el("g", {opacity: dim ? 0.28 : 1}, g);
+  el("circle", {cx: S[0], cy: S[1], r: R + 1, fill: "#0b1216", stroke: "#5e4a2f", "stroke-width": 2}, gg);
+  dayRing(gg, S, y, R * 0.7, R, (d) => lerp(SUNC, (v.alt[d - 1] - 20) / 46.5));
+  // рівнодення
+  v.eq.forEach((e) => { const a = ang(y, e), [x0, y0] = pt(S, a, R * 0.7 - 6), [x1, y1] = pt(S, a, R * 0.7 - 18); el("line", {x1: x0, y1: y0, x2: x1, y2: y1, stroke: "#fff2da", "stroke-width": 2, opacity: 0.8}, gg); });
+  months(gg, S, R, true);
+  centre(gg, S, R, String(y), A.T("sunC"), dim);
+  return gg;
+}
+function moonRing(g, c, y, R) {
+  const v = Yd(y);
+  dayRing(g, c, y, R * 0.7, R, (d) => lerp(MOONC, Math.pow((1 - Math.cos(v.el[d - 1] * Math.PI / 180)) / 2, 1.3)));
+  v.full.forEach((f) => { const [x, yy] = pt(c, ang(y, f), R * 0.85); el("circle", {cx: x, cy: yy, r: 4.2, fill: "#fffaf0", stroke: "#0b1216", "stroke-width": 1}, g); });
+}
+function moonDisc(g, G, y, dim, hl) {
+  const {R, M} = G, gg = el("g", {opacity: dim ? 0.28 : 1}, g);
+  el("circle", {cx: M[0], cy: M[1], r: R + 1, fill: "#0b1216", stroke: "#5e4a2f", "stroke-width": 2}, gg);
+  const rot = el("g", {id: "mrot"}, gg);
+  moonRing(rot, M, y, R);
+  if (hl) { const [x, yy] = pt(M, ang(y, springFull(y)), R * 0.85); el("circle", {cx: x, cy: yy, r: 10, fill: "none", stroke: GOLD, "stroke-width": 3}, rot); }
+  months(gg, M, R, true);
+  centre(gg, M, R, String(y), A.T("moonC"), dim);
+  return gg;
+}
+function signMarks(g, G, y, both) {
+  const v = Yd(y), {R} = G;
+  [G.S].concat(both ? [G.M] : []).forEach((c) => {
+    if (v.fs) marker(g, c, y, v.fs[0], R, v.fs[1] === 1 ? "B" : "X");
+    if (v.fa) marker(g, c, y, v.fa[0], R, v.fa[1] === 2 ? "D" : "X");
+  });
+}
+function nineteen(g, G) {
+  const {R, S, M} = G, r0 = R * 0.3, step = (R * 0.98 - r0) / (YEARS.length - 1);
+  [S, M].forEach((c, k) => {
+    el("circle", {cx: c[0], cy: c[1], r: R + 1, fill: "#0b1216", stroke: "#5e4a2f", "stroke-width": 2}, g);
+    windows(g, c, 2026, r0 - 8, R + 4, k === 1);
+    YEARS.forEach((y, i) => el("circle", {cx: c[0], cy: c[1], r: r0 + i * step, fill: "none", stroke: "#2a363b", "stroke-width": 1}, g));
+    months(g, c, R);
+  });
+  YEARS.forEach((y, i) => {
+    const v = Yd(y), r = r0 + i * step;
+    const dot = (c, d, col, hollow, rr) => { const [x, yy] = pt(c, ang(y, d), r); el("circle", hollow ? {cx: x, cy: yy, r: rr, fill: "#0b1216", stroke: col, "stroke-width": 2.2} : {cx: x, cy: yy, r: rr, fill: col}, g); };
+    if (v.fs) dot(S, v.fs[0], v.fs[1] === 1 ? GOLD : CORAL, v.fs[1] !== 1, 4.6);
+    if (v.fa) dot(S, v.fa[0], v.fa[1] === 2 ? TEAL : CORAL, v.fa[1] !== 2, 4.6);
+    v.full.forEach((f) => dot(M, f, PALE, false, 3.4));
+  });
+  [[S, "sunC"], [M, "moonC"]].forEach(([c, k]) => {
+    const t = el("text", {x: c[0], y: c[1] + 6, "text-anchor": "middle", class: "cl small"}, g); t.textContent = A.T(k);
+  });
+  const lab = (c, i, s) => { const [x, yy] = pt(c, ang(2026, 152), r0 + i * step); const t = el("text", {x: x + 6, y: yy + 6, class: "yr"}, g); t.textContent = s; };
+  lab(S, 0, Y0); lab(S, YEARS.length - 1, Y1);
+}
+
+function scene(dir) {
+  const svg = q("scene"); if (!svg) return;
+  const g = q("root"); g.innerHTML = "";
+  const G = geo(), p = A.page;
+  if (p === 4) { nineteen(g, G); return; }
+  sunDisc(g, G, year, p === 2);
+  moonDisc(g, G, year, p === 1, p === 2);
+  if (p >= 3) { windows(g, G.S, year, G.R * 0.7 - 8, G.R + 4, false); windows(g, G.M, year, G.R * 0.7 - 8, G.R + 4, true); signMarks(g, G, year, true); }
+  if (dir && !A.reduced && p !== 1) spin(dir, G);
+}
+function spin(dir, G) {
+  const r = q("mrot"); if (!r) return;
+  if (tween) cancelAnimationFrame(tween);
+  const a0 = dir * SHIFT, t0 = performance.now(), dur = 750, c = G.M;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); const rr = q("mrot"); if (!rr) return; rr.setAttribute("transform", `rotate(${(a0 * (1 - e)).toFixed(2)} ${c[0]} ${c[1]})`); if (k < 1) tween = requestAnimationFrame(step); };
+  r.setAttribute("transform", `rotate(${a0} ${c[0]} ${c[1]})`);
+  tween = requestAnimationFrame(step);
+}
+
+// ---------- тексти ----------
+const LOC = {uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"};
+const dt = (L, y, d, opt) => new Date(Date.UTC(y, 0, d)).toLocaleDateString(LOC[L], Object.assign({day: "numeric", month: "long", timeZone: "UTC"}, opt || {}));
+const rangeL = (L, y, d0, d1) => {
+  const a = new Date(Date.UTC(y, 0, d0)), b = new Date(Date.UTC(y, 0, d1));
+  if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + (L === "de" ? "." : "") + "–" + dt(L, y, d1);
+  return dt(L, y, d0) + " – " + dt(L, y, d1);
+};
+const to26 = (y, d) => { const t = new Date(Date.UTC(y, 0, d)); return doyOf(2026, t.getUTCMonth() + 1, t.getUTCDate()); };
+const winStr = (L, k) => { const [a, b] = D.win[k]; return rangeL(L, 2026, doyOf(2026, a[0], a[1]), doyOf(2026, b[0], b[1])); };
+const listL = (L, arr) => { try { return new Intl.ListFormat(L === "en" ? "en-GB" : L, {type: "conjunction"}).format(arr.map(String)); } catch (e) { return arr.join(", "); } };
+function datesSet(L, pick) {
+  // календарні дати однієї події за 19 років → «20 березня» або «22–23 вересня»
+  const md = YEARS.map((y) => to26(y, rd(pick(y)))), lo = Math.min(...md), hi = Math.max(...md);
+  return lo === hi ? dt(L, 2026, lo) : rangeL(L, 2026, lo, hi);
+}
+function fillTexts() {
+  // числа з корпусу в абзаци всіх мов (щоб їх бачив і голос)
+  const sf = YEARS.map((y) => to26(y, springFull(y)));
+  Object.keys(window.I18N).forEach((L) => {
+    const I = window.I18N[L], v = {
+      eqS: datesSet(L, (y) => Yd(y).eq[0]), eqA: datesSet(L, (y) => Yd(y).eq[1]),
+      fa: dt(L, 2026, Math.min(...sf)), fb: dt(L, 2026, Math.max(...sf)),
+      sw: winStr(L, "spring"), aw: winStr(L, "autumn"),
+      ok: OK, tot: YEARS.length * 2, bad: listL(L, BAD)
+    };
+    Object.keys(I).forEach((k) => { if (/^(c\dp|s\dp)$/.test(k) && Array.isArray(I[k])) I[k] = I[k].map((x) => A.fill(x, v)); });
+  });
+}
+function status() {
+  const p = A.page, v = Yd(year), T = A.T, F = A.fill, ph = T("phases");
+  if (p === 1) return F(T("st1"), {y: year, s: A.date(year, rd(v.eq[0])), a: A.date(year, rd(v.eq[1]))});
+  if (p === 2) return F(T("st2"), {y: year, n: v.full.length, d: A.date(year, springFull(year))});
+  if (p === 3) {
+    const s = v.fs ? A.date(year, v.fs[0]) : "—", ps = v.fs ? ph[phaseIdx(year, v.fs[0])] : "";
+    if (good(year)) return F(T("st3"), {y: year, s, ps, a: A.date(year, v.fa[0]), pa: ph[phaseIdx(year, v.fa[0])]});
+    return F(T("st3x"), {y: year, s, ps, a: v.fa ? A.date(year, v.fa[0]) : "—"});
+  }
+  return "";
+}
+function legend(p) {
+  const esc = A.esc, T = A.T, it = (c, k, hollow) => `<span><i style="${hollow ? `border:2px solid ${c};background:transparent` : `background:${c}`}"></i>${esc(T(k))}</span>`;
+  if (p === 1) return `<div class="legend"><span><i class="grad sun"></i>${esc(T("lgSun"))}</span></div>`;
+  if (p === 2) return `<div class="legend"><span><i class="grad moon"></i>${esc(T("lgMoon"))}</span>${it("#fffaf0", "lgFull")}</div>`;
+  return `<div class="legend">${it(GOLD, "lgB")}${it(TEAL, "lgD")}${it(CORAL, "lgX", true)}${p === 4 ? it(PALE, "lgFull") : ""}</div>`;
+}
+function setYear(y, dir) {
+  y = Math.max(Y0, Math.min(Y1, y)); if (y === year && !dir) return;
+  year = y;
+  const s = q("yr"); if (s) s.value = year;
+  const l = q("ylab"); if (l) l.textContent = year;
+  const st = q("ctrl").querySelector(".status"); if (st) st.textContent = status();
+  scene(dir);
+}
+function stop() { if (playT) { clearInterval(playT); playT = null; } const b = q("play"); if (b) { b.textContent = "▶ " + A.T("play"); b.setAttribute("aria-pressed", "false"); } }
+function play() {
+  if (playT) { stop(); return; }
+  if (year >= Y1) setYear(Y0, 0);
+  const b = q("play"); b.textContent = "❚❚ " + A.T("stop"); b.setAttribute("aria-pressed", "true");
+  playT = setInterval(() => { if (year >= Y1) { stop(); return; } setYear(year + 1, 1); }, A.reduced ? 1600 : 1300);
+}
+
+return {
+  N: 6, MUSEUM_URL: "index.html",
+  next: ["c0b", "c1b", "c2b", "c3b", "c4b", null],
+  init(api) {
+    A = api; fillTexts();
+    let w0 = 0, h0 = 0;
+    new ResizeObserver(() => { const r = q("sky").getBoundingClientRect(); if (Math.abs(r.width - w0) > 20 || Math.abs(r.height - h0) > 20) { w0 = r.width; h0 = r.height; scene(0); } }).observe(q("sky"));
+  },
+  enter(p) { stop(); if (p === 0 || p === 5) year = 2026; },
+  reset() { stop(); year = 2026; },
+  ctrl(p) {
+    const T = A.T, esc = A.esc;
+    if (p >= 1 && p <= 3) return `<div class="yearnav" role="group" aria-label="${esc(T("yearAria"))}"><button class="smallbtn" id="yPrev" aria-label="${esc(T("yPrev"))}">‹</button><input class="yr" id="yr" type="range" min="${Y0}" max="${Y1}" step="1" value="${year}" aria-label="${esc(T("yearAria"))}"><button class="smallbtn" id="yNext" aria-label="${esc(T("yNext"))}">›</button></div>
+<div class="yrow"><span class="ylab" id="ylab">${year}</span><button class="smallbtn" id="play" aria-pressed="false">▶ ${esc(T("play"))}</button></div>
+<p class="status" aria-live="polite">${esc(status())}</p>${legend(p)}`;
+    if (p === 4) return legend(4);
+    if (p === 5) return `<div class="rule">${esc(T("rule"))}</div><div class="doors" role="group" aria-label="${esc(T("doors"))}"><p class="doorhead">${esc(T("doors"))}</p>
+<a class="door deeper" href="coincidence.html" target="_blank" rel="noopener"><b>${esc(T("dNext"))} →</b><small>${esc(T("dNextS"))}</small></a>
+<button class="door" id="doorDeep"><b>${esc(T("dDeep"))} →</b><small>${esc(T("dDeepS"))}</small></button>
+<button class="door" id="restart"><b>↺ ${esc(T("dRestart"))}</b><small>${esc(T("dRestartS"))}</small></button></div>`;
+    return "";
+  },
+  bind(p) {
+    const T = A.T, F = A.fill;
+    const s = q("sky"); if (s) s.setAttribute("aria-label", F(T("sky" + p), {y: year}));
+    if (p >= 1 && p <= 3) {
+      const r = q("yr");
+      r.oninput = () => { const ny = +r.value, d = ny - year; stop(); setYear(ny, Math.abs(d) === 1 ? d : 0); };
+      q("yPrev").onclick = () => { stop(); setYear(year - 1, -1); };
+      q("yNext").onclick = () => { stop(); setYear(year + 1, 1); };
+      q("play").onclick = play;
+    }
+    scene(0);
+  },
+  onLang() { scene(0); },
+  onResize() { scene(0); },
+  credit() { return A.esc(A.T("credit")); },
+  deep() {
+    const T = A.T, esc = A.esc, ph = T("phases");
+    const rows = YEARS.map((y) => {
+      const v = Yd(y), ok = good(y);
+      const sp = v.fs ? A.date(y, v.fs[0], {month: "short"}) : "—", sph = v.fs ? ph[phaseIdx(y, v.fs[0])] : "";
+      const au = ok ? A.date(y, v.fa[0], {month: "short"}) : A.fill(T("noD"), {d: v.fa ? A.date(y, v.fa[0], {month: "short"}) : "—"});
+      const aph = v.fa ? ph[phaseIdx(y, v.fa[0])] : "";
+      return `<tr class="${ok ? "" : "bad"}"><td class="k">${y}</td><td class="n">${esc(sp)}</td><td>${esc(sph)}</td><td class="n">${esc(au)}</td><td>${esc(aph)}</td><td class="n">${v.full.length}</td></tr>`;
+    }).join("");
+    return `<h1>${esc(T("dh1"))}</h1><p class="d-lead">${esc(T("dLead"))}</p>
+<section><h2>${esc(T("s1h"))}</h2><div class="tbl"><table><thead><tr><th>${T("dt").map(esc).join("</th><th>")}</th></tr></thead><tbody>${rows}</tbody></table></div>${A.paras(T("s1p"))}</section>
+<section><h2>${esc(T("s2h"))}</h2>${A.paras(T("s2p"))}</section>
+<section><h2>${esc(T("s3h"))}</h2>${A.paras(T("s3p"))}</section>
+<p class="dfoot">${esc(T("dfoot"))}</p>`;
+  }
+};
+})();
+
+"use strict";
+// SAGA · спільне ядро зал «Випадок?», «Додекаедр і люди», «Кода».
+// Шапка, мови, поступ, картки, голос, повний екран, розвилка, «Глибше» — як у залі «Правило постановки».
+// Зала задає window.HALL = {N, next:[ключі], init(api), enter(page), ctrl(page)->html, bind(page), deep()->html, credit()->html}.
+(() => {
+const I18N = window.I18N, H = window.HALL;
+const LANGS = ["uk", "en", "de", "fr", "it"];
+const LOC = {uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"};
+const $ = (id) => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "uk";
+try { const q = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("saga-lang")); if (LANGS.includes(q)) lang = q; } catch (e) {}
+const T = (k) => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.uk[k]);
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const num = (x, d = 1) => x.toLocaleString(LOC[lang], {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const paras = (arr) => (Array.isArray(arr) ? arr : [arr]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
+const date = (y, doy, opt) => new Date(Date.UTC(y, 0, doy)).toLocaleDateString(LOC[lang], Object.assign({day: "numeric", month: "long", timeZone: "UTC"}, opt || {}));
+let page = 0, deepOpen = false;
+const api = {
+  T, fill, num, esc, paras, date, $, reduced,
+  get lang() { return lang; }, get page() { return page; }, get deepOpen() { return deepOpen; },
+  render: () => render(), show: (n) => show(n), say: (t) => { if (voiceOn) { stopSpeech(); say(t); } },
+  doors: () => `<div class="doors" role="group" aria-label="${esc(T("doors"))}"><p class="doorhead">${esc(T("doors"))}</p>
+<button class="door" id="restart"><b>↺ ${esc(T("dRestart"))}</b><small>${esc(T("dRestartS"))}</small></button>
+${H.deep ? `<button class="door deeper" id="doorDeep"><b>${esc(T("dDeep"))} →</b><small>${esc(T("dDeepS"))}</small></button>` : ""}</div>`
+};
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = T("hall") + " · SAGA";
+  $("hallTitle").textContent = T("hall");
+  $("back").setAttribute("aria-label", T("prev"));
+  const sky = $("sky"); if (sky) sky.setAttribute("aria-label", T("sky"));
+  const cr = $("credit"); if (cr) cr.innerHTML = H.credit ? H.credit(page) : "";
+  document.querySelectorAll(".langs").forEach((g) => g.setAttribute("aria-label", T("langs")));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  voiceLabel(); fsLabel();
+  $("num").textContent = String(page + 1).padStart(2, "0") + " / " + String(H.N).padStart(2, "0");
+  $("progress").innerHTML = Array.from({length: H.N}, (_, i) => `<i class="${i <= page ? "on" : ""}"></i>`).join("");
+  $("back").disabled = page === 0;
+  const nx = $("next"), key = H.next[page];
+  nx.classList.toggle("hide", key == null);
+  if (key) nx.textContent = T(key);
+  nx.disabled = false;
+  const h = T("c" + page + "h");
+  $("heading").textContent = h || "";
+  $("heading").classList.toggle("hide", !h);
+  $("copy").innerHTML = paras(T("c" + page + "p") || []);
+  $("ctrl").innerHTML = H.ctrl(page) || "";
+  if ($("restart")) $("restart").onclick = restart;
+  if ($("doorDeep")) $("doorDeep").onclick = openDeep;
+  if (H.canNext) nx.disabled = !H.canNext(page);
+  H.bind(page);
+  if (deepOpen) renderDeep();
+}
+function show(n) {
+  stopSpeech();
+  page = Math.max(0, Math.min(H.N - 1, n));
+  H.enter(page);
+  render();
+  if (!deepOpen) {
+    const tx = document.querySelector(".text"); if (tx) tx.scrollTop = 0;
+    if (window.matchMedia("(max-width: 899px), (max-height: 559px)").matches) window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+  }
+  if (voiceOn) speakCard();
+}
+function restart() { if (H.reset) H.reset(); show(0); }
+$("next").onclick = () => show(page + 1);
+$("back").onclick = () => show(page - 1);
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("saga-lang", lang); } catch (e) {}
+  stopSpeech(); render(); if (H.onLang) H.onLang(); if (voiceOn && !deepOpen) speakCard();
+}));
+
+// ---------- голос ----------
+const synth = window.speechSynthesis;
+let voiceOn = false;
+function voiceLabel() { const b = $("voice"); const x = T(voiceOn ? "voiceOff" : "voice"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(voiceOn)); }
+function stopSpeech() { try { if (synth) synth.cancel(); } catch (e) {} }
+function say(t) {
+  if (!synth || !t) return;
+  const u = new SpeechSynthesisUtterance(t); u.lang = LOC[lang];
+  const v = synth.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang === "uk" ? "uk" : lang)); if (v) u.voice = v;
+  u.rate = 0.95; synth.speak(u);
+}
+function speakCard() { stopSpeech(); say([T("c" + page + "h"), ...(T("c" + page + "p") || []), $("ctrl").innerText].filter(Boolean).join(". ")); }
+if (synth && "SpeechSynthesisUtterance" in window) {
+  $("voice").hidden = false;
+  $("voice").onclick = () => { voiceOn = !voiceOn; voiceLabel(); if (voiceOn) speakCard(); else stopSpeech(); };
+}
+
+// ---------- повний екран ----------
+let fsLabel = () => {};
+(function () {
+  const b = $("full"), d = document, el = d.documentElement;
+  if (!(d.fullscreenEnabled || d.webkitFullscreenEnabled)) return;
+  const cur = () => d.fullscreenElement || d.webkitFullscreenElement;
+  fsLabel = () => { const x = T(cur() ? "fullExit" : "full"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(!!cur())); };
+  b.hidden = false;
+  b.onclick = () => { if (cur()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen); if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } } };
+  d.addEventListener("fullscreenchange", fsLabel); d.addEventListener("webkitfullscreenchange", fsLabel);
+})();
+
+// ---------- глибше ----------
+function renderDeep() {
+  if (!H.deep) return;
+  $("deepBack").textContent = T("dBack"); $("deepTitle").textContent = T("dTitle");
+  $("deepBody").innerHTML = H.deep() + `<div class="d-nav"><button class="smallbtn" id="deepBack2">${esc(T("dBack"))}</button><a class="smallbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="${H.MUSEUM_URL}" target="_blank" rel="noopener">← ${esc(T("dAlley"))}</a></div>`;
+  $("deepBack2").onclick = closeDeep;
+  if (H.bindDeep) H.bindDeep();
+}
+function openDeep() {
+  stopSpeech(); deepOpen = true; renderDeep();
+  document.documentElement.classList.add("deep"); $("deep").hidden = false;
+  document.title = T("dTitle") + " · SAGA";
+  try { history.replaceState(null, "", "#glybshe"); } catch (e) {}
+  window.scrollTo(0, 0); try { $("deepBack").focus({preventScroll: true}); } catch (e) {}
+}
+function closeDeep() {
+  deepOpen = false; document.documentElement.classList.remove("deep"); $("deep").hidden = true;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  render(); if (H.onResize) H.onResize(); try { $("doorDeep").focus({preventScroll: true}); } catch (e) {}
+}
+if ($("deepBack")) $("deepBack").onclick = closeDeep;
+
+H.init(api);
+H.enter(0);
+render();
+if (H.deep && location.hash === "#glybshe") { page = H.N - 1; H.enter(page); render(); openDeep(); }
+})();
+</script></body></html>

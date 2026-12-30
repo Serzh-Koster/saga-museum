@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1216"><title>Людина і інструменти · SAGA</title><meta name="description" content="Інструменти спостереження часу та узгодження дій у світі античності."><meta property="og:description" content="Інструменти спостереження часу та узгодження дій у світі античності."><meta property="og:type" content="website"><meta property="og:title" content="Людина і інструменти · SAGA"><link rel="alternate" hreflang="uk" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=uk"><link rel="alternate" hreflang="en" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=en"><link rel="alternate" hreflang="de" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=de"><link rel="alternate" hreflang="fr" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=fr"><link rel="alternate" hreflang="it" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=it"><link rel="alternate" hreflang="x-default" href="https://serzh-koster.github.io/saga-museum/instruments.html?lang=uk"><script src="museum-seo.js"></script><style>:root{color-scheme:dark;--bg:#10181c;--bg2:#0b1216;--ink:#f8eedb;--soft:#e7dcc6;--muted:#c9bda6;--gold:#edc888;--amber:#f7c878;--line:#937548;--edge:#c2a477;--frame:#5e4a2f;--btn:#10181c88;--grad:linear-gradient(115deg,#f5d188,#dea447);--panel:linear-gradient(115deg,#192326,#0c1216)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 InterVariable,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #ffd782;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+a{color:var(--gold)}
+#app{width:100%;max-width:640px;min-width:0;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+
+/* розвилка в кінці луки: три двері */
+.doors{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.doors .doorhead{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;min-height:52px;justify-content:center}
+.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
+.door.deeper{background:var(--grad);border-color:#dea447;color:#1c1511}.door.deeper small{color:#3b2a14}
+@media(hover:hover){.door:not(.deeper):hover{background:#584527;outline:1px solid #ffd782}.door.deeper:hover{filter:brightness(1.1)}}
+#app.dark .doors,#app.dark .door{text-align:left}
+
+/* глибше: «Чотири сценарії однієї весни» у нічній гамі */
+html.deep,html.deep body{overflow:auto!important;height:auto!important}
+html.deep #app{display:none!important}
+#deep{min-height:100dvh;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#deep .dtop{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px max(14px,env(safe-area-inset-left)) 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+#deep .dback{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:40px;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+#deep .dtitle{flex:1;min-width:0;text-align:center;font-weight:600;font-size:17px;color:#fff2da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deep .dtop .langs{display:flex;gap:2px;grid-column:auto;grid-row:auto}
+@media(max-width:600px){#deep .dtop .langs{width:100%;justify-content:center;order:3}}
+.dwrap{max-width:960px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))}
+.d-hero{padding:24px 0 6px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center}
+.d-kicker{font-size:13px;color:var(--muted)}
+.d-hero h1{font:600 clamp(26px,4.2vw,40px)/1.12 InterVariable,sans-serif;color:#fff2da;margin:6px 0 10px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.d-lead{color:var(--soft);margin:0;font-size:16.5px;line-height:1.55;max-width:44rem}
+.hero-medallion{background:#0b1216;border:1px solid var(--frame);border-radius:12px;padding:8px;text-align:center;box-shadow:0 14px 40px #0009}
+.hero-medallion canvas{display:block;width:100%;height:auto;border-radius:8px}
+.hero-medallion-cap{margin-top:7px;font-size:13px;color:var(--gold);line-height:1.3}
+#deep section.step{background:var(--panel);border:1px solid var(--frame);border-radius:14px;padding:20px 20px 18px;margin:20px 0;min-width:0}
+.step-num{display:inline-block;font-size:13px;font-weight:600;color:#1c1511;background:#f3d593;padding:3px 11px;border-radius:99px;margin-bottom:9px}
+#deep h2{font:600 clamp(21px,2.8vw,28px)/1.2 InterVariable,sans-serif;color:#fff2da;margin:0 0 8px;overflow-wrap:anywhere}
+.step-desc{color:var(--soft);margin:0 0 14px;max-width:48rem;line-height:1.55}
+.rule-banner{background:#17140e;border-left:3px solid #dea447;padding:11px 15px;border-radius:0 8px 8px 0;color:#f0e4c1;margin-bottom:14px;line-height:1.55}
+.stage-box{border:1px solid var(--frame);border-radius:10px;overflow:hidden;background:#0c1418;min-width:0}
+canvas.stage-canvas{display:block;width:100%;height:auto}
+#deep .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+#deep .controls.first{margin:0 0 12px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:44px;padding:8px 14px;border-radius:9px;font-weight:600;font-size:15px;line-height:1.2}
+.sbtn.go{background:var(--grad);color:#1c1511;border-color:#dea447;position:relative;overflow:hidden}
+.sbtn.go::after{content:"";position:absolute;top:-20%;left:-130%;width:60%;height:140%;background:linear-gradient(115deg,#fff0 20%,#fff6c873 50%,#fff0 80%);transform:skewX(-22deg);animation:sunbunny 3.2s infinite ease-in-out;pointer-events:none}
+@keyframes sunbunny{0%,35%{left:-130%}75%,100%{left:165%}}
+.sbtn.accent{border-color:#c77d63;color:#ffc9b3;background:#2a1712}
+.sbtn.slow{font-size:14px}.sbtn.slow.active,.sbtn[aria-pressed=true]{background:#584527;border-color:#dea447;color:#fff2da}
+.sbtn:disabled{opacity:.42;cursor:default}
+.seg{display:inline-flex;background:#0b1216;border:1px solid var(--frame);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg .sbtn{border-color:transparent;background:transparent;min-height:40px}
+.seg .sbtn.active{background:#f3d593;color:#1c1511}
+@media(hover:hover){.sbtn:not(:disabled):not(.go):not(.active):hover{background:#584527;outline:1px solid #ffd782}.sbtn.go:hover{filter:brightness(1.1)}.dback:hover{background:#584527}}
+.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin-top:10px;padding:10px 13px;background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;font-size:15px;line-height:1.45}
+.status-date{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.status-date.push{margin-left:auto}
+.status-note{color:var(--soft)}
+.badge-ok,.badge-late,.badge-warn{display:inline-block;padding:2px 9px;border-radius:6px;font-weight:700;font-size:13.5px;margin-right:5px}
+.badge-ok{background:#1f3a2a;color:#a8e6b8}.badge-late{background:#3d1d15;color:#ffb39c}.badge-warn{background:#3a3016;color:#f3d593}
+.bronze-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:stretch}
+.spot-card{background:#0a1012;border:1px solid var(--frame);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.spot-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.spot-card-head strong{color:var(--gold);font-size:14.5px;white-space:nowrap}
+.spot-svg-wrap{background:#060909;border:1px solid #243030;border-radius:8px;aspect-ratio:1;max-height:190px;margin:0 auto;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.spot-svg-wrap svg{width:100%;height:100%;display:block}
+.spot-svg-wrap.cloudy{background:#14191b}
+.spot-caption{font-size:14px;line-height:1.5;color:#e8e2d0}
+.spot-caption em{font-style:normal;color:var(--gold)}.spot-caption strong{color:#fff2da}
+.date-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.date-pills .sbtn{min-height:38px;padding:5px 11px;font-size:14px;font-variant-numeric:tabular-nums}
+.date-pills .sbtn.active{background:#f3d593;color:#1c1511;border-color:#dea447}
+.dual-callout{margin-top:12px;padding:11px 15px;background:#17140e;border-left:3px solid #dea447;border-radius:0 8px 8px 0;color:#f0e4c1;font-size:15px;line-height:1.5}
+.dual-callout strong{color:var(--gold)}
+.tracks-wrap{display:flex;flex-direction:column;gap:10px}
+.track-card{background:#0b1216;border:1px solid #2e3a3e;border-radius:10px;padding:9px 11px;min-width:0}
+.track-card.gold{border-color:#dea447}
+.track-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px;font-size:14.5px}
+.track-title{font-weight:600;color:#fff2da}
+.track-canvas{display:block;width:100%;height:auto;border-radius:6px}
+.freeze-banner{display:none;margin-top:12px;padding:12px 15px;border-radius:9px;background:#17140e;border:1px solid #dea447;color:#f8eedb;line-height:1.5}
+.freeze-banner.show{display:block}.freeze-banner strong{color:var(--gold)}
+.spread{margin-top:14px;padding:14px;border:1px solid var(--frame);border-radius:11px;background:#0a1012}
+.spread-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font-weight:600;color:#fff2da;font-size:16px}
+.srow{margin-top:12px}
+.srow-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:13.5px;color:var(--soft)}
+.sstat{color:var(--gold);font-variant-numeric:tabular-nums}
+.strack{position:relative;height:58px;margin-top:4px;border-bottom:1px solid #4a585c;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px calc(100%/18))}
+.strack .band{position:absolute;top:0;bottom:0;background:#dea44724}
+.strack .zero{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#f3d593}
+.dot{position:absolute;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:1px solid #0a1012}
+.dot.m0{background:#e0a06a}.dot.m1{background:#d98d8d}.dot.m2{background:#9fb6d9}.dot.m3{background:#f3d593}
+.dot.last{box-shadow:0 0 0 2px #fff2da}
+.more{position:absolute;top:2px;margin-left:9px;font-size:11px;color:#fff2da;font-weight:700}
+.axis{position:relative;height:20px;margin-top:5px;font-size:12.5px;color:var(--muted)}
+.axis span{position:absolute;top:0;white-space:nowrap}
+#ui-ax-early{left:0}#ui-ax-late{right:0}#ax-day{transform:translateX(-50%);color:var(--gold)}
+.lesson{margin:12px 0 0;padding:12px 15px;border-radius:9px;background:#17140e;border-left:3px solid #dea447;color:#fff2da;font-size:16.5px;line-height:1.5}
+.dfine{font-size:13px;color:#a99d88;line-height:1.45;margin:10px 0 0}
+#deep .saga-foot{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.5}
+#deep .saga-foot strong{color:var(--gold)}
+.d-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 32px}
+@media(max-width:740px){.d-hero,.bronze-grid{grid-template-columns:minmax(0,1fr)}.hero-medallion{max-width:240px;margin:0 auto}#deep section.step{padding:15px 12px 14px;margin:14px 0}.axis{font-size:11.5px}}
+@media(max-width:420px){#ui-ax-early,#ui-ax-late{display:none}}
+@media(prefers-reduced-motion:reduce){.sbtn.go::after{display:none}}
+
+#deep .brand{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:15px}
+.langs button{color:var(--soft);background:transparent;border-radius:6px;padding:4px 10px;min-height:34px;font-size:14px;font-weight:500;letter-spacing:.03em}
+.langs button.active{background:#f3d593;color:#1c1511;font-weight:600}
+@media(hover:hover){.langs button:not(.active):hover{color:#fff2da;background:#ffffff12}}
+a.dback,a.sbtn{text-decoration:none;display:inline-flex;align-items:center}
+.d-nav a.sbtn.go{color:#1c1511}
+@media(max-width:600px){#deep .dtitle{font-size:15.5px}}
+@media(max-width:480px){#deep .brand{display:none}}
+
+/* ===== слайди: каркас як у «Одній луці» ===== */
+:root{--silver:#cfd8e6}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+.top .brand{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap;padding-left:.14em}
+.brandnav{grid-column:1;grid-row:1;display:inline-flex;align-items:center;gap:7px;justify-self:start;line-height:1}
+.navarr{display:inline-grid;place-items:center;width:26px;height:30px;border-radius:7px;text-decoration:none;transition:background .2s,color .2s}
+.navarr svg{width:15px;height:19px;display:block}
+.navarr.down{color:var(--silver)}.navarr.up{color:var(--gold)}
+.navarr:hover{background:#ffffff14}.navarr.down:hover{color:#f2f6fc}.navarr.up:hover{color:#ffe0a6}
+.navarr:focus-visible{outline:2px solid #ffd782;outline-offset:2px}
+@media (max-width:600px){.brandnav{gap:3px}.navarr{width:22px}}
+@media (max-width:370px){.top{column-gap:5px}.brandnav{gap:1px}.navarr{width:20px}.iconbtn{min-width:34px}}
+#hallTitle{grid-column:2;grid-row:1;text-align:center;font-weight:600;font-size:17px;color:#fff2da;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:contents}
+.top .langs{grid-column:1/-1;grid-row:2;display:flex;gap:2px;justify-content:center}
+.iconbtn{grid-row:1;min-width:38px;min-height:38px;border-radius:8px;background:transparent;color:var(--soft);font-size:17px;line-height:1;border:1px solid transparent}
+#full{grid-column:3/5;justify-self:end}
+/* черепаха — у рядку мов, щоб назва зали вміщалась на телефоні */
+#slow{grid-row:2;grid-column:4;justify-self:end;align-self:center;min-height:34px;min-width:34px;font-size:15px}
+@media(max-width:600px){#hallTitle{font-size:15.5px}}
+.iconbtn[aria-pressed=true]{background:var(--grad);color:#1c1511}
+.meta{display:flex;align-items:center;gap:12px;padding:12px 16px 2px}
+.steps{display:flex;gap:4px;flex:1}.steps i{height:3px;flex:1;background:#2e3a3e;border-radius:3px}.steps i.on{background:#dea447}
+#num{font-size:12px;letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scene{padding:10px 16px 18px;flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage,.text{display:contents}
+.scene h1{font:600 clamp(23px,6vw,30px)/1.15 InterVariable,sans-serif;margin:4px 0 0;color:#fff2da;letter-spacing:-.01em;overflow-wrap:anywhere}
+.copy{color:var(--soft);min-width:0}.copy p{margin:0 0 8px}.copy p:last-child{margin:0}
+.copy p.lead1{color:#fff2da;font-weight:600}
+.sl{min-width:0}
+.headfirst #heading{order:-1}
+.visual{width:100%;min-width:0;border-radius:10px;overflow:hidden;background:#0c1418;position:relative;border:1px solid var(--frame);box-shadow:0 14px 40px #0009}
+.visual canvas{display:block;width:100%;height:auto}
+.interactive{background:var(--panel);border:1px solid var(--frame);border-radius:12px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.interactive .status-bar{margin-top:0}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctl .sbtn{flex:1 1 auto}
+.ctl .status-date{margin-left:auto}
+.status{font-size:14px;line-height:1.35;color:var(--amber);text-align:center;margin:0;min-height:2.7em;display:grid;place-items:center}
+.status strong{color:#fff2da}
+.bz{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center}
+.twin{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tw{margin:0;background:#0a1012;border:1px solid var(--frame);border-radius:9px;padding:6px;text-align:center;min-width:0}
+.tw figcaption{font-size:12.5px;color:var(--soft);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw .spot-svg-wrap{max-height:none}
+.sl .date-pills{margin-top:0;justify-content:center}
+.days3{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.days3 button{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:6px 6px 7px;border-radius:9px;background:#0a1012;border:1px solid var(--frame);color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.days3 button .spot-svg-wrap{width:64px;height:64px;max-height:none;border-radius:6px}
+.days3 button.cloud .spot-svg-wrap{background:#14191b}
+.days3 button.on{border-color:#dea447;background:#17140e;color:#fff2da;box-shadow:0 0 0 1px #dea447}
+.days3 button b{font-weight:600}
+@media(hover:hover){.days3 button:not(.on):hover{background:#584527;outline:1px solid #ffd782}}
+@media(max-width:370px){.days3 button{width:84px}.days3 button .spot-svg-wrap{width:56px;height:56px}}
+.sl .tracks-wrap{gap:8px}
+.sl .freeze-banner{margin-top:0}
+.sl.spread{margin-top:0}
+.sl.spread .lesson{font-weight:600}
+.fine{font-size:12px;color:#a99d88;line-height:1.4;margin:0}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--gold);font-weight:600;font-size:15px;text-align:left;text-decoration:underline;text-decoration-color:#edc88866;text-underline-offset:3px;align-self:flex-start}
+.linkbtn:hover{color:#ffe0a6}
+.doors{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.door{font-size:15px}
+.actionbar{position:sticky;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#0b1216ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5}
+.primary{background:var(--grad);color:#1c1511;min-height:48px;border-radius:9px;font-weight:700;padding:9px 14px;flex:1}
+.back{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:48px;min-width:52px;border-radius:9px;font-size:22px;line-height:1}
+@media(hover:hover){.iconbtn:hover{border-color:#c2a47788}.back:not(:disabled):hover{background:#584527;outline:1px solid #ffd782}.primary:not(:disabled):hover{filter:brightness(1.12)}}
+@media(max-width:480px){.bz{grid-template-columns:minmax(0,1fr)}.twin{flex-direction:row}.tw{flex:1}.tw .spot-svg-wrap{max-height:150px}}
+@media(max-width:370px){.top{padding-inline:10px}.top .brand{font-size:14px}#hallTitle{font-size:15px}.top .langs button{padding:4px 7px}.meta{padding-inline:12px}.scene{padding:8px 12px 12px;gap:9px}.copy{font-size:15px}.scene h1{font-size:23px}.actionbar{padding-inline:12px}.interactive{padding:8px}}
+#deep .d-hero h1{margin-top:6px}
+.keytab{display:flex;flex-direction:column;gap:10px}
+.krow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;background:#0a1012;border:1px solid var(--frame);border-radius:10px;padding:10px}
+.krow .spot-svg-wrap{max-height:96px}
+.krow .kd{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;margin-right:6px}
+.krow .kp{color:#fff2da;font-weight:600}
+.krow p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#e8e2d0}
+.krow p em{font-style:normal;color:var(--gold)}
+@media(max-width:420px){.krow{grid-template-columns:64px minmax(0,1fr);gap:9px}}
+/* комп: картина ліворуч, текст праворуч — як в інших залах */
+@media(min-width:900px) and (min-height:560px){
+html:not(.deep){overflow:hidden;scrollbar-gutter:auto}html:not(.deep) body{overflow:hidden}
+#app{max-width:none;height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,560px);grid-template-rows:auto auto minmax(0,1fr) auto}
+#app::after{content:"";grid-column:2;grid-row:2/5;background:var(--panel);border-left:1px solid var(--line);z-index:0}
+.top{grid-column:1/-1;grid-row:1;grid-template-columns:1fr auto 1fr;padding:10px 2vw;min-height:60px}
+.top .brand{font-size:18px}#hallTitle{grid-column:2;font-size:21px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px;grid-column:3;grid-row:1}
+.top .langs{grid-row:auto;grid-column:auto}#slow,#full{grid-column:auto;grid-row:auto}
+.meta{grid-column:2;grid-row:2;z-index:1;padding:24px 30px 6px}
+.scene{display:contents}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;grid-column:1;grid-row:2/5;min-height:0;min-width:0;overflow:auto;padding:3vh 3vw;background:radial-gradient(ellipse at 50% 45%,#1d292d 0%,#10181c 72%)}
+.text{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:3;z-index:1;min-height:0;overflow:auto;padding:10px 30px 20px}
+.scene h1{font-size:clamp(26px,2.3vw,38px)}.headfirst #heading{order:0}
+.copy{font-size:clamp(16px,1.15vw,19px);line-height:1.55}
+.actionbar{grid-column:2;grid-row:4;z-index:1;position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 30px 24px}
+.stage>.sl{width:min(100%,900px);flex:none}
+.stage>#sl0{width:min(100%,1000px,calc((100dvh - 170px)*2.96))}
+.stage>#sl1,.stage>#sl3{width:min(100%,900px,calc((100dvh - 300px)*2.96 + 22px))}
+.stage>#sl4{width:min(100%,900px,calc((100dvh - 360px)*1.87 + 182px))}
+.stage>#sl4:has(.days3:not([hidden])){width:min(100%,900px,calc((100dvh - 480px)*1.87 + 182px))}
+#sl4:has(.days3:not([hidden])) .tw .spot-svg-wrap{max-height:min(150px,calc((100dvh - 520px)/2))}
+.stage>#sl5{width:min(100%,1000px,calc((100dvh - 420px)/0.36))}
+.stage>#sl6{width:min(100%,820px)}
+.bz{grid-template-columns:minmax(0,1fr) 150px}
+.status{font-size:15px}
+}
+/* невисокий екран комп’ютера: розкид і двері щільніші, щоб усе вміщалось без прокрутки */
+@media(min-width:900px) and (min-height:560px) and (max-height:760px){
+.sl.spread{padding:10px 12px}.sl.spread .srow{margin-top:6px}.sl.spread .strack{height:42px}.sl.spread .lesson{padding:9px 13px;font-size:15.5px;margin-top:8px}
+.stage{padding:2vh 3vw}.doors{gap:6px}.door{min-height:42px;padding:6px 14px}.text{gap:10px}.meta{padding-top:16px}
+}
+.motion-control{display:flex;justify-content:flex-end;align-items:center;align-self:stretch;width:min(100%,1000px);min-width:0;margin:0 auto;flex:none}.motion-control #slow{grid-row:auto;grid-column:auto;position:static;min-height:40px;width:auto;max-width:100%;padding:7px 12px;font-size:13px;line-height:1.2;border:1px solid var(--edge);border-radius:9px;background:var(--btn);white-space:normal;text-align:center;color:var(--ink)}.motion-control #slow[aria-pressed=true]{background:#584527;border-color:#dea447;color:#fff2da}@media(max-width:899px){.motion-control{margin:0;justify-content:flex-end}.motion-control #slow{min-height:42px}}
+.museum-voice{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:38px;min-height:38px;padding:3px 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--soft,#e7dcc6);font-size:17px;line-height:1;cursor:pointer}.museum-voice[aria-pressed=true]{background:#f3d593;color:#1c1511}.museum-voice:hover{border-color:#c2a47788}.museum-voice:focus-visible{outline:2px solid #efce89;outline-offset:2px}.museum-voice:disabled{opacity:.45}.museum-voice.compact-voice{display:none}@media(orientation:landscape) and (max-height:520px){.museum-voice.compact-voice{display:inline-flex}}@media(max-width:899px){.top #voice{grid-row:1;grid-column:3}}</style><script defer src="museum-voice.js"></script><script src="museum-nav.js"></script>
+<link rel="stylesheet" href="museum-type.css">
+</head><body><main id="app">
+<header class="top"><span class="brandnav"><!-- ПОСИЛАННЯ: впиши адреси замість "#" у двох стрілках нижче (срібна вниз і золота вгору). --><a class="navarr down" id="navDown" href="#"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1.5v14M2 10.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="brand">SAGA</span><a class="navarr up" id="navUp" href="#"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 16.5v-14M2 7.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><strong id="hallTitle">Людина і інструменти</strong><div class="tools"><div class="langs" id="languages" role="group" aria-label="Мова"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div><button id="voice" class="iconbtn museum-voice " type="button" aria-pressed="false" aria-label="Read aloud" title="Read aloud">&#128266;</button><button id="full" class="iconbtn" type="button" hidden>⛶</button></div></header>
+<div class="meta"><div class="steps" id="progress" aria-hidden="true"></div><span id="num"></span></div>
+<section id="scene" class="scene" aria-labelledby="heading">
+ <div class="stage">
+  <div class="motion-control" id="motionControl"><button id="slow" class="iconbtn js-slow-toggle" type="button" aria-pressed="false">🐢</button></div>
+  <div class="sl visual" id="sl0"><canvas id="c1" width="800" height="270"></canvas></div>
+  <div class="sl interactive" id="sl1" hidden>
+   <div class="stage-box"><canvas id="c2" class="stage-canvas" width="800" height="270"></canvas></div>
+   <div class="ctl"><button id="btn2-play" class="sbtn go" type="button"></button></div>
+   <div class="status-bar" aria-live="polite"><span id="s2-date" class="status-date"></span><span id="s2-note" class="status-note"></span></div>
+  </div>
+  <div class="sl interactive" id="sl3" hidden>
+   <div class="stage-box"><canvas id="c3" class="stage-canvas" width="800" height="280"></canvas></div>
+   <div class="ctl"><button id="btn3-clean" class="sbtn go" type="button"></button><button id="btn3-delay" class="sbtn accent" type="button"></button></div>
+   <div class="status-bar" aria-live="polite"><span id="s3-date" class="status-date"></span><span id="s3-note" class="status-note"></span></div>
+  </div>
+  <div class="sl interactive" id="sl4" hidden>
+   <div class="bz"><div class="stage-box"><canvas id="c4" class="stage-canvas" width="580" height="310"></canvas></div>
+    <div class="twin"><figure class="tw"><figcaption id="ui-villa"></figcaption><div class="spot-svg-wrap" id="s4-svg-a"></div></figure><figure class="tw"><figcaption id="ui-flock"></figcaption><div class="spot-svg-wrap" id="s4-svg-b"></div></figure></div></div>
+   <div class="days3" id="s4-days" role="group" hidden></div>
+   <p class="status" id="s4-cap" aria-live="polite"></p>
+   <div class="date-pills" id="s4-pills"></div>
+   <div class="ctl"><button id="btn4-play" class="sbtn go" type="button"></button><button id="btn4-cloud" class="sbtn" type="button" aria-pressed="false"></button></div>
+  </div>
+  <div class="sl interactive" id="sl5" hidden>
+   <div class="ctl"><button id="btn5-play" class="sbtn go" type="button"></button><span id="s5-date" class="status-date"></span></div>
+   <div class="tracks-wrap"><div class="track-card"><div class="track-head"><span class="track-title" id="ui-t5-0"></span><span id="t5-b0" class="status-note"></span></div><canvas id="t5-0" class="track-canvas" width="760" height="68"></canvas></div><div class="track-card"><div class="track-head"><span class="track-title" id="ui-t5-1"></span><span id="t5-b1" class="status-note"></span></div><canvas id="t5-1" class="track-canvas" width="760" height="68"></canvas></div><div class="track-card"><div class="track-head"><span class="track-title" id="ui-t5-2"></span><span id="t5-b2" class="status-note"></span></div><canvas id="t5-2" class="track-canvas" width="760" height="68"></canvas></div><div class="track-card gold"><div class="track-head"><span class="track-title" id="ui-t5-3"></span><span id="t5-b3" class="status-note"></span></div><canvas id="t5-3" class="track-canvas" width="760" height="68"></canvas></div></div>
+   <div id="s5-freeze" class="freeze-banner" aria-live="polite"></div>
+  </div>
+  <div class="sl spread" id="sl6" hidden>
+   <div class="spread-head"><span id="ui-spread-h"></span><span id="s5-years" class="status-date"></span></div>
+   <div id="spread-rows"></div>
+   <div class="axis"><span id="ui-ax-early"></span><span id="ax-day"></span><span id="ui-ax-late"></span></div>
+   <p class="dfine" id="ui-spread-empty"></p>
+   <p class="lesson" id="s5-lesson" hidden></p>
+   <div class="controls ctl" style="margin-top:12px"><button id="btn5-ten" class="sbtn go" type="button"></button><button id="btn5-clear" class="sbtn" type="button"></button></div>
+   <p class="dfine" id="ui-model"></p>
+  </div>
+ </div>
+ <div class="text"><h1 id="heading"></h1><div class="copy" id="copy"></div><div id="extra" style="display:flex;flex-direction:column;gap:8px"></div></div>
+</section>
+<nav class="actionbar"><button class="back" id="back" type="button" aria-label="Попередній слайд">‹</button><button class="primary" id="next" type="button"></button></nav>
+</main>
+<div id="deep" hidden>
+<header class="dtop"><button type="button" class="dback" id="deepBack"></button><strong class="dtitle" id="deepTitle"></strong><div class="langs" role="group" aria-label="Мова"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div></header>
+<div class="dwrap">
+  <div class="d-hero">
+    <div><div class="d-kicker" id="ui-kicker"></div><h1 id="ui-h1"></h1><p class="d-lead" id="ui-lead"></p></div>
+    <div class="hero-medallion"><canvas id="c-hero" width="210" height="142"></canvas><div class="hero-medallion-cap" id="ui-hero-cap"></div></div>
+  </div>
+  <section class="step" id="d-okot">
+    <h2 id="ui-s1-h2"></h2>
+    <p class="step-desc" id="ui-s1-desc"></p>
+    <div class="rule-banner" id="ui-s1-rule"></div>
+    <div class="stage-box"><canvas id="c1d" class="stage-canvas" width="800" height="270"></canvas></div>
+    <div class="controls"><button id="btn1-toggle" class="sbtn go" type="button"></button><span class="status-note" id="ui-s1-note"></span></div>
+  </section>
+  <section class="step" id="d-keys">
+    <h2 id="ui-dk-h"></h2>
+    <p class="step-desc" id="ui-dk-lead"></p>
+    <div class="keytab" id="d-keytab"></div>
+    <div class="dual-callout" id="ui-s4-callout"></div>
+    <p class="dfine" id="ui-cloud-full"></p>
+  </section>
+  <section class="step">
+    <h2 id="ui-dm-h"></h2>
+    <p class="dfine" id="ui-model2" style="margin:0"></p>
+  </section>
+  <footer class="saga-foot"><div id="ui-foot-main"></div><div id="ui-foot-sub" class="dfine"></div></footer>
+  <nav class="d-nav"><button class="sbtn" id="deepBack2" type="button"></button></nav>
+</div>
+</div>
+<script>var lang=(function(){try{var q=(new URLSearchParams(location.search).get("lang") || localStorage.getItem('saga-lang'));if(['uk','en','de','fr','it'].indexOf(q)>=0)return q;}catch(e){}return 'uk';})();
+</script><script>"use strict";
+// «Одна лука» · глибше: «Чотири сценарії однієї весни» (автор — Серж), продовження за третіми дверима.
+// Сцени, дати знаків і форми плям — з авторського файлу. Нове: кожен запуск — інша весна з випадковою
+// похибкою палиці, ліку й посильного; розкид за багато весен; похмурий полудень у кроці 4; нічна гама; FR.
+(() => {
+  const BASE = {
+    uk: {
+      pageTitle: "Одна лука. Чотири сценарії однієї весни · Проєкт SAGA",
+      kicker: "Проєкт SAGA · Дослідження галло-римського додекаедра",
+      h1: "Одна лука. Чотири сценарії однієї весни",
+      lead: "Дві людини, розділені відстанню, одна лука і спільна домовленість, від якої залежить корм на наступну зиму. Ми зібрали чотири сценарії того, як господар і пастух могли узгодити час передачі луки навесні. Перегляньте їх крок за кроком і подивіться, чим завершується кожен із них.",
+      heroCap: "Місяць задає грань · Сонце малює знак",
+      slowOff: "🐢 Сповільнити рух",
+      slowOn: "🐢 Рух сповільнено (звичайний темп)",
+      s1Num: "Крок 1 із 5",
+      s1H2: "Лука і правило",
+      s1Desc: "Отара з ягнятами не може знятися з місця за одну годину. Під час весняного окоту маток тримають малими гуртами, щоб ягня не загубило матір. Поки отара готується й виходить групами, минають дні.",
+      s1Rule: "Восени отара зайшла на зимову пашу. Навесні луку треба вчасно звільнити й закрити від випасу: якщо вівці затримаються і стравлять молоді весняні пагони, трава не встигне вирости до літнього сінокосу — і не буде сіна на наступну зиму. Господар і пастух домовляються про спільний весняний орієнтир, до якого остання вівця має вийти за межу. У нашому розрахунковому прикладі (весна 2026 року) цей фінальний день припадає на 24 квітня.",
+      s1Note: "Зверніть увагу на матку з двійнею (позначена теплим кільцем): вона не піде, доки обидва ягняти не поруч.",
+      btnPause: "⏸ Пауза", btnResume: "▶ Продовжити",
+      s2Num: "Крок 2 із 5", s2H2: "Чому «на око» не працює",
+      s2Desc: "Що станеться, якщо пастух на віддаленій луці покладається лише на тінь від палиці або власний рахунок днів у голові? Оберіть спосіб і запустіть весну від 1 березня.",
+      tabStick: "🦯 Тінь палиці", tabCount: "🧮 Рахунок днів у голові",
+      btnRunSpring: "▶ Запустити весну", btnRepeat: "↺ Повторити", btnReset: "↺ Спочатку",
+      s2IdleStick: "Палиця дає тінь, але спільної з осені мітки та попередніх етапів немає.",
+      s2IdleCount: "За пів року на відгоні лік днів у голові легко зсувається.",
+      s2RunStick: "Тінь коротшає, але пастух не має точного орієнтира, коли саме починати збори.",
+      s2RunCount: "Пастух упевнений, що часу ще вистачає (зимовий лік відстає на 4 дні).",
+      s2LatePrep: "Пастух нарешті помічає пізню весну й починає збори, але вже запізно.",
+      s2Busy24: '<span class="badge-late">24 квітня: лука зайнята</span> Отара виходить лише 28 квітня.',
+      s2DoneLate: '<span class="badge-late">Запізнення на 4 дні</span> Остання вівця вийшла 28 квітня.',
+      s3Num: "Крок 3 із 5", s3H2: "Посильний і ціна дороги",
+      s3Desc: "Господар біля садиби може послати сина на луку за тиждень до строку. Поки дорога чиста, усе спрацьовує вчасно. Але результат залежить від людини в дорозі.",
+      btnSendSon: "▶ Відправити сина", btnDelaySon: "🍷 А якщо син затримався під грушею?",
+      s3Idle: "Ліворуч господар біля садиби, праворуч лука з отарою, між ними дорога.",
+      s3Wait: "Отара спокійно пасеться. Господар біля садиби чекає часу відправити сина.",
+      s3WalkClean: "Господар дав знак: син іде дорогою на луку, щоб попередити пастуха.",
+      s3WalkDelay: "У дорозі розквітла груша й зустрілися друзі: три дні загубилися за вином, а господар біля садиби марно чекає звістки.",
+      s3Prep: "Пастух отримав звістку і має тиждень на збори та поступовий вивід.",
+      s3CleanOk: '<span class="badge-ok">24 квітня: лука вільна</span> Але лише тому, що на дорозі нічого не трапилося.',
+      s3Delay24: '<span class="badge-late">24 квітня: вівці ще на луці</span> Загублені під грушею 3 дні зсунули вихід.',
+      s3DelayEnd: '<span class="badge-late">Вихід лише 27 квітня</span> Три дні затримки в дорозі коштували три дні молодих пагонів.',
+      s4Num: "Крок 4 із 5", s4H2: "Бронза і порожня дорога",
+      s4Desc: "Тепер і господар біля садиби, і пастух біля отари мають аваншський додекаедр. Кожні три доби фаза Місяця підказує, на яку грань поставити прилад, а промінь полудневого Сонця крізь його отвори малює світлову форму. У ясний полудень обидва бачать той самий показ — дорога між ними залишається порожньою.",
+      btnWatchSpring: "▶ Дивитися весну", btnRepeatSpring: "↺ Повторити весну",
+      btnPrevSign: "← Попередній знак", btnNextSign: "Наступний знак →",
+      s4SpotTitle: "🏛 Садиба = 🐑 Лука",
+      s4Callout: "<strong>Головний кадр спільнодії:</strong> у той самий ясний полудень господар бачить цю світлову форму біля садиби, а пастух — біля отари. Посильний не потрібен: обидві сторони читають той самий етап спільної домовленості.",
+      s5Num: "Крок 5 із 5", s5H2: "Фінальна звірка чотирьох сценаріїв",
+      s5Desc: "Запустіть усі чотири луки одночасно від 1 березня. На контрольному рубежі модельної весни (<strong>24 квітня</strong>) рух на мить завмре, щоб ви одразу побачили, де лука вже вільна для росту молодої трави, а де ще стоїть отара.",
+      btnRunAll: "▶ Запустити всі чотири разом", btnRepeatAll: "↺ Повторити порівняння",
+      t5Titles: ["🦯 1. Тінь палиці (без спільної мітки)","🧮 2. Рахунок днів у голові (зсув за зиму)","🍷 3. Посильний (затримався під грушею на 3 дні)","☀️ 4. Додекаедр (порожня дорога)"],
+      t5Ends: ["28 квітня (+4 дні)","28 квітня (+4 дні)","27 квітня (+3 дні)","24 квітня (вчасно)"],
+      t5Wait: "Очікує запуску", t5Graze: "Випас на луці", t5Prep: "Підготовка та збори", t5Exiting: "Вихід отари...", t5Still24: "24 квітня: отара ще на луці", t5FreePrefix: "Лука вільна: ",
+      s5Freeze: "<strong>Стоп-кадр · 24 квітня.</strong> Лише в четвертому сценарії остання вівця вже перейшла межу, і молоді пагони трави ростуть до літнього сінокосу. У трьох інших отара все ще на луці.",
+      footMain: "<strong>Проєкт SAGA · Функціональна реконструкція галло-римського додекаедра.</strong> Сценарій із лукою є одним із модельних прикладів сезонної спільнодії. Форми світлових плям і дати наведено за розрахунками додекаедра з Авентікума (Аванш, Швейцарія) для весняного циклу 2026 року (іншого року за місячним ключем вони припадають на інші календарні дні).",
+      footSub: "Автономна вебверсія · працює без інтернету",
+      cvExit: "ВИХІД →", cvVilla: "САДИБА", cvOwner: "Господар", cvStick1: "Тінь коротшає,", cvStick2: "але де мітка?", cvCountHead: "Лік пастуха:", cvCountShift: "(зсув −4 дні)",
+      cv24Busy: "24 КВІТНЯ · ОТАРА ЩЕ НА ЛУЦІ", cvWine: "🍷 Під грушею +3 дні", cvSon: "Син", cv24Ok: "24 КВІТНЯ · ЛУКА ВІЛЬНА ВЧАСНО", cv24Road: "24 КВІТНЯ · ЗАТРИМКА В ДОРОЗІ", cvEmptyRoad: "ПОРОЖНЯ ДОРОГА", cv24Free: "24 КВІТНЯ · ЛУКА ВІЛЬНА",
+      fmtDate: (d) => d < 31 ? (d + 1) + " березня" : (d - 30) + " квітня",
+      keys: [
+        { phase: "Зимовий режим (один великий овал)", caption: "<em>Пляма:</em> один витягнутий вертикальний овал далеко від приладу. <em>За домовленістю:</em> триває спокійний випас, пастух нічого не змінює." },
+        { phase: "Зміна форми (малий округлий щит)", caption: "<em>Пляма:</em> овал стискається у меншу округлу фігуру перед весняним коридором. <em>За домовленістю:</em> перший сигнал уваги — пастух пильніше стежить за окотом, але часу ще вдосталь." },
+        { phase: "Повторюване весняне роздвоювання (дві чіткі плями)", caption: "<em>Пляма:</em> промінь ділиться на дві окремі плями (верхню витягнуту й нижню округлу). <em>За домовленістю:</em> відкрився весняний коридор переходу — попереду ще близько трьох тижнів випасу." },
+        { phase: "Проміжний клин (одна гостра пляма)", caption: "<em>Пляма:</em> між хвилями подвійних знаків з’являється малий гострий клин, який повторюється протягом трьох днів. <em>За домовленістю:</em> середина перехідного вікна, фокус пастуха переходить на підготовку стада." },
+        { phase: "Друга хвиля подвійного знака (серп і клин)", caption: "<em>Пляма:</em> знову дві виразні плями — верхній серп і нижній клин. <em>За домовленістю:</em> час початку зборів — пастух звужує зону випасу, гуртує маток із ягнятами й потроху розбирає загорожу." },
+        { phase: "Мала вертикальна пелюстка", caption: "<em>Пляма:</em> вузька одиночна пелюстка перед фінальним порогом. <em>За домовленістю:</em> завершальні збори — готові гурти підходять ближче до виходу." },
+        { phase: "Останній подвійний спалах (овал із вузькою смужкою знизу)", caption: "<em>Пляма:</em> великий овал і тонка смужка другого каналу внизу — фінальний двокомпонентний знак весни. <em>За домовленістю:</em> початок виводу — перші гурти отари виходять за межу луки." },
+        { phase: "Повернення чистого овалу (лука вільна)", caption: "<em>Пляма:</em> подвійні знаки завершилися, повернувся чистий одиночний овал літнього режиму. <em>За домовленістю:</em> остання вівця з ягнятами переходить межу, лука закривається, щоб молода трава росла до літнього сінокосу." }
+      ]
+    },
+    en: {
+      pageTitle: "One Meadow. Four Scenarios of One Spring · SAGA Project",
+      kicker: "SAGA Project · Gallo-Roman Dodecahedron Study",
+      h1: "One Meadow. Four Scenarios of One Spring",
+      lead: "Two people separated by distance, one meadow, and a shared agreement on which next winter’s fodder depends. We gathered four scenarios of how a landowner and a shepherd could coordinate the spring handover of the meadow. Walk through them step by step and see how each one ends.",
+      heroCap: "Moon sets the face · Sun draws the sign",
+      slowOff: "🐢 Slow down motion", slowOn: "🐢 Motion slowed (normal pace)",
+      s1Num: "Step 1 of 5", s1H2: "The Meadow and the Rule",
+      s1Desc: "A flock with newborn lambs cannot pack up in an hour. During spring lambing, ewes are kept in small groups so lambs do not lose their mothers. Preparing the flock and moving it out in groups takes days.",
+      s1Rule: "In autumn, the flock entered the winter pasture. In spring, the meadow must be vacated and closed to grazing on time: if sheep linger and eat the young spring shoots, the grass will not grow tall enough for summer haymaking—leaving no hay for next winter. The landowner and shepherd agree on a shared spring marker by which the last sheep must cross the boundary. In our calculated example (spring 2026), this final day falls on April 24.",
+      s1Note: "Watch the ewe with twins (marked with a warm ring): she will not move on until both lambs are beside her.",
+      btnPause: "⏸ Pause", btnResume: "▶ Resume",
+      s2Num: "Step 2 of 5", s2H2: "Why “By Eye” Fails",
+      s2Desc: "What happens if a shepherd on a distant meadow relies only on a stick’s shadow or counting days in his head? Choose a method and run spring from March 1.",
+      tabStick: "🦯 Stick shadow", tabCount: "🧮 Counting days in head",
+      btnRunSpring: "▶ Run spring", btnRepeat: "↺ Replay", btnReset: "↺ Reset",
+      s2IdleStick: "The stick casts a shadow, yet there is no shared mark from autumn or advance stages.",
+      s2IdleCount: "Over half a year in the field, a mental day count easily drifts.",
+      s2RunStick: "The shadow shortens, but the shepherd has no exact marker for when to start packing.",
+      s2RunCount: "The shepherd believes there is still plenty of time (his winter count lags by 4 days).",
+      s2LatePrep: "The shepherd finally senses late spring and starts gathering, but it is already too late.",
+      s2Busy24: '<span class="badge-late">April 24: meadow occupied</span> The flock does not leave until April 28.',
+      s2DoneLate: '<span class="badge-late">4 days late</span> The last sheep crossed the gate on April 28.',
+      s3Num: "Step 3 of 5", s3H2: "The Messenger and the Cost of the Road",
+      s3Desc: "The landowner at the estate can send his son to the meadow a week before the deadline. While the road is clear, everything works on time. Yet the outcome depends on the person on the road.",
+      btnSendSon: "▶ Send the son", btnDelaySon: "🍷 What if the son lingered under a pear tree?",
+      s3Idle: "On the left is the landowner at the estate, on the right is the meadow with the flock, and between them lies the road.",
+      s3Wait: "The flock grazes calmly. The landowner waits for the time to send his son.",
+      s3WalkClean: "The landowner gives the word: the son walks down the road to warn the shepherd.",
+      s3WalkDelay: "A wild pear tree bloomed along the road and friends met: three days vanished over wine while the landowner waited in vain.",
+      s3Prep: "The shepherd receives the word and has one week to gather and move the flock out.",
+      s3CleanOk: '<span class="badge-ok">April 24: meadow clear</span> Only because nothing happened on the road.',
+      s3Delay24: '<span class="badge-late">April 24: sheep still grazing</span> Three days lost under the pear tree shifted the exit.',
+      s3DelayEnd: '<span class="badge-late">Cleared only on April 27</span> Three days of delay on the road cost three days of young shoots.',
+      s4Num: "Step 4 of 5", s4H2: "Bronze and an Empty Road",
+      s4Desc: "Now both the landowner at the estate and the shepherd by the flock hold an Aventicum dodecahedron. Every three days the Moon’s phase indicates which face to set the device on, while the noon Sun shining through its apertures draws a light shape. At clear noon both see the same display—and the road between them stays empty.",
+      btnWatchSpring: "▶ Watch spring", btnRepeatSpring: "↺ Replay spring",
+      btnPrevSign: "← Previous sign", btnNextSign: "Next sign →",
+      s4SpotTitle: "🏛 Estate = 🐑 Meadow",
+      s4Callout: "<strong>The core of joint action:</strong> at the very same clear noon, the landowner sees this light form at the estate and the shepherd sees it at the meadow. No messenger needed: both sides read the same stage of their shared agreement.",
+      s5Num: "Step 5 of 5", s5H2: "Final Comparison of the Four Scenarios",
+      s5Desc: "Run all four meadows simultaneously from March 1. At the model spring milestone (<strong>April 24</strong>), motion pauses briefly so you can immediately see where the meadow is already clear for young grass to grow and where the flock still stands.",
+      btnRunAll: "▶ Run all four together", btnRepeatAll: "↺ Replay comparison",
+      t5Titles: ["🦯 1. Stick shadow (no shared mark)","🧮 2. Mental day count (winter drift)","🍷 3. Messenger (delayed 3 days under the pear tree)","☀️ 4. Dodecahedron (empty road)"],
+      t5Ends: ["April 28 (+4 days)","April 28 (+4 days)","April 27 (+3 days)","April 24 (on time)"],
+      t5Wait: "Ready to start", t5Graze: "Grazing on meadow", t5Prep: "Preparing & gathering", t5Exiting: "Flock exiting...", t5Still24: "April 24: flock still on meadow", t5FreePrefix: "Meadow clear: ",
+      s5Freeze: "<strong>Freeze frame · April 24.</strong> Only in the fourth scenario has the last sheep already crossed the boundary so young shoots can grow for summer haymaking. In the other three, the flock is still on the meadow.",
+      footMain: "<strong>SAGA Project · Functional Reconstruction of the Gallo-Roman Dodecahedron.</strong> The meadow scenario is one model example of seasonal joint action. Light-spot shapes and dates are shown from optical calculations of the Aventicum (Avenches, Switzerland) dodecahedron for the spring cycle of 2026 (in another year, under the lunar key, they fall on different calendar days).",
+      footSub: "Standalone web version · works offline",
+      cvExit: "EXIT →", cvVilla: "ESTATE", cvOwner: "Owner", cvStick1: "Shadow shrinks,", cvStick2: "but where is the mark?", cvCountHead: "Shepherd's count:", cvCountShift: "(drift −4 days)",
+      cv24Busy: "APRIL 24 · FLOCK STILL ON MEADOW", cvWine: "🍷 Under pear tree +3d", cvSon: "Son", cv24Ok: "APRIL 24 · MEADOW CLEAR ON TIME", cv24Road: "APRIL 24 · DELAYED ON THE ROAD", cvEmptyRoad: "EMPTY ROAD", cv24Free: "APRIL 24 · MEADOW CLEAR",
+      fmtDate: (d) => d < 31 ? "March " + (d + 1) : "April " + (d - 30),
+      keys: [
+        { phase: "Winter mode (one large oval)", caption: "<em>Spot:</em> one elongated vertical oval far from the device. <em>By agreement:</em> calm winter grazing continues; the shepherd changes nothing." },
+        { phase: "Shape shift (small rounded shield)", caption: "<em>Spot:</em> the oval compresses into a smaller rounded figure before the spring corridor. <em>By agreement:</em> first attention signal—the shepherd watches lambing more closely, though plenty of time remains." },
+        { phase: "Recurring spring split (two distinct spots)", caption: "<em>Spot:</em> the beam divides into two separate spots (an elongated upper one and a rounded lower one). <em>By agreement:</em> the spring transition corridor has opened—roughly three weeks of grazing remain." },
+        { phase: "Intermediate wedge (one sharp spot)", caption: "<em>Spot:</em> between waves of double signs appears a small sharp wedge that repeats for three days. <em>By agreement:</em> middle of the transition window; the shepherd’s focus shifts to preparing the flock." },
+        { phase: "Second wave of the double sign (crescent and wedge)", caption: "<em>Spot:</em> two distinct spots again—an upper crescent and a lower wedge. <em>By agreement:</em> time to begin gathering—the shepherd narrows the grazing zone, groups ewes with lambs, and starts dismantling the fence." },
+        { phase: "Small vertical petal", caption: "<em>Spot:</em> a narrow single petal before the final threshold. <em>By agreement:</em> final gathering—ready groups move closer to the exit." },
+        { phase: "Final double flash (oval with narrow sliver below)", caption: "<em>Spot:</em> a large oval and a thin sliver of the second channel below—the final two-component sign of spring. <em>By agreement:</em> exit begins—the first groups of the flock cross the meadow boundary." },
+        { phase: "Return of the clean oval (meadow clear)", caption: "<em>Spot:</em> double signs have ended, returning to the clean single oval of summer mode. <em>By agreement:</em> the last ewe with lambs crosses the boundary; the meadow closes so young grass can grow for summer haymaking." }
+      ]
+    },
+    de: {
+      pageTitle: "Eine Wiese. Vier Szenarien eines Frühlings · Projekt SAGA",
+      kicker: "Projekt SAGA · Untersuchung des gallorömischen Dodekaeders",
+      h1: "Eine Wiese. Vier Szenarien eines Frühlings",
+      lead: "Zwei durch Entfernung getrennte Menschen, eine Wiese und eine gemeinsame Abmachung, von der das Winterfutter abhängt. Wir zeigen vier Szenarien, wie Gutsbesitzer und Hirte die Übergabe der Wiese im Frühling abstimmen konnten. Gehen Sie Schritt für Schritt hindurch und sehen Sie, wie jedes Szenario endet.",
+      heroCap: "Mond wählt die Fläche · Sonne zeichnet das Zeichen",
+      slowOff: "🐢 Bewegung verlangsamen", slowOn: "🐢 Verlangsamt (normales Tempo)",
+      s1Num: "Schritt 1 von 5", s1H2: "Die Wiese und die Regel",
+      s1Desc: "Eine Herde mit jungen Lämmern kann nicht in einer Stunde aufbrechen. Während der Lammzeit werden die Mutterschafe in kleinen Gruppen gehalten, damit kein Lamm seine Mutter verliert. Vorbereitung und schrittweiser Abtrieb brauchen Tage.",
+      s1Rule: "Im Herbst zog die Herde auf die Winterweide. Im Frühling muss die Wiese rechtzeitig geräumt und für die Beweidung geschlossen werden: Bleiben die Schafe zu lange und fressen die jungen Frühlingstriebe ab, wächst das Gras bis zur sommerlichen Heumahd nicht hoch genug – und es fehlt das Heu für den nächsten Winter. Besitzer und Hirte vereinbaren ein gemeinsames Frühlingszeichen, bis zu dem das letzte Schaf die Grenze passiert haben muss. In unserem Rechenbeispiel (Frühling 2026) fällt dieser Schlusstag auf den 24. April.",
+      s1Note: "Achten Sie auf das Mutterschaf mit Zwillingen (warmer Ring): Es geht erst weiter, wenn beide Lämmer dicht bei ihm sind.",
+      btnPause: "⏸ Pause", btnResume: "▶ Weiter",
+      s2Num: "Schritt 2 von 5", s2H2: "Warum „nach Gefühl“ scheitert",
+      s2Desc: "Was geschieht, wenn sich ein Hirte auf einer fernen Wiese nur auf den Schatten eines Stocks oder das eigene Zählen der Tage verlässt? Wählen Sie eine Methode und starten Sie den Frühling ab dem 1. März.",
+      tabStick: "🦯 Stockschatten", tabCount: "🧮 Tage im Kopf zählen",
+      btnRunSpring: "▶ Frühling starten", btnRepeat: "↺ Wiederholen", btnReset: "↺ Zurücksetzen",
+      s2IdleStick: "Der Stock wirft einen Schatten, doch fehlen eine gemeinsame Marke vom Herbst und Vorstufen.",
+      s2IdleCount: "In einem halben Jahr auf der Weide verschiebt sich die Zählung im Kopf leicht.",
+      s2RunStick: "Der Schatten wird kürzer, aber dem Hirten fehlt ein genauer Anhaltspunkt für den Beginn des Sammelns.",
+      s2RunCount: "Der Hirte glaubt, noch genug Zeit zu haben (seine Winterzählung liegt 4 Tage zurück).",
+      s2LatePrep: "Endlich bemerkt der Hirte den späten Frühling und beginnt zu sammeln – doch zu spät.",
+      s2Busy24: '<span class="badge-late">24. April: Wiese noch belegt</span> Die Herde verlässt die Wiese erst am 28. April.',
+      s2DoneLate: '<span class="badge-late">4 Tage Verspätung</span> Das letzte Schaf ging erst am 28. April hinaus.',
+      s3Num: "Schritt 3 von 5", s3H2: "Der Bote und der Preis des Weges",
+      s3Desc: "Der Gutsbesitzer am Hof kann eine Woche vor der Frist seinen Sohn zur Wiese schicken. Solange der Weg frei ist, klappt alles pünktlich. Doch das Ergebnis hängt vom Menschen unterwegs ab.",
+      btnSendSon: "▶ Sohn losschicken", btnDelaySon: "🍷 Und wenn der Sohn unter dem Birnbaum verweilte?",
+      s3Idle: "Links der Besitzer am Gutshof, rechts die Wiese mit der Herde, dazwischen der Weg.",
+      s3Wait: "Die Herde weidet ruhig. Der Besitzer am Hof wartet auf den Zeitpunkt, den Sohn zu schicken.",
+      s3WalkClean: "Der Besitzer gibt das Zeichen: Der Sohn geht den Weg entlang, um den Hirten zu verständigen.",
+      s3WalkDelay: "Am Weg blühte der Birnbaum und Freunde trafen sich: Drei Tage gingen beim Wein verloren, während der Besitzer vergeblich wartet.",
+      s3Prep: "Der Hirte erhält die Nachricht und hat eine Woche zum Sammeln und schrittweisen Abtrieb.",
+      s3CleanOk: '<span class="badge-ok">24. April: Wiese frei</span> Aber nur, weil unterwegs nichts dazwischenkam.',
+      s3Delay24: '<span class="badge-late">24. April: Schafe noch auf der Wiese</span> Drei verlorene Tage unter dem Birnbaum verschoben den Abtrieb.',
+      s3DelayEnd: '<span class="badge-late">Erst am 27. April frei</span> Drei Tage Verspätung unterwegs kosteten drei Tage junger Triebe.',
+      s4Num: "Schritt 4 von 5", s4H2: "Bronze und ein leerer Weg",
+      s4Desc: "Nun besitzen sowohl der Gutsbesitzer am Hof als auch der Hirte bei der Herde einen Aventicum-Dodekaeder. Alle drei Tage zeigt die Mondphase, auf welche Fläche das Gerät gestellt wird, und der Mittagssonnenstrahl zeichnet durch die Öffnungen eine Lichtform. Am klaren Mittag sehen beide dieselbe Anzeige – der Weg dazwischen bleibt leer.",
+      btnWatchSpring: "▶ Frühling ansehen", btnRepeatSpring: "↺ Frühling wiederholen",
+      btnPrevSign: "← Vorheriges Zeichen", btnNextSign: "Nächstes Zeichen →",
+      s4SpotTitle: "🏛 Gutshof = 🐑 Wiese",
+      s4Callout: "<strong>Kern des Zusammenwirkens:</strong> Am selben klaren Mittag sieht der Besitzer diese Lichtform am Gutshof und der Hirte auf der Wiese. Kein Bote nötig: Beide Seiten lesen dieselbe Stufe ihrer gemeinsamen Abmachung.",
+      s5Num: "Schritt 5 von 5", s5H2: "Schlussvergleich der vier Szenarien",
+      s5Desc: "Starten Sie alle vier Wiesen gleichzeitig ab dem 1. März. Am Stichtag des Modellfrühlings (<strong>24. April</strong>) hält die Bewegung kurz inne, damit Sie sofort sehen, wo die Wiese bereits frei für das junge Gras ist und wo die Herde noch steht.",
+      btnRunAll: "▶ Alle vier gleichzeitig starten", btnRepeatAll: "↺ Vergleich wiederholen",
+      t5Titles: ["🦯 1. Stockschatten (ohne gemeinsame Marke)","🧮 2. Tage im Kopf (Winterverschiebung)","🍷 3. Bote (3 Tage unter dem Birnbaum verspätet)","☀️ 4. Dodekaeder (leerer Weg)"],
+      t5Ends: ["28. April (+4 Tage)","28. April (+4 Tage)","27. April (+3 Tage)","24. April (pünktlich)"],
+      t5Wait: "Bereit zum Start", t5Graze: "Weidegang", t5Prep: "Vorbereitung & Sammeln", t5Exiting: "Abtrieb läuft...", t5Still24: "24. April: Herde noch auf der Wiese", t5FreePrefix: "Wiese frei: ",
+      s5Freeze: "<strong>Standbild · 24. April.</strong> Nur im vierten Szenario hat das letzte Schaf die Grenze bereits überschritten, sodass die jungen Triebe bis zur Heumahd wachsen können. In den drei anderen steht die Herde noch auf der Wiese.",
+      footMain: "<strong>Projekt SAGA · Funktionale Rekonstruktion des gallorömischen Dodekaeders.</strong> Das Wiesenszenario ist ein Modellbeispiel saisonalen Zusammenwirkens. Lichtformen und Daten beruhen auf Berechnungen des Dodekaeders von Aventicum (Avenches, Schweiz) für den Frühlingszyklus 2026 (in anderen Jahren fallen sie nach dem Mondschlüssel auf andere Kalendertage).",
+      footSub: "Eigenständige Webversion · funktioniert offline",
+      cvExit: "AUSGANG →", cvVilla: "GUTSHOF", cvOwner: "Besitzer", cvStick1: "Schatten schrumpft,", cvStick2: "doch wo ist die Marke?", cvCountHead: "Zählung:", cvCountShift: "(−4 Tage)",
+      cv24Busy: "24. APRIL · HERDE NOCH AUF DER WIESE", cvWine: "🍷 Unterm Birnbaum +3T", cvSon: "Sohn", cv24Ok: "24. APRIL · WIESE PÜNKTLICH FREI", cv24Road: "24. APRIL · VERZÖGERUNG UNTERWEGS", cvEmptyRoad: "LEERER WEG", cv24Free: "24. APRIL · WIESE FREI",
+      fmtDate: (d) => d < 31 ? (d + 1) + ". März" : (d - 30) + ". April",
+      keys: [
+        { phase: "Wintermodus (ein großes Oval)", caption: "<em>Lichtfleck:</em> ein langgestrecktes vertikales Oval fern vom Gerät. <em>Nach Abmachung:</em> ruhiger Winterweidegang, der Hirte ändert nichts." },
+        { phase: "Formwechsel (kleiner rundlicher Schild)", caption: "<em>Lichtfleck:</em> das Oval zieht sich vor dem Frühlingskorridor zu einer kleineren rundlichen Figur zusammen. <em>Nach Abmachung:</em> erstes Aufmerksamkeitssignal – der Hirte achtet genauer auf die Lammzeit, doch bleibt reichlich Zeit." },
+        { phase: "Wiederkehrende Frühlingsteilung (zwei klare Flecken)", caption: "<em>Lichtfleck:</em> der Strahl teilt sich in zwei getrennte Flecken (oben länglich, unten rundlich). <em>Nach Abmachung:</em> der Frühlingskorridor hat sich geöffnet – noch etwa drei Wochen Weidezeit." },
+        { phase: "Zwischenkeil (ein scharfer Fleck)", caption: "<em>Lichtfleck:</em> zwischen den Wellen doppelter Zeichen erscheint ein kleiner scharfer Keil, der sich drei Tage lang wiederholt. <em>Nach Abmachung:</em> Mitte des Übergangsfensters, der Fokus wechselt zur Vorbereitung der Herde." },
+        { phase: "Zweite Welle des Doppelzeichens (Sichel und Keil)", caption: "<em>Lichtfleck:</em> wieder zwei markante Flecken – obere Sichel und unterer Keil. <em>Nach Abmachung:</em> Beginn des Sammelns – der Hirte verengt die Weidezone, gruppiert Mutterschafe mit Lämmern und baut den Zaun schrittweise ab." },
+        { phase: "Kleines vertikales Lichtblatt", caption: "<em>Lichtfleck:</em> ein schmales einzelnes Blatt vor der letzten Schwelle. <em>Nach Abmachung:</em> abschließendes Sammeln – bereite Gruppen rücken näher an den Ausgang." },
+        { phase: "Letztes Doppelaufleuchten (Oval mit schmalem Streifen unten)", caption: "<em>Lichtfleck:</em> großes Oval und ein feiner Streifen des zweiten Kanals unten – das letzte zweiteilige Zeichen des Frühlings. <em>Nach Abmachung:</em> Beginn des Abtriebs – die ersten Gruppen verlassen die Wiese." },
+        { phase: "Rückkehr des klaren Ovals (Wiese frei)", caption: "<em>Lichtfleck:</em> die Doppelzeichen sind beendet, das klare Einzeloval des Sommermodus kehrt zurück. <em>Nach Abmachung:</em> das letzte Schaf mit Lämmern passiert die Grenze; die Wiese wird geschlossen, damit junges Gras bis zur Heumahd wächst." }
+      ]
+    },
+    it: {
+      pageTitle: "Un solo prato. Quattro scenari di una primavera · Progetto SAGA",
+      kicker: "Progetto SAGA · Studio sul dodecaedro gallo-romano",
+      h1: "Un solo prato. Quattro scenari di una primavera",
+      lead: "Due persone separate dalla distanza, un solo prato e un accordo comune da cui dipende il foraggio per l’inverno successivo. Abbiamo raccolto quattro scenari su come proprietario e pastore potevano sincronizzare la consegna primaverile del prato. Scorrete passo dopo passo e osservate come termina ciascuno di essi.",
+      heroCap: "La Luna indica la faccia · Il Sole disegna il segno",
+      slowOff: "🐢 Rallenta il movimento", slowOn: "🐢 Movimento rallentato (ritmo normale)",
+      s1Num: "Passo 1 di 5", s1H2: "Il prato e la regola",
+      s1Desc: "Un gregge con agnelli piccoli non può partire in un’ora. Durante i parti primaverili le pecore stanno in piccoli gruppi affinché l’agnello non perda la madre. Preparare il gregge e farlo uscire a gruppi richiede giorni.",
+      s1Rule: "In autunno il gregge è entrato nel pascolo invernale. In primavera il prato va liberato e chiuso al pascolo in tempo: se le pecore tardano e brucano i giovani germogli primaverili, l’erba non crescerà abbastanza per la fienagione estiva — e non ci sarà fieno per l’inverno successivo. Proprietario e pastore concordano un riferimento primaverile comune entro il quale l’ultima pecora deve varcare il confine. Nel nostro esempio calcolato (primavera 2026) questo giorno finale cade il 24 aprile.",
+      s1Note: "Osserva la pecora con i gemelli (cerchio caldo): non si muoverà finché entrambi gli agnelli non saranno al suo fianco.",
+      btnPause: "⏸ Pausa", btnResume: "▶ Riprendi",
+      s2Num: "Passo 2 di 5", s2H2: "Perché “a occhio” non funziona",
+      s2Desc: "Cosa succede se un pastore su un prato lontano si affida solo all’ombra di un bastone o al proprio conto dei giorni a mente? Scegli un metodo e avvia la primavera dal 1° marzo.",
+      tabStick: "🦯 Ombra del bastone", tabCount: "🧮 Conto dei giorni a mente",
+      btnRunSpring: "▶ Avvia la primavera", btnRepeat: "↺ Ripeti", btnReset: "↺ Dall’inizio",
+      s2IdleStick: "Il bastone proietta un’ombra, ma mancano una tacca condivisa dall’autunno e fasi intermedie.",
+      s2IdleCount: "In mezzo anno al pascolo il conto dei giorni a mente scivola facilmente.",
+      s2RunStick: "L’ombra si accorcia, ma il pastore non ha un riferimento preciso su quando iniziare a radunare.",
+      s2RunCount: "Il pastore è convinto di avere ancora tempo (il suo conto invernale è indietro di 4 giorni).",
+      s2LatePrep: "Il pastore avverte finalmente la primavera inoltrata e inizia a radunare il gregge, ma è troppo tardi.",
+      s2Busy24: '<span class="badge-late">24 aprile: prato occupato</span> Il gregge esce solo il 28 aprile.',
+      s2DoneLate: '<span class="badge-late">4 giorni di ritardo</span> L’ultima pecora è uscita il 28 aprile.',
+      s3Num: "Passo 3 di 5", s3H2: "Il messaggero e il costo della strada",
+      s3Desc: "Il proprietario alla tenuta può mandare il figlio al prato una settimana prima della scadenza. Finché la strada è libera, tutto funziona in tempo. Ma il risultato dipende dalla persona in cammino.",
+      btnSendSon: "▶ Manda il figlio", btnDelaySon: "🍷 E se il figlio si fermasse sotto il pero?",
+      s3Idle: "A sinistra il proprietario alla tenuta, a destra il prato con il gregge, in mezzo la strada.",
+      s3Wait: "Il gregge pascola tranquillo. Il proprietario attende il momento di inviare il figlio.",
+      s3WalkClean: "Il proprietario dà il segnale: il figlio percorre la strada per avvisare il pastore.",
+      s3WalkDelay: "Lungo la strada il pero è in fiore e si incontrano amici: tre giorni sfumano col vino mentre il proprietario attende invano.",
+      s3Prep: "Il pastore riceve la notizia e ha una settimana per radunare e far uscire il gregge.",
+      s3CleanOk: '<span class="badge-ok">24 aprile: prato libero</span> Ma solo perché lungo la strada non è successo nulla.',
+      s3Delay24: '<span class="badge-late">24 aprile: pecore ancora sul prato</span> I tre giorni persi sotto il pero hanno spostato l’uscita.',
+      s3DelayEnd: '<span class="badge-late">Uscita solo il 27 aprile</span> Tre giorni di ritardo in strada sono costati tre giorni di germogli.',
+      s4Num: "Passo 4 di 5", s4H2: "Il bronzo e la strada vuota",
+      s4Desc: "Ora sia il proprietario alla tenuta sia il pastore accanto al gregge hanno un dodecaedro di Aventicum. Ogni tre giorni la fase della Luna indica su quale faccia poggiare lo strumento, mentre il raggio del Sole di mezzogiorno attraverso i fori disegna una forma di luce. A mezzogiorno sereno entrambi vedono la stessa indicazione — e la strada tra loro resta vuota.",
+      btnWatchSpring: "▶ Guarda la primavera", btnRepeatSpring: "↺ Ripeti la primavera",
+      btnPrevSign: "← Segno precedente", btnNextSign: "Segno successivo →",
+      s4SpotTitle: "🏛 Tenuta = 🐑 Prato",
+      s4Callout: "<strong>Il cuore dell’azione condivisa:</strong> nello stesso mezzogiorno sereno il proprietario vede questa forma di luce alla tenuta e il pastore al prato. Nessun messaggero: entrambe le parti leggono la stessa fase dell’accordo comune.",
+      s5Num: "Passo 5 di 5", s5H2: "Confronto finale dei quattro scenari",
+      s5Desc: "Avvia tutti e quattro i prati contemporaneamente dal 1° marzo. Al traguardo della primavera modello (<strong>24 aprile</strong>) il movimento si ferma un istante per mostrare subito dove il prato è già libero per la crescita dell’erba giovane e dove il gregge è ancora dentro.",
+      btnRunAll: "▶ Avvia tutti e quattro insieme", btnRepeatAll: "↺ Ripeti il confronto",
+      t5Titles: ["🦯 1. Ombra del bastone (senza tacca condivisa)","🧮 2. Conto dei giorni a mente (slittamento invernale)","🍷 3. Messaggero (ritardo di 3 giorni sotto il pero)","☀️ 4. Dodecaedro (strada vuota)"],
+      t5Ends: ["28 aprile (+4 giorni)","28 aprile (+4 giorni)","27 aprile (+3 giorni)","24 aprile (in tempo)"],
+      t5Wait: "Pronto all’avvio", t5Graze: "Pascolo sul prato", t5Prep: "Preparazione e raduno", t5Exiting: "Uscita del gregge...", t5Still24: "24 aprile: gregge ancora sul prato", t5FreePrefix: "Prato libero: ",
+      s5Freeze: "<strong>Fermo immagine · 24 aprile.</strong> Solo nel quarto scenario l’ultima pecora ha già varcato il confine, lasciando crescere i giovani germogli fino alla fienagione estiva. Negli altri tre il gregge è ancora sul prato.",
+      footMain: "<strong>Progetto SAGA · Ricostruzione funzionale del dodecaedro gallo-romano.</strong> Lo scenario del prato è un esempio modello di azione condivisa stagionale. Forme luminose e date derivano dai calcoli ottici del dodecaedro di Aventicum (Avenches, Svizzera) per il ciclo primaverile 2026 (in un altro anno, secondo la chiave lunare, cadono in giorni diversi del calendario).",
+      footSub: "Versione web autonoma · funziona offline",
+      cvExit: "USCITA →", cvVilla: "TENUTA", cvOwner: "Proprietario", cvStick1: "L’ombra si accorcia,", cvStick2: "ma dov’è la tacca?", cvCountHead: "Conto:", cvCountShift: "(−4 giorni)",
+      cv24Busy: "24 APRILE · GREGGE ANCORA SUL PRATO", cvWine: "🍷 Sotto il pero +3gg", cvSon: "Figlio", cv24Ok: "24 APRILE · PRATO LIBERO IN TEMPO", cv24Road: "24 APRILE · RITARDO SULLA STRADA", cvEmptyRoad: "STRADA VUOTA", cv24Free: "24 APRILE · PRATO LIBERO",
+      fmtDate: (d) => d < 31 ? (d + 1) + " marzo" : (d - 30) + " aprile",
+      keys: [
+        { phase: "Modalità invernale (un grande ovale)", caption: "<em>Macchia:</em> un grande ovale verticale lontano dallo strumento. <em>Secondo l’accordo:</em> prosegue il pascolo tranquillo, il pastore non cambia nulla." },
+        { phase: "Cambio di forma (piccolo scudo arrotondato)", caption: "<em>Macchia:</em> l’ovale si restringe in una figura arrotondata più piccola prima del corridoio primaverile. <em>Secondo l’accordo:</em> primo segnale d’attenzione — il pastore segue con più cura i parti, ma c’è ancora molto tempo." },
+        { phase: "Sdoppiamento primaverile ricorrente (due macchie nitide)", caption: "<em>Macchia:</em> il raggio si divide in due macchie distinte (superiore allungata e inferiore arrotondata). <em>Secondo l’accordo:</em> si è aperto il corridoio primaverile di transizione — restano circa tre settimane di pascolo." },
+        { phase: "Cuneo intermedio (una macchia netta)", caption: "<em>Macchia:</em> tra le ondate di segni doppi compare un piccolo cuneo netto che si ripete per tre giorni. <em>Secondo l’accordo:</em> metà della finestra di transizione, l’attenzione del pastore passa alla preparazione del gregge." },
+        { phase: "Seconda ondata del segno doppio (falce e cuneo)", caption: "<em>Macchia:</em> di nuovo due macchie evidenti — falce superiore e cuneo inferiore. <em>Secondo l’accordo:</em> tempo di iniziare i preparativi — il pastore restringe l’area di pascolo, raduna le madri con gli agnelli e smonta gradualmente il recinto." },
+        { phase: "Piccolo petalo verticale", caption: "<em>Macchia:</em> uno stretto petalo singolo prima della soglia finale. <em>Secondo l’accordo:</em> preparativi conclusivi — i gruppi pronti si avvicinano all’uscita." },
+        { phase: "Ultimo lampo doppio (ovale con sottile striscia in basso)", caption: "<em>Macchia:</em> grande ovale e sottile striscia del secondo canale in basso — ultimo segno bicomponente della primavera. <em>Secondo l’accordo:</em> inizia l’uscita — i primi gruppi del gregge varcano il confine del prato." },
+        { phase: "Ritorno dell’ovale pulito (prato libero)", caption: "<em>Macchia:</em> i segni doppi sono terminati, torna l’ovale singolo pulito della modalità estiva. <em>Secondo l’accordo:</em> l’ultima pecora con gli agnelli varca il confine; il prato viene chiuso affinché l’erba giovane cresca fino alla fienagione estiva." }
+      ]
+    }
+  };
+  // Зміни до текстів «Чотирьох сценаріїв» (решта — дослівно з авторського файлу).
+  // {n} — кількість днів зі словом, {date} — дата, {s} — зсув зі знаком, {y} — номер весни, {k}/{N} — лічба.
+  const DAYS = {
+    uk: (n) => { const a = n % 10, b = n % 100; return n + " " + (a === 1 && b !== 11 ? "день" : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? "дні" : "днів"); },
+    en: (n) => n + (n === 1 ? " day" : " days"),
+    de: (n) => n + (n === 1 ? " Tag" : " Tage"),
+    fr: (n) => n + (n === 1 ? " jour" : " jours"),
+    it: (n) => n + (n === 1 ? " giorno" : " giorni")
+  };
+  const PATCH = {
+    uk: {
+      backToLuka: "‹ До луки", deepTitle: "Одна лука · глибше",
+      s2Desc: "Що станеться, якщо пастух на віддаленій луці покладається лише на тінь від палиці або власний рахунок днів у голові? Оберіть спосіб і запустіть весну від 1 березня. Кожен запуск — інша весна з іншою похибкою.",
+      btnRepeat: "↺ Наступна весна",
+      s2RunCountLate: "Пастух упевнений, що часу ще вистачає: цієї весни його лік відстає на {n}.",
+      s2RunCountEarly: "Пастух певен, що час уже близько: цієї весни його лік поспішає на {n}.",
+      s2RunCountZero: "Цієї весни лік зійшовся день у день. Чи зійдеться наступної?",
+      s2EarlyPrep: "Пастух починає збори завчасно, хоча ягнята ще слабкі.",
+      s2OkPrep: "Пастух починає збори. Цього разу якраз вчасно.",
+      s2Busy24: '<span class="badge-late">24 квітня: лука зайнята</span> Отара вийде лише {date}.',
+      s2Empty24: '<span class="badge-warn">24 квітня: лука вже порожня</span> Отара пішла ще {date}, раніше строку.',
+      s2DoneLate: '<span class="badge-late">Запізнення на {n}</span> Остання вівця вийшла {date}.',
+      s2DoneEarly: '<span class="badge-warn">Раніше строку на {n}</span> Отара вийшла {date}, коли ягнята ще не зміцніли.',
+      s2DoneOk: '<span class="badge-ok">Цієї весни вчасно</span> Остання вівця вийшла {date}. Наступна весна може скластися інакше.',
+      s3WalkDelay: "У дорозі розквітла груша й зустрілися друзі. Вино забрало {n}, а господар біля садиби марно чекає звістки.",
+      s3Delay24: '<span class="badge-late">24 квітня: вівці ще на луці</span> Затримка під грушею зсунула вихід на {n}.',
+      s3DelayEnd: '<span class="badge-late">Вихід лише {date}</span> Затримка в дорозі на {n} коштувала стільки ж днів молодих пагонів.',
+      btnCloud: "☁ А якщо полудень похмурий?", btnClear: "☀ Повернути ясний полудень",
+      cloudCaption: "<strong>Похмурий полудень.</strong> Без сонця промінь не проходить крізь отвори, і сьогодні знака не видно ні біля садиби, ні біля отари. Але грань змінюється раз на три доби, тож у межах цих діб той самий знак можна прочитати іншого ясного полудня. Один похмурий день домовленості не ламає.",
+      s5H2: "Фінальна звірка: весна за весною",
+      s5Desc: "Запустіть усі чотири луки одночасно від 1 березня. Кожен запуск — нова весна: палиця, лік у голові й посильний щоразу помиляються по-різному, а додекаедр щоразу показує свій знак. На контрольному рубежі (<strong>24 квітня</strong>) рух на мить завмре. Запускайте весну за весною й дивіться, який розкид складається під кожним способом.",
+      btnRunAll: "▶ Запустити весну", btnRepeatAll: "▶ Наступна весна", btnTen: "⏩ Ще десять весен", btnClearYears: "↺ Стерти всі весни",
+      t5Titles: ["🦯 1. Тінь палиці (без спільної мітки)", "🧮 2. Рахунок днів у голові (зсув за зиму)", "🍷 3. Посильний (дорога щоразу інша)", "☀️ 4. Додекаедр (порожня дорога)"],
+      t5OnTime: "{date} (вчасно)", t5Late: "{date} (+{n})", t5Early: "{date} (−{n}, зарано)",
+      s5Freeze: "<strong>Стоп-кадр · 24 квітня · весна № {y}.</strong> Цієї весни домовленість виконали в межах доби {k} з 4 способів. Запустіть наступну: палиця, лік і посильний помилятимуться інакше, а бронза знову покаже свій знак.",
+      spreadH: "Розкид за багато весен", spreadEmpty: "Тут з’являться крапки: кожна — одна весна.",
+      axisEarly: "← раніше", axisDay: "домовлений день", axisLate: "пізніше →",
+      rowStat: "у межах доби: {k} з {N}", yearsCount: "Весен: {N}",
+      lesson: "Справа не в днях, а в тому, на що можна покластися. Домовленість, яка щороку збувається по-різному, вже не домовленість.",
+      modelNote: "Модель-приклад. Похибки палиці, ліку й посильного задано випадково в правдоподібних межах (палиця від −6 до +9 днів, лік від −4 до +8, посильний від 0 до +6); це не історичні дані. Дні знаків додекаедра й форми плям — з оптичного розрахунку для весни 2026. Модель вважає, що за три доби кожного знака випадає хоча б один ясний полудень.",
+      navAlley: "На центральну алею",
+      cvCountShift: "(зсув {s})", cvWine: "🍷 Під грушею +{n}", cv24Early: "24 КВІТНЯ · ЛУКА ПОРОЖНЯ ЗАРАНО", cvCloud: "ПОХМУРО · ЗНАКА НЕ ВИДНО",
+      fmtDate: (d) => d < 31 ? (d + 1) + " березня" : d < 61 ? (d - 30) + " квітня" : (d - 60) + " травня"
+    },
+    en: {
+      backToLuka: "‹ Back to the meadow", deepTitle: "One Meadow · deeper",
+      s2Desc: "What happens if a shepherd on a distant meadow relies only on a stick’s shadow or counting days in his head? Choose a method and run spring from March 1. Each run is a different spring with a different error.",
+      btnRepeat: "↺ Next spring",
+      s2RunCountLate: "The shepherd believes there is still plenty of time: this spring his count lags by {n}.",
+      s2RunCountEarly: "The shepherd thinks the time is near: this spring his count runs {n} ahead.",
+      s2RunCountZero: "This spring the count matches to the day. Will it match next spring?",
+      s2EarlyPrep: "The shepherd starts gathering early, while the lambs are still weak.",
+      s2OkPrep: "The shepherd starts gathering. This time, right on time.",
+      s2Busy24: '<span class="badge-late">April 24: meadow occupied</span> The flock will not leave until {date}.',
+      s2Empty24: '<span class="badge-warn">April 24: meadow already empty</span> The flock left on {date}, before the agreed day.',
+      s2DoneLate: '<span class="badge-late">{n} late</span> The last sheep crossed the gate on {date}.',
+      s2DoneEarly: '<span class="badge-warn">{n} early</span> The flock left on {date}, before the lambs had grown strong.',
+      s2DoneOk: '<span class="badge-ok">On time this spring</span> The last sheep left on {date}. Next spring may turn out differently.',
+      s3WalkDelay: "A wild pear tree bloomed along the road and friends met. The wine took {n} while the landowner waited in vain.",
+      s3Delay24: '<span class="badge-late">April 24: sheep still grazing</span> The delay under the pear tree shifted the exit by {n}.',
+      s3DelayEnd: '<span class="badge-late">Cleared only on {date}</span> A delay of {n} on the road cost as many days of young shoots.',
+      btnCloud: "☁ What if noon is overcast?", btnClear: "☀ Back to a clear noon",
+      cloudCaption: "<strong>Overcast noon.</strong> Without sun the beam does not pass through the apertures, and today no sign appears at the estate or at the flock. But the face changes only every three days, so within those days the same sign can be read at another clear noon. One overcast day does not break the agreement.",
+      s5H2: "Final comparison: spring after spring",
+      s5Desc: "Run all four meadows simultaneously from March 1. Each run is a new spring: the stick, the mental count and the messenger err differently every time, while the dodecahedron shows its sign every time. At the control milestone (<strong>April 24</strong>) motion pauses briefly. Run spring after spring and watch what spread builds up under each method.",
+      btnRunAll: "▶ Run spring", btnRepeatAll: "▶ Next spring", btnTen: "⏩ Ten more springs", btnClearYears: "↺ Clear all springs",
+      t5Titles: ["🦯 1. Stick shadow (no shared mark)", "🧮 2. Mental day count (winter drift)", "🍷 3. Messenger (the road differs each time)", "☀️ 4. Dodecahedron (empty road)"],
+      t5OnTime: "{date} (on time)", t5Late: "{date} (+{n})", t5Early: "{date} (−{n}, too early)",
+      s5Freeze: "<strong>Freeze frame · April 24 · spring no. {y}.</strong> This spring the agreement was kept within a day by {k} of 4 methods. Run the next one: the stick, the count and the messenger will err differently, and the bronze will show its sign again.",
+      spreadH: "Spread across many springs", spreadEmpty: "Dots will appear here: each one is a spring.",
+      axisEarly: "← earlier", axisDay: "agreed day", axisLate: "later →",
+      rowStat: "within a day: {k} of {N}", yearsCount: "Springs: {N}",
+      lesson: "It is not about the days but about what you can rely on. An agreement that comes true differently every year is no longer an agreement.",
+      modelNote: "Model example. The errors of the stick, the count and the messenger are drawn at random within plausible limits (stick −6 to +9 days, count −4 to +8, messenger 0 to +6); they are not historical data. The dodecahedron’s sign days and spot shapes come from the optical calculation for spring 2026. The model assumes that each sign’s three days include at least one clear noon.",
+      navAlley: "To the central avenue",
+      cvCountShift: "(drift {s})", cvWine: "🍷 Under pear tree +{n}", cv24Early: "APRIL 24 · MEADOW LEFT TOO EARLY", cvCloud: "OVERCAST · NO SIGN",
+      fmtDate: (d) => d < 31 ? "March " + (d + 1) : d < 61 ? "April " + (d - 30) : "May " + (d - 60)
+    },
+    de: {
+      backToLuka: "‹ Zur Wiese", deepTitle: "Eine Wiese · vertieft",
+      s2Desc: "Was geschieht, wenn sich ein Hirte auf einer fernen Wiese nur auf den Schatten eines Stocks oder das eigene Zählen der Tage verlässt? Wählen Sie eine Methode und starten Sie den Frühling ab dem 1. März. Jeder Start ist ein anderer Frühling mit einem anderen Fehler.",
+      btnRepeat: "↺ Nächster Frühling",
+      s2RunCountLate: "Der Hirte glaubt, noch genug Zeit zu haben: In diesem Frühling liegt seine Zählung {n} zurück.",
+      s2RunCountEarly: "Der Hirte meint, die Zeit sei schon nah: In diesem Frühling geht seine Zählung {n} vor.",
+      s2RunCountZero: "In diesem Frühling stimmt die Zählung auf den Tag. Stimmt sie auch im nächsten?",
+      s2EarlyPrep: "Der Hirte beginnt zu früh mit dem Sammeln, obwohl die Lämmer noch schwach sind.",
+      s2OkPrep: "Der Hirte beginnt zu sammeln. Diesmal genau rechtzeitig.",
+      s2Busy24: '<span class="badge-late">24. April: Wiese noch belegt</span> Die Herde verlässt die Wiese erst am {date}.',
+      s2Empty24: '<span class="badge-warn">24. April: Wiese schon leer</span> Die Herde ging bereits am {date}, vor dem Stichtag.',
+      s2DoneLate: '<span class="badge-late">{n} Verspätung</span> Das letzte Schaf ging erst am {date} hinaus.',
+      s2DoneEarly: '<span class="badge-warn">{n} zu früh</span> Die Herde ging am {date}, bevor die Lämmer kräftig genug waren.',
+      s2DoneOk: '<span class="badge-ok">Diesmal pünktlich</span> Das letzte Schaf ging am {date}. Der nächste Frühling kann anders ausgehen.',
+      s3WalkDelay: "Am Weg blühte der Birnbaum und Freunde trafen sich. Der Wein kostete {n}, während der Besitzer vergeblich wartet.",
+      s3Delay24: '<span class="badge-late">24. April: Schafe noch auf der Wiese</span> Die Verspätung unter dem Birnbaum verschob den Abtrieb um {n}.',
+      s3DelayEnd: '<span class="badge-late">Erst am {date} frei</span> Unterwegs verloren: {n} – und ebenso viele Tage junger Triebe.',
+      btnCloud: "☁ Und wenn der Mittag bewölkt ist?", btnClear: "☀ Zurück zum klaren Mittag",
+      cloudCaption: "<strong>Bewölkter Mittag.</strong> Ohne Sonne fällt kein Strahl durch die Öffnungen, und heute ist weder am Gutshof noch bei der Herde ein Zeichen zu sehen. Doch die Fläche wechselt nur alle drei Tage, sodass sich dasselbe Zeichen innerhalb dieser Tage an einem anderen klaren Mittag ablesen lässt. Ein bewölkter Tag bricht die Abmachung nicht.",
+      s5H2: "Schlussvergleich: Frühling um Frühling",
+      s5Desc: "Starten Sie alle vier Wiesen gleichzeitig ab dem 1. März. Jeder Start ist ein neuer Frühling: Stock, Kopfzählung und Bote irren sich jedes Mal anders, der Dodekaeder zeigt jedes Mal sein Zeichen. Am Stichtag (<strong>24. April</strong>) hält die Bewegung kurz inne. Starten Sie Frühling um Frühling und sehen Sie, welche Streuung sich bei jeder Methode bildet.",
+      btnRunAll: "▶ Frühling starten", btnRepeatAll: "▶ Nächster Frühling", btnTen: "⏩ Zehn weitere Frühlinge", btnClearYears: "↺ Alle Frühlinge löschen",
+      t5Titles: ["🦯 1. Stockschatten (ohne gemeinsame Marke)", "🧮 2. Tage im Kopf (Winterverschiebung)", "🍷 3. Bote (der Weg ist jedes Mal anders)", "☀️ 4. Dodekaeder (leerer Weg)"],
+      t5OnTime: "{date} (pünktlich)", t5Late: "{date} (+{n})", t5Early: "{date} (−{n}, zu früh)",
+      s5Freeze: "<strong>Standbild · 24. April · Frühling Nr. {y}.</strong> In diesem Frühling hielten {k} von 4 Methoden die Abmachung auf einen Tag genau ein. Starten Sie den nächsten: Stock, Zählung und Bote irren sich anders, und die Bronze zeigt wieder ihr Zeichen.",
+      spreadH: "Streuung über viele Frühlinge", spreadEmpty: "Hier erscheinen Punkte: jeder ist ein Frühling.",
+      axisEarly: "← früher", axisDay: "vereinbarter Tag", axisLate: "später →",
+      rowStat: "auf einen Tag genau: {k} von {N}", yearsCount: "Frühlinge: {N}",
+      lesson: "Es geht nicht um die Tage, sondern darum, worauf man sich verlassen kann. Eine Abmachung, die sich jedes Jahr anders erfüllt, ist keine Abmachung mehr.",
+      modelNote: "Modellbeispiel. Die Fehler von Stock, Zählung und Bote sind zufällig in plausiblen Grenzen gewählt (Stock −6 bis +9 Tage, Zählung −4 bis +8, Bote 0 bis +6); es sind keine historischen Daten. Die Zeichentage des Dodekaeders und die Fleckformen stammen aus der optischen Berechnung für den Frühling 2026. Das Modell nimmt an, dass in den drei Tagen jedes Zeichens mindestens ein klarer Mittag liegt.",
+      navAlley: "Zur Hauptallee",
+      cvCountShift: "({s})", cvWine: "🍷 Unterm Birnbaum +{n}", cv24Early: "24. APRIL · WIESE ZU FRÜH GERÄUMT", cvCloud: "BEWÖLKT · KEIN ZEICHEN",
+      fmtDate: (d) => d < 31 ? (d + 1) + ". März" : d < 61 ? (d - 30) + ". April" : (d - 60) + ". Mai"
+    },
+    it: {
+      backToLuka: "‹ Torna al prato", deepTitle: "Un prato · approfondimento",
+      s2Desc: "Cosa succede se un pastore su un prato lontano si affida solo all’ombra di un bastone o al proprio conto dei giorni a mente? Scegli un metodo e avvia la primavera dal 1° marzo. Ogni avvio è un’altra primavera con un altro errore.",
+      btnRepeat: "↺ Primavera successiva",
+      s2RunCountLate: "Il pastore è convinto di avere ancora tempo: questa primavera il suo conto è indietro di {n}.",
+      s2RunCountEarly: "Il pastore crede che il momento sia vicino: questa primavera il suo conto è avanti di {n}.",
+      s2RunCountZero: "Questa primavera il conto torna al giorno. Tornerà anche la prossima?",
+      s2EarlyPrep: "Il pastore inizia a radunare troppo presto, quando gli agnelli sono ancora deboli.",
+      s2OkPrep: "Il pastore inizia a radunare. Questa volta proprio in tempo.",
+      s2Busy24: '<span class="badge-late">24 aprile: prato occupato</span> Il gregge uscirà solo il {date}.',
+      s2Empty24: '<span class="badge-warn">24 aprile: prato già vuoto</span> Il gregge è uscito già il {date}, prima del termine.',
+      s2DoneLate: '<span class="badge-late">{n} di ritardo</span> L’ultima pecora è uscita il {date}.',
+      s2DoneEarly: '<span class="badge-warn">{n} di anticipo</span> Il gregge è uscito il {date}, quando gli agnelli non erano ancora forti.',
+      s2DoneOk: '<span class="badge-ok">In tempo questa primavera</span> L’ultima pecora è uscita il {date}. La prossima primavera può andare diversamente.',
+      s3WalkDelay: "Lungo la strada il pero è in fiore e si incontrano amici. Il vino si è preso {n}, mentre il proprietario attende invano.",
+      s3Delay24: '<span class="badge-late">24 aprile: pecore ancora sul prato</span> Il ritardo sotto il pero ha spostato l’uscita di {n}.',
+      s3DelayEnd: '<span class="badge-late">Uscita solo il {date}</span> Un ritardo di {n} in strada è costato altrettanti giorni di germogli.',
+      btnCloud: "☁ E se il mezzogiorno è nuvoloso?", btnClear: "☀ Torna al mezzogiorno sereno",
+      cloudCaption: "<strong>Mezzogiorno nuvoloso.</strong> Senza sole il raggio non attraversa i fori, e oggi il segno non appare né alla tenuta né presso il gregge. Ma la faccia cambia solo ogni tre giorni, quindi entro quei giorni lo stesso segno si può leggere a un altro mezzogiorno sereno. Un solo giorno nuvoloso non rompe l’accordo.",
+      s5H2: "Confronto finale: primavera dopo primavera",
+      s5Desc: "Avvia tutti e quattro i prati contemporaneamente dal 1° marzo. Ogni avvio è una nuova primavera: il bastone, il conto a mente e il messaggero sbagliano ogni volta in modo diverso, mentre il dodecaedro mostra ogni volta il suo segno. Al traguardo di controllo (<strong>24 aprile</strong>) il movimento si ferma un istante. Avvia primavera dopo primavera e osserva quale dispersione si forma sotto ciascun metodo.",
+      btnRunAll: "▶ Avvia la primavera", btnRepeatAll: "▶ Primavera successiva", btnTen: "⏩ Altre dieci primavere", btnClearYears: "↺ Cancella tutte le primavere",
+      t5Titles: ["🦯 1. Ombra del bastone (senza tacca condivisa)", "🧮 2. Conto dei giorni a mente (slittamento invernale)", "🍷 3. Messaggero (la strada cambia ogni volta)", "☀️ 4. Dodecaedro (strada vuota)"],
+      t5OnTime: "{date} (in tempo)", t5Late: "{date} (+{n})", t5Early: "{date} (−{n}, troppo presto)",
+      s5Freeze: "<strong>Fermo immagine · 24 aprile · primavera n. {y}.</strong> Questa primavera l’accordo è stato rispettato entro un giorno da {k} metodi su 4. Avvia la prossima: bastone, conto e messaggero sbaglieranno in altro modo, e il bronzo mostrerà di nuovo il suo segno.",
+      spreadH: "Dispersione in molte primavere", spreadEmpty: "Qui appariranno dei punti: ognuno è una primavera.",
+      axisEarly: "← prima", axisDay: "giorno concordato", axisLate: "dopo →",
+      rowStat: "entro un giorno: {k} su {N}", yearsCount: "Primavere: {N}",
+      lesson: "Non si tratta dei giorni, ma di ciò su cui si può contare. Un accordo che si realizza in modo diverso ogni anno non è più un accordo.",
+      modelNote: "Esempio di modello. Gli errori del bastone, del conto e del messaggero sono estratti a caso entro limiti plausibili (bastone da −6 a +9 giorni, conto da −4 a +8, messaggero da 0 a +6); non sono dati storici. I giorni dei segni del dodecaedro e le forme delle macchie provengono dal calcolo ottico per la primavera 2026. Il modello assume che nei tre giorni di ciascun segno ci sia almeno un mezzogiorno sereno.",
+      navAlley: "Al viale centrale",
+      cvCountShift: "({s})", cvWine: "🍷 Sotto il pero +{n}", cv24Early: "24 APRILE · PRATO LASCIATO TROPPO PRESTO", cvCloud: "NUVOLOSO · NESSUN SEGNO",
+      fmtDate: (d) => d < 31 ? (d + 1) + " marzo" : d < 61 ? (d - 30) + " aprile" : (d - 60) + " maggio"
+    },
+    fr: {
+      pageTitle: "Une prairie. Quatre scénarios d’un printemps · Projet SAGA",
+      kicker: "Projet SAGA · Étude du dodécaèdre gallo-romain",
+      h1: "Une prairie. Quatre scénarios d’un printemps",
+      lead: "Deux personnes séparées par la distance, une prairie et un accord commun dont dépend le fourrage de l’hiver suivant. Nous avons réuni quatre scénarios montrant comment le propriétaire et le berger pouvaient convenir du moment où la prairie est rendue au printemps. Parcourez-les pas à pas et voyez comment chacun se termine.",
+      heroCap: "La Lune désigne la face · Le Soleil dessine le signe",
+      slowOff: "🐢 Ralentir le mouvement", slowOn: "🐢 Mouvement ralenti (rythme normal)",
+      s1Num: "Étape 1 sur 5", s1H2: "La prairie et la règle",
+      s1Desc: "Un troupeau avec de jeunes agneaux ne peut pas partir en une heure. Pendant l’agnelage de printemps, les brebis sont gardées en petits groupes pour qu’aucun agneau ne perde sa mère. Préparer le troupeau et le faire sortir par groupes prend des jours.",
+      s1Rule: "À l’automne, le troupeau est entré sur le pâturage d’hiver. Au printemps, la prairie doit être libérée et fermée au pâturage à temps : si les moutons s’attardent et broutent les jeunes pousses de printemps, l’herbe ne poussera pas assez pour la fenaison d’été — et il n’y aura pas de foin pour l’hiver suivant. Le propriétaire et le berger conviennent d’un repère de printemps commun, avant lequel la dernière brebis doit avoir franchi la limite. Dans notre exemple calculé (printemps 2026), ce dernier jour tombe le 24 avril.",
+      s1Note: "Observez la brebis avec ses jumeaux (cercle chaud) : elle n’avance pas tant que ses deux agneaux ne sont pas près d’elle.",
+      btnPause: "⏸ Pause", btnResume: "▶ Reprendre",
+      s2Num: "Étape 2 sur 5", s2H2: "Pourquoi « à vue d’œil » ne marche pas",
+      s2Desc: "Que se passe-t-il si un berger, sur une prairie éloignée, se fie seulement à l’ombre d’un bâton ou à son propre compte des jours ? Choisissez une méthode et lancez le printemps à partir du 1er mars. Chaque lancement est un autre printemps, avec une autre erreur.",
+      tabStick: "🦯 Ombre du bâton", tabCount: "🧮 Compter les jours de tête",
+      btnRunSpring: "▶ Lancer le printemps", btnRepeat: "↺ Printemps suivant", btnReset: "↺ Recommencer",
+      s2IdleStick: "Le bâton projette une ombre, mais il n’y a ni repère commun fixé à l’automne ni étapes intermédiaires.",
+      s2IdleCount: "En six mois au pâturage, un compte de tête dérive facilement.",
+      s2RunStick: "L’ombre raccourcit, mais le berger n’a aucun repère précis pour savoir quand commencer le rassemblement.",
+      s2RunCountLate: "Le berger est sûr d’avoir encore le temps : ce printemps, son compte retarde de {n}.",
+      s2RunCountEarly: "Le berger croit que le moment approche : ce printemps, son compte avance de {n}.",
+      s2RunCountZero: "Ce printemps, le compte tombe juste au jour près. Tombera-t-il juste au printemps suivant ?",
+      s2LatePrep: "Le berger remarque enfin que le printemps est avancé et commence le rassemblement, mais il est déjà trop tard.",
+      s2EarlyPrep: "Le berger commence le rassemblement trop tôt, alors que les agneaux sont encore faibles.",
+      s2OkPrep: "Le berger commence le rassemblement. Cette fois, juste à temps.",
+      s2Busy24: '<span class="badge-late">24 avril : prairie occupée</span> Le troupeau ne sortira que le {date}.',
+      s2Empty24: '<span class="badge-warn">24 avril : prairie déjà vide</span> Le troupeau est parti dès le {date}, avant le terme.',
+      s2DoneLate: '<span class="badge-late">{n} de retard</span> La dernière brebis est sortie le {date}.',
+      s2DoneEarly: '<span class="badge-warn">{n} d’avance</span> Le troupeau est sorti le {date}, quand les agneaux n’étaient pas encore assez forts.',
+      s2DoneOk: '<span class="badge-ok">À temps ce printemps</span> La dernière brebis est sortie le {date}. Le printemps suivant peut tourner autrement.',
+      s3Num: "Étape 3 sur 5", s3H2: "Le messager et le prix de la route",
+      s3Desc: "Le propriétaire, au domaine, peut envoyer son fils à la prairie une semaine avant le terme. Tant que la route est libre, tout arrive à temps. Mais le résultat dépend de la personne en chemin.",
+      btnSendSon: "▶ Envoyer le fils", btnDelaySon: "🍷 Et si le fils s’attardait sous le poirier ?",
+      s3Idle: "À gauche, le propriétaire au domaine ; à droite, la prairie avec le troupeau ; entre eux, la route.",
+      s3Wait: "Le troupeau paît tranquillement. Le propriétaire attend le moment d’envoyer son fils.",
+      s3WalkClean: "Le propriétaire donne le signal : le fils suit la route jusqu’à la prairie pour prévenir le berger.",
+      s3WalkDelay: "En chemin, le poirier est en fleur et des amis se retrouvent. Le vin a emporté {n}, et le propriétaire attend en vain des nouvelles.",
+      s3Prep: "Le berger reçoit la nouvelle et dispose d’une semaine pour rassembler le troupeau et le faire sortir.",
+      s3CleanOk: '<span class="badge-ok">24 avril : prairie libre</span> Mais seulement parce que rien n’est arrivé sur la route.',
+      s3Delay24: '<span class="badge-late">24 avril : moutons encore sur la prairie</span> Le retard sous le poirier a décalé la sortie de {n}.',
+      s3DelayEnd: '<span class="badge-late">Sortie seulement le {date}</span> Un retard de {n} en chemin a coûté autant de jours de jeunes pousses.',
+      s4Num: "Étape 4 sur 5", s4H2: "Le bronze et la route vide",
+      s4Desc: "Désormais, le propriétaire au domaine comme le berger auprès du troupeau possèdent un dodécaèdre d’Aventicum. Tous les trois jours, la phase de la Lune indique sur quelle face poser l’instrument, et le rayon du Soleil de midi, en passant par ses ouvertures, dessine une forme lumineuse. À midi par temps clair, tous deux voient la même indication — et la route entre eux reste vide.",
+      btnWatchSpring: "▶ Regarder le printemps", btnRepeatSpring: "↺ Revoir le printemps",
+      btnPrevSign: "← Signe précédent", btnNextSign: "Signe suivant →",
+      s4SpotTitle: "🏛 Domaine = 🐑 Prairie",
+      s4Callout: "<strong>Le cœur de l’action commune :</strong> au même midi clair, le propriétaire voit cette forme lumineuse au domaine et le berger la voit à la prairie. Pas besoin de messager : les deux parties lisent la même étape de leur accord commun.",
+      btnCloud: "☁ Et si midi est couvert ?", btnClear: "☀ Revenir à un midi clair",
+      cloudCaption: "<strong>Midi couvert.</strong> Sans soleil, le rayon ne traverse pas les ouvertures, et aujourd’hui le signe n’apparaît ni au domaine ni auprès du troupeau. Mais la face ne change que tous les trois jours : pendant ces jours, le même signe peut être lu à un autre midi clair. Un seul jour couvert ne rompt pas l’accord.",
+      s5Num: "Étape 5 sur 5", s5H2: "Comparaison finale : printemps après printemps",
+      s5Desc: "Lancez les quatre prairies en même temps à partir du 1er mars. Chaque lancement est un nouveau printemps : le bâton, le compte de tête et le messager se trompent chaque fois différemment, tandis que le dodécaèdre montre chaque fois son signe. Au jalon de contrôle (<strong>24 avril</strong>), le mouvement s’arrête un instant. Lancez printemps après printemps et regardez quelle dispersion se forme sous chaque méthode.",
+      btnRunAll: "▶ Lancer le printemps", btnRepeatAll: "▶ Printemps suivant", btnTen: "⏩ Dix printemps de plus", btnClearYears: "↺ Effacer tous les printemps",
+      t5Titles: ["🦯 1. Ombre du bâton (sans repère commun)", "🧮 2. Compte de tête (dérive de l’hiver)", "🍷 3. Messager (la route change chaque fois)", "☀️ 4. Dodécaèdre (route vide)"],
+      t5Wait: "Prêt au départ", t5Graze: "Pâturage sur la prairie", t5Prep: "Préparation et rassemblement", t5Exiting: "Sortie du troupeau…", t5Still24: "24 avril : troupeau encore sur la prairie", t5FreePrefix: "Prairie libre : ",
+      t5OnTime: "{date} (à temps)", t5Late: "{date} (+{n})", t5Early: "{date} (−{n}, trop tôt)",
+      s5Freeze: "<strong>Arrêt sur image · 24 avril · printemps n° {y}.</strong> Ce printemps, {k} méthodes sur 4 ont tenu l’accord à un jour près. Lancez le suivant : le bâton, le compte et le messager se tromperont autrement, et le bronze montrera de nouveau son signe.",
+      spreadH: "Dispersion sur de nombreux printemps", spreadEmpty: "Des points apparaîtront ici : chacun est un printemps.",
+      axisEarly: "← plus tôt", axisDay: "jour convenu", axisLate: "plus tard →",
+      rowStat: "à un jour près : {k} sur {N}", yearsCount: "Printemps : {N}",
+      lesson: "Ce ne sont pas les jours qui comptent, mais ce sur quoi on peut compter. Un accord qui se réalise différemment chaque année n’est plus un accord.",
+      modelNote: "Exemple de modèle. Les erreurs du bâton, du compte et du messager sont tirées au hasard dans des limites plausibles (bâton de −6 à +9 jours, compte de −4 à +8, messager de 0 à +6) ; ce ne sont pas des données historiques. Les jours des signes du dodécaèdre et les formes des taches proviennent du calcul optique pour le printemps 2026. Le modèle suppose que les trois jours de chaque signe comptent au moins un midi clair.",
+      navAlley: "Vers l’allée centrale",
+      footMain: "<strong>Projet SAGA · Reconstruction fonctionnelle du dodécaèdre gallo-romain.</strong> Le scénario de la prairie est un exemple modèle d’action commune saisonnière. Les formes des taches lumineuses et les dates proviennent des calculs optiques du dodécaèdre d’Aventicum (Avenches, Suisse) pour le cycle de printemps 2026 (une autre année, selon la clé lunaire, elles tombent à d’autres jours du calendrier).",
+      footSub: "Version web autonome · fonctionne hors ligne",
+      backToLuka: "‹ Retour à la prairie", deepTitle: "Une prairie · approfondir",
+      cvExit: "SORTIE →", cvVilla: "DOMAINE", cvOwner: "Propriétaire", cvStick1: "L’ombre raccourcit,", cvStick2: "mais où est le repère ?", cvCountHead: "Compte :", cvCountShift: "(écart {s})",
+      cv24Busy: "24 AVRIL · TROUPEAU ENCORE SUR LA PRAIRIE", cvWine: "🍷 Sous le poirier +{n}", cvSon: "Fils", cv24Ok: "24 AVRIL · PRAIRIE LIBRE À TEMPS", cv24Road: "24 AVRIL · RETARD SUR LA ROUTE", cvEmptyRoad: "ROUTE VIDE", cv24Free: "24 AVRIL · PRAIRIE LIBRE", cv24Early: "24 AVRIL · PRAIRIE QUITTÉE TROP TÔT", cvCloud: "MIDI COUVERT · PAS DE SIGNE",
+      fmtDate: (d) => d < 31 ? (d === 0 ? "1er" : d + 1) + " mars" : d < 61 ? (d === 30 ? "1er" : d - 30) + " avril" : (d === 60 ? "1er" : d - 60) + " mai",
+      keys: [
+        { phase: "Régime d’hiver (un grand ovale)", caption: "<em>Tache :</em> un ovale vertical allongé, loin de l’instrument. <em>Selon l’accord :</em> le pâturage tranquille continue, le berger ne change rien." },
+        { phase: "Changement de forme (petit bouclier arrondi)", caption: "<em>Tache :</em> l’ovale se resserre en une figure arrondie plus petite avant le couloir du printemps. <em>Selon l’accord :</em> premier signal d’attention — le berger suit l’agnelage de plus près, mais il reste largement du temps." },
+        { phase: "Dédoublement printanier récurrent (deux taches nettes)", caption: "<em>Tache :</em> le rayon se divise en deux taches distinctes (une supérieure allongée et une inférieure arrondie). <em>Selon l’accord :</em> le couloir de transition du printemps s’est ouvert — il reste environ trois semaines de pâturage." },
+        { phase: "Coin intermédiaire (une tache aiguë)", caption: "<em>Tache :</em> entre les vagues de signes doubles apparaît un petit coin aigu qui se répète pendant trois jours. <em>Selon l’accord :</em> milieu de la fenêtre de transition ; l’attention du berger passe à la préparation du troupeau." },
+        { phase: "Deuxième vague du signe double (croissant et coin)", caption: "<em>Tache :</em> de nouveau deux taches marquées — un croissant en haut et un coin en bas. <em>Selon l’accord :</em> il est temps de commencer le rassemblement — le berger resserre la zone de pâturage, regroupe les brebis avec leurs agneaux et démonte peu à peu la clôture." },
+        { phase: "Petit pétale vertical", caption: "<em>Tache :</em> un pétale unique et étroit avant le seuil final. <em>Selon l’accord :</em> derniers rassemblements — les groupes prêts se rapprochent de la sortie." },
+        { phase: "Dernier éclat double (ovale avec une fine bande en dessous)", caption: "<em>Tache :</em> un grand ovale et une fine bande du second canal en dessous — le dernier signe à deux composantes du printemps. <em>Selon l’accord :</em> la sortie commence — les premiers groupes du troupeau franchissent la limite de la prairie." },
+        { phase: "Retour de l’ovale net (prairie libre)", caption: "<em>Tache :</em> les signes doubles sont terminés, l’ovale unique et net du régime d’été revient. <em>Selon l’accord :</em> la dernière brebis avec ses agneaux franchit la limite ; la prairie est fermée pour que l’herbe pousse jusqu’à la fenaison d’été." }
+      ]
+    }
+  };
+  // Тексти зали «Людина і інструменти» поверх авторських «Чотирьох сценаріїв однієї весни».
+  const HALL = {
+    uk: {
+      pageTitle: "Людина і інструменти · SAGA", deepTitle: "Людина і інструменти",
+      kicker: "SAGA · Зала «Людина і інструменти»",
+      h1: "Чим міряли час без календаря",
+      lead: "Палиця, лік днів, посильний і бронза. Чотири інструменти, одна лука, одна домовленість. Запусти весну й подивись, котрий із них тримає слово рік у рік.",
+      backToLuka: "‹ Одна лука", navNext: "Далі: Людина і місце →"
+    },
+    en: {
+      pageTitle: "Humans and instruments · SAGA", deepTitle: "Humans and instruments",
+      kicker: "SAGA · Hall “Humans and instruments”",
+      h1: "How time was measured without a calendar",
+      lead: "A stick, a count of days, a messenger and bronze. Four instruments, one meadow, one agreement. Run spring after spring and see which of them keeps its word year after year.",
+      backToLuka: "‹ One meadow", navNext: "Next: Humans and place →"
+    },
+    de: {
+      pageTitle: "Mensch und Instrumente · SAGA", deepTitle: "Mensch und Instrumente",
+      kicker: "SAGA · Saal „Mensch und Instrumente“",
+      h1: "Wie man Zeit ohne Kalender maß",
+      lead: "Ein Stab, das Zählen der Tage, ein Bote und Bronze. Vier Instrumente, eine Wiese, eine Vereinbarung. Lass Frühling um Frühling laufen und sieh, welches davon Jahr für Jahr Wort hält.",
+      backToLuka: "‹ Eine Wiese", navNext: "Weiter: Mensch und Ort →"
+    },
+    fr: {
+      pageTitle: "L’humain et les instruments · SAGA", deepTitle: "L’humain et les instruments",
+      kicker: "SAGA · Salle « L’humain et les instruments »",
+      h1: "Comment mesurer le temps sans calendrier",
+      lead: "Un bâton, le compte des jours, un messager et le bronze. Quatre instruments, une prairie, un accord. Lance printemps après printemps et vois lequel tient parole d’année en année.",
+      backToLuka: "‹ Une prairie", navNext: "Suite : L’humain et le lieu →"
+    },
+    it: {
+      pageTitle: "L’uomo e gli strumenti · SAGA", deepTitle: "L’uomo e gli strumenti",
+      kicker: "SAGA · Sala «L’uomo e gli strumenti»",
+      h1: "Come si misurava il tempo senza calendario",
+      lead: "Un bastone, il conto dei giorni, un messaggero e il bronzo. Quattro strumenti, un prato, un accordo. Avvia una primavera dopo l’altra e guarda quale di essi mantiene la parola anno dopo anno.",
+      backToLuka: "‹ Un prato", navNext: "Avanti: L’uomo e il luogo →"
+    }
+  };
+
+  // Тексти слайдів зали (драматургія 27.12.2026). Решта текстів — з попередньої версії, без змін.
+  const SLIDES = {
+    uk: {
+      sl: [
+        { h: "На луці бронзі пощастило?", p: ["Перевіримо на десяти веснах.", "Домовленість та сама: до 24 квітня отара виходить з луки. Спробуємо чотири способи."] },
+        { h: "Тінь палиці", p: ["Тінь коротшає щодня. Але котра довжина означає «пора»?", "Запусти весну. Кожна буде інша."] },
+        { h: "Лік у голові", p: ["Пастух лічить дні від осені. За пів року на відгоні лік легко збивається.", "На скільки цієї весни?"] },
+        { h: "Посильний під грушею", p: ["Господар шле сина за тиждень до строку. Дорога чиста, і все вчасно.", "А якщо під грушею друзі й вино?"] },
+        { h: "Бронза: один знак у двох місцях", p: ["Той самий полудень, той самий знак біля садиби й біля отари. Дорога між ними порожня.", "Похмуро? Грань тримається три доби, тож знак прочитають іншого полудня."] },
+        { h: "Чотири луки. Одна весна.", p: ["Запусти всі чотири разом. 24 квітня кадр зупиниться: де лука вже вільна?"] },
+        { h: "Одній весні може пощастити. А десяти?", p: ["Кожна крапка — одна весна. Подивись, як лягають крапки під кожним способом."] }
+      ],
+      nexts: ["Перевірити", "Лік у голові", "Посильний", "Бронза", "Чотири луки разом", "Десять весен", "↺ Спочатку"],
+      backAria: "Попередній слайд",
+      slowTitle: "Сповільнити рух", fullTitle: "На весь екран",
+      lblVilla: "🏛 Біля садиби", lblFlock: "🐑 Біля отари",
+      cloudDay: "{date} хмарно: знака не видно ні біля садиби, ні біля отари. Але грань та сама з {from} по {to}, тож у ясний полудень цих діб обоє побачать той самий знак.",
+      clearDay: "{date} ясно: той самий знак біля садиби й біля отари.",
+      btnClear: "☀ Розвіяти хмари", daysAria: "Дні, коли стоїть та сама грань",
+      cloudShort: "Хмарно: знака не видно ніде. Грань тримається три доби, тож його прочитають іншого полудня.",
+      s5link: "Що означає кожен знак ›",
+      btnTenAnim: "▶ Десять весен",
+      doorsHead: "Куди далі?", doorDeep: "Глибше", doorDeepSmall: "Окот, правило луки й вісім знаків бронзи",
+      dTitle: "Глибше · Людина і інструменти", dBack: "‹ До зали",
+      dh1: "Окот, правило і вісім знаків",
+      dLead: "Тут те, що на слайдах сказано коротко: чому отару не виведеш за годину і що означає кожен знак бронзи.",
+      dKeysH: "Вісім знаків весни 2026",
+      dKeysLead: "Усі вісім знаків модельної весни. Біля садиби й біля отари вони однакові.",
+      dModelH: "Про модель"
+    },
+    en: {
+      sl: [
+        { h: "Bronze got lucky on the meadow?", p: ["Let’s test it on ten springs.", "Same agreement: by April 24 the flock leaves the meadow. Let’s try four ways."] },
+        { h: "The stick’s shadow", p: ["The shadow shortens every day. But which length means “now”?", "Run spring. Each one is different."] },
+        { h: "Counting in your head", p: ["The shepherd counts days since autumn. Over half a year in the hills the count drifts easily.", "By how much this spring?"] },
+        { h: "The messenger under the pear tree", p: ["The landowner sends his son a week before the deadline. Clear road, all on time.", "And if friends and wine wait under the pear tree?"] },
+        { h: "Bronze: one sign in two places", p: ["Same noon, same sign at the estate and by the flock. The road between them stays empty.", "Cloudy? A face holds for three days, so the sign is read another noon."] },
+        { h: "Four meadows. One spring.", p: ["Run all four together. On April 24 the picture stops: where is the meadow already clear?"] },
+        { h: "One spring can be lucky. And ten?", p: ["Each dot is one spring. Watch where the dots fall for each way."] }
+      ],
+      nexts: ["Test it", "Counting in your head", "The messenger", "Bronze", "Four meadows together", "Ten springs", "↺ Start over"],
+      backAria: "Previous slide",
+      slowTitle: "Slow down motion", fullTitle: "Full screen",
+      lblVilla: "🏛 At the estate", lblFlock: "🐑 By the flock",
+      cloudDay: "{date} is cloudy: no sign at the estate or by the flock. But the face stays the same from {from} to {to}, so on a clear noon in those days both see the same sign.",
+      clearDay: "{date} is clear: the same sign at the estate and by the flock.",
+      btnClear: "☀ Clear the clouds", daysAria: "Days with the same face",
+      cloudShort: "Cloudy: no sign anywhere. A face holds for three days, so it is read another noon.",
+      s5link: "What each sign means ›",
+      btnTenAnim: "▶ Ten springs",
+      doorsHead: "Where next?", doorDeep: "Go deeper", doorDeepSmall: "Lambing, the meadow rule and the eight bronze signs",
+      dTitle: "Go deeper · Humans and instruments", dBack: "‹ Back to the hall",
+      dh1: "Lambing, the rule and eight signs",
+      dLead: "What the slides say briefly: why a flock cannot leave in an hour, and what each bronze sign means.",
+      dKeysH: "Eight signs of spring 2026",
+      dKeysLead: "All eight signs of the model spring. At the estate and by the flock they look the same.",
+      dModelH: "About the model"
+    },
+    de: {
+      sl: [
+        { h: "Hatte die Bronze auf der Wiese Glück?", p: ["Prüfen wir es an zehn Frühlingen.", "Dieselbe Abmachung: Bis zum 24. April verlässt die Herde die Wiese. Versuchen wir vier Wege."] },
+        { h: "Der Schatten des Stabs", p: ["Der Schatten wird jeden Tag kürzer. Doch welche Länge heißt „jetzt“?", "Starte den Frühling. Jeder ist anders."] },
+        { h: "Zählen im Kopf", p: ["Der Hirte zählt die Tage seit dem Herbst. In einem halben Jahr auf der Weide verrutscht die Zählung leicht.", "Um wie viel in diesem Frühling?"] },
+        { h: "Der Bote unter dem Birnbaum", p: ["Der Gutsbesitzer schickt seinen Sohn eine Woche vor der Frist. Freier Weg, alles pünktlich.", "Und wenn unter dem Birnbaum Freunde und Wein warten?"] },
+        { h: "Bronze: ein Zeichen an zwei Orten", p: ["Derselbe Mittag, dasselbe Zeichen am Gutshof und bei der Herde. Der Weg dazwischen bleibt leer.", "Bewölkt? Eine Fläche gilt drei Tage, also liest man das Zeichen an einem anderen Mittag."] },
+        { h: "Vier Wiesen. Ein Frühling.", p: ["Starte alle vier zusammen. Am 24. April hält das Bild an: Wo ist die Wiese schon frei?"] },
+        { h: "Ein Frühling kann Glück haben. Und zehn?", p: ["Jeder Punkt ist ein Frühling. Sieh, wo die Punkte bei jedem Weg landen."] }
+      ],
+      nexts: ["Prüfen", "Zählen im Kopf", "Der Bote", "Bronze", "Vier Wiesen zusammen", "Zehn Frühlinge", "↺ Von vorn"],
+      backAria: "Vorherige Folie",
+      slowTitle: "Bewegung verlangsamen", fullTitle: "Vollbild",
+      lblVilla: "🏛 Am Gutshof", lblFlock: "🐑 Bei der Herde",
+      cloudDay: "Am {date} ist es bewölkt: kein Zeichen am Gutshof und keines bei der Herde. Doch die Fläche bleibt vom {from} bis zum {to} dieselbe, also sehen beide an einem klaren Mittag dieser Tage dasselbe Zeichen.",
+      clearDay: "Am {date} ist es klar: dasselbe Zeichen am Gutshof und bei der Herde.",
+      btnClear: "☀ Wolken vertreiben", daysAria: "Tage mit derselben Fläche",
+      cloudShort: "Bewölkt: nirgends ein Zeichen. Eine Fläche gilt drei Tage, also liest man es an einem anderen Mittag.",
+      s5link: "Was jedes Zeichen bedeutet ›",
+      btnTenAnim: "▶ Zehn Frühlinge",
+      doorsHead: "Wohin weiter?", doorDeep: "Tiefer", doorDeepSmall: "Lammzeit, die Regel der Wiese und die acht Zeichen der Bronze",
+      dTitle: "Tiefer · Mensch und Instrumente", dBack: "‹ Zurück zum Saal",
+      dh1: "Lammzeit, Regel und acht Zeichen",
+      dLead: "Was die Folien kurz sagen: warum eine Herde nicht in einer Stunde aufbricht und was jedes Zeichen der Bronze bedeutet.",
+      dKeysH: "Acht Zeichen des Frühlings 2026",
+      dKeysLead: "Alle acht Zeichen des Modellfrühlings. Am Gutshof und bei der Herde sehen sie gleich aus.",
+      dModelH: "Zum Modell"
+    },
+    fr: {
+      sl: [
+        { h: "Le bronze a-t-il eu de la chance sur la prairie ?", p: ["Vérifions sur dix printemps.", "Le même accord : avant le 24 avril, le troupeau quitte la prairie. Essayons quatre façons."] },
+        { h: "L’ombre du bâton", p: ["L’ombre raccourcit chaque jour. Mais quelle longueur veut dire « c’est l’heure » ?", "Lance le printemps. Chacun est différent."] },
+        { h: "Compter dans sa tête", p: ["Le berger compte les jours depuis l’automne. En six mois d’estive, le compte dérive facilement.", "De combien ce printemps ?"] },
+        { h: "Le messager sous le poirier", p: ["Le propriétaire envoie son fils une semaine avant l’échéance. Route libre, tout est à l’heure.", "Et si des amis et du vin l’attendent sous le poirier ?"] },
+        { h: "Le bronze : un signe en deux lieux", p: ["Même midi, même signe au domaine et près du troupeau. La route entre eux reste vide.", "Nuageux ? Une face vaut trois jours : on lira le signe un autre midi."] },
+        { h: "Quatre prairies. Un printemps.", p: ["Lance les quatre ensemble. Le 24 avril, l’image s’arrête : où la prairie est-elle déjà libre ?"] },
+        { h: "Un printemps peut avoir de la chance. Et dix ?", p: ["Chaque point est un printemps. Regarde où tombent les points pour chaque façon."] }
+      ],
+      nexts: ["Vérifier", "Compter dans sa tête", "Le messager", "Le bronze", "Quatre prairies ensemble", "Dix printemps", "↺ Recommencer"],
+      backAria: "Diapositive précédente",
+      slowTitle: "Ralentir le mouvement", fullTitle: "Plein écran",
+      lblVilla: "🏛 Au domaine", lblFlock: "🐑 Près du troupeau",
+      cloudDay: "Le {date}, ciel couvert : aucun signe au domaine ni près du troupeau. Mais la face reste la même du {from} au {to} : par un midi clair de ces jours, tous deux voient le même signe.",
+      clearDay: "Le {date}, ciel clair : le même signe au domaine et près du troupeau.",
+      btnClear: "☀ Chasser les nuages", daysAria: "Jours avec la même face",
+      cloudShort: "Nuageux : aucun signe nulle part. Une face vaut trois jours : on le lira un autre midi.",
+      s5link: "Ce que veut dire chaque signe ›",
+      btnTenAnim: "▶ Dix printemps",
+      doorsHead: "Et ensuite ?", doorDeep: "Aller plus loin", doorDeepSmall: "L’agnelage, la règle de la prairie et les huit signes du bronze",
+      dTitle: "Aller plus loin · L’humain et les instruments", dBack: "‹ Retour à la salle",
+      dh1: "Agnelage, règle et huit signes",
+      dLead: "Ce que les diapositives disent en bref : pourquoi un troupeau ne part pas en une heure, et ce que veut dire chaque signe du bronze.",
+      dKeysH: "Huit signes du printemps 2026",
+      dKeysLead: "Les huit signes du printemps modèle. Au domaine et près du troupeau, ils sont identiques.",
+      dModelH: "À propos du modèle"
+    },
+    it: {
+      sl: [
+        { h: "Il bronzo ha avuto fortuna sul prato?", p: ["Mettiamolo alla prova su dieci primavere.", "Lo stesso accordo: entro il 24 aprile il gregge lascia il prato. Proviamo quattro modi."] },
+        { h: "L’ombra del bastone", p: ["L’ombra si accorcia ogni giorno. Ma quale lunghezza vuol dire «è ora»?", "Avvia la primavera. Ognuna è diversa."] },
+        { h: "Contare a mente", p: ["Il pastore conta i giorni dall’autunno. In sei mesi all’alpeggio il conto slitta facilmente.", "Di quanto questa primavera?"] },
+        { h: "Il messaggero sotto il pero", p: ["Il padrone manda il figlio una settimana prima della scadenza. Strada libera, tutto in tempo.", "E se sotto il pero lo aspettano amici e vino?"] },
+        { h: "Il bronzo: un segno in due luoghi", p: ["Stesso mezzogiorno, stesso segno alla tenuta e presso il gregge. La strada tra loro resta vuota.", "Nuvoloso? Una faccia vale tre giorni: il segno si legge un altro mezzogiorno."] },
+        { h: "Quattro prati. Una primavera.", p: ["Avviali tutti e quattro insieme. Il 24 aprile l’immagine si ferma: dove il prato è già libero?"] },
+        { h: "Una primavera può avere fortuna. E dieci?", p: ["Ogni punto è una primavera. Guarda dove cadono i punti per ogni modo."] }
+      ],
+      nexts: ["Mettere alla prova", "Contare a mente", "Il messaggero", "Il bronzo", "Quattro prati insieme", "Dieci primavere", "↺ Ricomincia"],
+      backAria: "Scheda precedente",
+      slowTitle: "Rallenta il movimento", fullTitle: "Schermo intero",
+      lblVilla: "🏛 Alla tenuta", lblFlock: "🐑 Presso il gregge",
+      cloudDay: "Il {date} è nuvoloso: nessun segno alla tenuta né presso il gregge. Ma la faccia resta la stessa dal {from} al {to}, quindi in un mezzogiorno sereno di quei giorni entrambi vedono lo stesso segno.",
+      clearDay: "Il {date} è sereno: lo stesso segno alla tenuta e presso il gregge.",
+      btnClear: "☀ Scaccia le nuvole", daysAria: "Giorni con la stessa faccia",
+      cloudShort: "Nuvoloso: nessun segno da nessuna parte. Una faccia vale tre giorni: lo si legge un altro mezzogiorno.",
+      s5link: "Che cosa vuol dire ogni segno ›",
+      btnTenAnim: "▶ Dieci primavere",
+      doorsHead: "Dove andare?", doorDeep: "Più a fondo", doorDeepSmall: "Agnellatura, regola del prato e otto segni del bronzo",
+      dTitle: "Più a fondo · L’uomo e gli strumenti", dBack: "‹ Torna alla sala",
+      dh1: "Agnellatura, regola e otto segni",
+      dLead: "Ciò che le schede dicono in breve: perché un gregge non parte in un’ora e che cosa vuol dire ogni segno del bronzo.",
+      dKeysH: "Otto segni della primavera 2026",
+      dKeysLead: "Tutti gli otto segni della primavera modello. Alla tenuta e presso il gregge appaiono uguali.",
+      dModelH: "Sul modello"
+    }
+  };
+
+  const I18N = {};
+  for (const l of ["uk", "en", "de", "fr", "it"]) I18N[l] = Object.assign({}, BASE[l] || {}, PATCH[l], HALL[l], SLIDES[l]);
+
+  let curLang = (typeof lang !== "undefined" && I18N[lang]) ? lang : "uk";
+  const L = () => I18N[curLang];
+  const dayToStr = (d) => L().fmtDate(Math.floor(d));
+  const nDays = (n) => DAYS[curLang](n);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const $d = (id) => document.getElementById(id);
+
+  // Модельні похибки (днів від домовленого дня; мінус — раніше строку). Це приклад, не історичні дані.
+  const DRAW = [() => rnd(-6, 9), () => rnd(-4, 8), () => (Math.random() < 0.5 ? 0 : rnd(1, 6)), () => 0];
+  const AGREED = 54;          // 24 квітня 2026 (день 0 — 1 березня)
+  const DMAX = 64;            // шкала стрічок до 4 травня
+
+  let isSlow = false;
+  const rate = () => isSlow ? 0.5 : 1.0;
+  function syncSlowBtns() {
+    const loc = L();
+    document.querySelectorAll(".js-slow-toggle").forEach(b => {
+      b.setAttribute("aria-pressed", String(isSlow));
+      b.title = isSlow ? loc.slowOn : loc.slowOff; b.textContent = b.title; b.setAttribute("aria-label", b.title);
+    });
+  }
+  document.querySelectorAll(".js-slow-toggle").forEach(b => {
+    b.addEventListener("click", () => { isSlow = !isSlow; syncSlowBtns(); });
+  });
+
+  function makeSpotSvg(id, innerPaths) {
+    return `<svg viewBox="0 0 120 120"><defs><filter id="${id}"><feGaussianBlur stdDeviation="1.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="#1b2626" stroke-width="0.6"><line x1="30" y1="0" x2="30" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="90" y1="0" x2="90" y2="120"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="90" x2="120" y2="90"/></g>${innerPaths}</svg>`;
+  }
+  // Похмурий полудень: та сама сітка, плями немає, лише тінь хмари.
+  const CLOUD_SVG = makeSpotSvg("gc", `<g fill="#3a4448" opacity="0.85"><circle cx="46" cy="64" r="14"/><circle cx="62" cy="56" r="18"/><circle cx="80" cy="64" r="13"/><rect x="40" y="62" width="48" height="16" rx="8"/></g>`);
+
+  const BRONZE_KEYS = [
+    { day: 5, short: "06.03", svg: makeSpotSvg("g0", `<path d="M62,28 C74,28 77,48 75,66 C73,82 65,93 58,93 C50,93 46,78 46,60 C46,42 52,28 62,28 Z" fill="#c74b2a" opacity="0.55" filter="url(#g0)"/><path d="M62,31 C72,31 74,49 72,66 C70,80 64,90 58,90 C52,90 48,77 48,60 C48,43 53,31 62,31 Z" fill="#fff799"/>`) },
+    { day: 15, short: "16.03", svg: makeSpotSvg("g1", `<path d="M62,46 C72,46 73,58 70,68 C67,77 62,82 56,81 C50,80 46,69 47,60 C48,51 54,46 62,46 Z" fill="#c74b2a" opacity="0.55" filter="url(#g1)"/><path d="M62,48 C70,48 71,58 68,67 C66,75 61,79 56,78 C52,77 48,68 49,60 C50,53 55,48 62,48 Z" fill="#fff799"/>`) },
+    { day: 29, short: "30.03", svg: makeSpotSvg("g2", `<path d="M55,20 C67,18 71,24 66,36 C61,48 50,58 40,61 C38,50 43,27 55,20 Z" fill="#c74b2a" opacity="0.55" filter="url(#g2)"/><path d="M55,22 C65,20 68,26 64,36 C59,46 50,55 42,58 C41,49 45,29 55,22 Z" fill="#fff799"/><path d="M68,72 C77,72 80,86 78,96 C75,105 62,104 51,95 C47,89 55,73 68,72 Z" fill="#c74b2a" opacity="0.55" filter="url(#g2)"/><path d="M68,74 C75,74 78,86 76,94 C73,102 62,101 53,93 C50,88 57,75 68,74 Z" fill="#fff799"/>`) },
+    { day: 31, short: "01.04", svg: makeSpotSvg("g3", `<ellipse cx="52" cy="44" rx="1.6" ry="3.2" transform="rotate(24 52 44)" fill="#8e4a8f" opacity="0.75"/><path d="M47,69 C55,63 68,61 73,65 C75,70 70,83 64,85 C58,86 49,76 47,69 Z" fill="#c74b2a" opacity="0.6" filter="url(#g3)"/><path d="M50,69 C56,64 67,63 71,66 C72,70 68,80 63,82 C59,83 52,75 50,69 Z" fill="#fff799"/>`) },
+    { day: 37, short: "07.04", svg: makeSpotSvg("g4", `<path d="M54,34 C62,33 65,37 61,48 C56,57 48,65 40,68 C39,57 43,39 54,34 Z" fill="#c74b2a" opacity="0.55" filter="url(#g4)"/><path d="M54,36 C60,35 63,39 59,48 C55,56 48,62 42,65 C41,56 45,41 54,36 Z" fill="#fff799"/><path d="M47,82 C56,74 74,71 82,77 C84,84 79,98 71,100 C61,101 51,92 47,82 Z" fill="#c74b2a" opacity="0.55" filter="url(#g4)"/><path d="M50,82 C57,76 72,74 79,79 C81,84 77,95 70,97 C62,98 53,90 50,82 Z" fill="#fff799"/>`) },
+    { day: 44, short: "14.04", svg: makeSpotSvg("g5", `<path d="M58,48 C65,47 68,51 64,61 C60,69 54,75 49,78 C48,68 50,53 58,48 Z" fill="#c74b2a" opacity="0.6" filter="url(#g5)"/><path d="M58,50 C63,49 66,52 62,60 C59,67 54,72 51,74 C50,66 52,54 58,50 Z" fill="#fff799"/>`) },
+    { day: 51, short: "21.04", svg: makeSpotSvg("g6", `<path d="M55,29 C67,29 73,43 70,58 C66,73 54,84 44,86 C38,76 38,56 41,44 C44,34 48,29 55,29 Z" fill="#c74b2a" opacity="0.55" filter="url(#g6)"/><path d="M55,32 C65,32 70,44 67,58 C64,71 54,81 46,83 C41,74 41,56 43,45 C46,36 49,32 55,32 Z" fill="#fff799"/><path d="M62,99 C69,96 78,97 82,101 C77,104 68,104 62,99 Z" fill="#c74b2a" opacity="0.7" filter="url(#g6)"/><path d="M64,99 C70,97 77,98 80,101 C76,103 69,103 64,99 Z" fill="#fff799"/>`) },
+    { day: 54, short: "24.04", svg: makeSpotSvg("g7", `<path d="M57,41 C68,41 72,53 68,67 C64,79 56,88 50,88 C45,88 42,74 43,60 C44,48 49,41 57,41 Z" fill="#c74b2a" opacity="0.55" filter="url(#g7)"/><path d="M57,44 C66,44 69,54 66,66 C63,77 56,85 51,85 C47,85 45,73 45,60 C46,50 50,44 57,44 Z" fill="#fff799"/>`) }
+  ];
+
+  // ---- Живий медальйон у шапці (як в авторському файлі) ----
+  const cHero = $d("c-hero"), ctxHero = cHero.getContext("2d");
+  function drawHeroMedallion(t) {
+    ctxHero.fillStyle = "#141f1a";
+    ctxHero.fillRect(0, 0, 210, 142);
+    const cycle = (Math.sin(t * 0.8) + 1) * 0.5;
+
+    ctxHero.save();
+    ctxHero.translate(28, 28);
+    ctxHero.fillStyle = "#efe3b8";
+    ctxHero.beginPath(); ctxHero.arc(0, 0, 10, 0, Math.PI * 2); ctxHero.fill();
+    ctxHero.fillStyle = "#141f1a";
+    ctxHero.beginPath(); ctxHero.arc(-6 + cycle * 12, -1, 9, 0, Math.PI * 2); ctxHero.fill();
+    ctxHero.restore();
+
+    const sunX = 178, sunY = 24, dodX = 98, dodY = 66, padX = 44, padY = 118;
+    ctxHero.strokeStyle = "rgba(255,232,130,0.45)";
+    ctxHero.lineWidth = 8; ctxHero.lineCap = "round";
+    ctxHero.beginPath(); ctxHero.moveTo(sunX, sunY); ctxHero.lineTo(dodX, dodY); ctxHero.stroke();
+
+    ctxHero.lineWidth = 4;
+    ctxHero.beginPath(); ctxHero.moveTo(dodX - 8, dodY + 6); ctxHero.lineTo(padX - 6, padY); ctxHero.stroke();
+    if (cycle > 0.4) {
+      ctxHero.save();
+      ctxHero.globalAlpha = Math.min(1, (cycle - 0.4) * 2.2);
+      ctxHero.beginPath(); ctxHero.moveTo(dodX - 4, dodY + 10); ctxHero.lineTo(padX + 12, padY + 4); ctxHero.stroke();
+      ctxHero.restore();
+    }
+
+    ctxHero.fillStyle = "#fae07f";
+    ctxHero.beginPath(); ctxHero.arc(sunX, sunY, 10, 0, Math.PI * 2); ctxHero.fill();
+
+    ctxHero.fillStyle = "#080c0a"; ctxHero.strokeStyle = "#3c5045"; ctxHero.lineWidth = 1.2;
+    ctxHero.beginPath(); ctxHero.ellipse(padX + 2, padY + 1, 28, 11, 0, 0, Math.PI * 2); ctxHero.fill(); ctxHero.stroke();
+
+    ctxHero.fillStyle = "#c74b2a"; ctxHero.beginPath(); ctxHero.ellipse(padX - 5, padY, 8, 4.2, -0.15, 0, Math.PI * 2); ctxHero.fill();
+    ctxHero.fillStyle = "#fff799"; ctxHero.beginPath(); ctxHero.ellipse(padX - 5, padY, 5.5, 2.8, -0.15, 0, Math.PI * 2); ctxHero.fill();
+    if (cycle > 0.4) {
+      ctxHero.save();
+      ctxHero.globalAlpha = Math.min(1, (cycle - 0.4) * 2.2);
+      ctxHero.fillStyle = "#c74b2a"; ctxHero.beginPath(); ctxHero.ellipse(padX + 11, padY + 3, 6.8, 3.5, 0.2, 0, Math.PI * 2); ctxHero.fill();
+      ctxHero.fillStyle = "#fff799"; ctxHero.beginPath(); ctxHero.ellipse(padX + 11, padY + 3, 4.5, 2.2, 0.2, 0, Math.PI * 2); ctxHero.fill();
+      ctxHero.restore();
+    }
+
+    ctxHero.save();
+    ctxHero.translate(dodX, dodY);
+    ctxHero.rotate(Math.sin(t * 0.8) * 0.14);
+    const R = 25, rIn = 15;
+    ctxHero.fillStyle = "#8a5a2b"; ctxHero.strokeStyle = "#d4a46a"; ctxHero.lineWidth = 1.3;
+    ctxHero.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI / 5), rad = i % 2 === 0 ? R : R * 0.88;
+      if (i === 0) ctxHero.moveTo(Math.cos(a)*rad, Math.sin(a)*rad); else ctxHero.lineTo(Math.cos(a)*rad, Math.sin(a)*rad);
+    }
+    ctxHero.closePath(); ctxHero.fill(); ctxHero.stroke();
+
+    ctxHero.fillStyle = "#a46f3b"; ctxHero.strokeStyle = "#533314";
+    ctxHero.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI * 2 / 5);
+      if (i === 0) ctxHero.moveTo(Math.cos(a)*rIn, Math.sin(a)*rIn); else ctxHero.lineTo(Math.cos(a)*rIn, Math.sin(a)*rIn);
+    }
+    ctxHero.closePath(); ctxHero.fill(); ctxHero.stroke();
+
+    const holeR = 5.2 + Math.sin(t * 0.8) * 1.1;
+    ctxHero.fillStyle = "#2b1b0c"; ctxHero.beginPath(); ctxHero.arc(0, 0, holeR + 1.2, 0, Math.PI * 2); ctxHero.fill();
+    ctxHero.fillStyle = "#ffef99"; ctxHero.beginPath(); ctxHero.arc(0, 0, holeR * 0.78, 0, Math.PI * 2); ctxHero.fill();
+
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI / 5), rad = i % 2 === 0 ? R : R * 0.88;
+      ctxHero.fillStyle = "#c99255"; ctxHero.strokeStyle = "#4d2e10"; ctxHero.lineWidth = 0.9;
+      ctxHero.beginPath(); ctxHero.arc(Math.cos(a)*rad, Math.sin(a)*rad, 2.9, 0, Math.PI * 2); ctxHero.fill(); ctxHero.stroke();
+    }
+    ctxHero.restore();
+  }
+
+  function drawMeadowBg(ctx, w, h, t, dayFloat, hasRoadLeft, cloudy) {
+    const skyH = h * 0.28;
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, skyH);
+    skyGrad.addColorStop(0, cloudy ? "#1c2326" : "#13223a"); skyGrad.addColorStop(1, cloudy ? "#3c4244" : "#7a5a34");
+    ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, w, skyH);
+
+    const springFrac = Math.max(0, Math.min(1, dayFloat / 60));
+    const sunX = w * (hasRoadLeft ? 0.52 : 0.82), sunY = skyH * (0.68 - springFrac * 0.35);
+    if (!cloudy) {
+      ctx.beginPath(); ctx.arc(sunX, sunY, 15, 0, Math.PI * 2); ctx.fillStyle = "#f9dc7e"; ctx.fill();
+      ctx.beginPath(); ctx.arc(sunX, sunY, 22, 0, Math.PI * 2); ctx.fillStyle = "rgba(249,220,126,0.28)"; ctx.fill();
+    }
+
+    const cx = ((t * 11) % (w + 140)) - 70;
+    ctx.fillStyle = "rgba(205,196,178,0.32)";
+    ctx.beginPath();
+    ctx.arc(cx, skyH * 0.42, 16, 0, Math.PI * 2);
+    ctx.arc(cx + 18, skyH * 0.36, 20, 0, Math.PI * 2);
+    ctx.arc(cx + 38, skyH * 0.44, 15, 0, Math.PI * 2);
+    ctx.fill();
+    if (cloudy) {
+      ctx.fillStyle = "rgba(120,128,130,0.92)";
+      ctx.beginPath();
+      ctx.arc(sunX - 22, sunY + 4, 17, 0, Math.PI * 2); ctx.arc(sunX, sunY - 6, 24, 0, Math.PI * 2);
+      ctx.arc(sunX + 24, sunY + 4, 17, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const r = Math.round(72 - springFrac * 6), g = Math.round(84 + springFrac * 20), b = Math.round(42 - springFrac * 4);
+    const grad = ctx.createLinearGradient(0, skyH, 0, h);
+    grad.addColorStop(0, `rgb(${r + 12},${g + 10},${b + 6})`); grad.addColorStop(1, `rgb(${r - 22},${g - 26},${b - 16})`);
+    ctx.fillStyle = grad; ctx.fillRect(0, skyH, w, h - skyH);
+    if (cloudy) { ctx.fillStyle = "rgba(20,26,28,0.28)"; ctx.fillRect(0, skyH, w, h - skyH); }
+    return { sunX, sunY };
+  }
+
+  function drawFence(ctx, x1, y1, x2, y2, openRatio) {
+    ctx.strokeStyle = "#b8925a"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(x2, y1);
+    ctx.moveTo(x1, y2); ctx.lineTo(x2, y2);
+    ctx.moveTo(x1, y1); ctx.lineTo(x1, y2);
+    ctx.stroke();
+    const midY = (y1 + y2) * 0.5, gap = 26 + openRatio * 34;
+    ctx.beginPath();
+    ctx.moveTo(x2, y1); ctx.lineTo(x2, midY - gap / 2);
+    ctx.moveTo(x2, midY + gap / 2); ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.fillStyle = "#8a6a3e";
+    for (let x = x1; x <= x2; x += 48) {
+      ctx.fillRect(x - 2, y1 - 5, 4, 10);
+      ctx.fillRect(x - 2, y2 - 5, 4, 10);
+    }
+    ctx.fillStyle = "rgba(243,213,147,0.92)";
+    ctx.font = "700 10.5px InterVariable,sans-serif";
+    ctx.fillText(L().cvExit, x2 + 6, midY + 4);
+  }
+
+  function drawSheep(ctx, x, y, scale, facingRight, highlight, isLamb) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (!facingRight) ctx.scale(-1, 1);
+    ctx.scale(scale, scale);
+    if (highlight) {
+      ctx.beginPath(); ctx.arc(0, 0, isLamb ? 13 : 19, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(243,200,120,0.9)"; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(8,12,8,0.35)";
+    ctx.beginPath(); ctx.ellipse(0, 8, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#1d1a14"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-6, 3); ctx.lineTo(-6, 9); ctx.moveTo(-2, 4); ctx.lineTo(-2, 9);
+    ctx.moveTo(4, 4); ctx.lineTo(4, 9); ctx.moveTo(7, 3); ctx.lineTo(7, 9);
+    ctx.stroke();
+    ctx.fillStyle = isLamb ? "#fffbf0" : "#f7eed7";
+    ctx.beginPath(); ctx.ellipse(0, 0, 12, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#c8bca0"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#453d31";
+    ctx.beginPath(); ctx.ellipse(11, -2, 4.8, 3.6, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawShepherd(ctx, x, y, hasStaff) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(8,12,8,0.35)";
+    ctx.beginPath(); ctx.ellipse(0, 14, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8a6142";
+    ctx.beginPath(); ctx.moveTo(-7, 13); ctx.lineTo(-4, -5); ctx.lineTo(4, -5); ctx.lineTo(7, 13); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e8c49a"; ctx.beginPath(); ctx.arc(0, -10, 5.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#473524"; ctx.beginPath(); ctx.arc(0, -12, 5.4, Math.PI, Math.PI * 2); ctx.fill();
+    if (hasStaff) {
+      ctx.strokeStyle = "#d9b77a"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(7, 13); ctx.lineTo(9, -15); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawLandowner(ctx, x, y, waveHand, worried) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(8,12,8,0.35)";
+    ctx.beginPath(); ctx.ellipse(0, 14, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#a8473a";
+    ctx.beginPath(); ctx.moveTo(-8, 13); ctx.lineTo(-5, -5); ctx.lineTo(5, -5); ctx.lineTo(8, 13); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e8c49a"; ctx.beginPath(); ctx.arc(0, -10, 5.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#e8c49a"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    if (waveHand) { ctx.moveTo(4, -3); ctx.lineTo(12, -13); }
+    else { ctx.moveTo(4, -3); ctx.lineTo(9, 4); }
+    ctx.stroke();
+    if (worried) {
+      ctx.fillStyle = "#ffb27a"; ctx.font = "700 13px InterVariable,sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("?", 0, -20);
+    }
+    ctx.restore();
+  }
+
+  function drawPearTree(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "#5c3d22";
+    ctx.fillRect(-3, -6, 6, 22);
+    const blossoms = [[-10, -12, 11], [10, -12, 11], [0, -20, 13], [-6, -22, 9], [7, -21, 9]];
+    ctx.fillStyle = "#fbf2f4";
+    blossoms.forEach(b => { ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = "#e5a4b4";
+    [[-6, -14], [5, -18], [0, -11], [8, -10], [-9, -19]].forEach(p => {
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawVilla(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "#e9dec7"; ctx.strokeStyle = "#9c8d74"; ctx.lineWidth = 1.5;
+    ctx.fillRect(-34, -10, 68, 36); ctx.strokeRect(-34, -10, 68, 36);
+    ctx.fillStyle = "#a34e32";
+    ctx.beginPath(); ctx.moveTo(-40, -10); ctx.lineTo(0, -32); ctx.lineTo(40, -10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#5c4128"; ctx.fillRect(-7, 6, 14, 20);
+    ctx.fillStyle = "#f3d593"; ctx.font = "700 10.5px InterVariable,sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(L().cvVilla, 0, 40);
+    ctx.restore();
+  }
+
+  function drawDodecaIcon(ctx, x, y, glow) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (glow) {
+      ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(244,213,118,0.45)"; ctx.fill();
+    }
+    ctx.fillStyle = "#8a5a2b"; ctx.strokeStyle = "#d4a46a"; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI * 2 / 5);
+      if (i === 0) ctx.moveTo(Math.cos(a) * 9, Math.sin(a) * 9); else ctx.lineTo(Math.cos(a) * 9, Math.sin(a) * 9);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = glow ? "#f4d576" : "#4a3418"; ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Напис-плашка на полотні: ширина за довжиною тексту (у різних мовах різна).
+  function banner(ctx, text, cx, y, color, font) {
+    ctx.save();
+    ctx.font = font || "700 12.5px InterVariable,sans-serif";
+    const w = Math.ceil(ctx.measureText(text).width) + 28, h = 30;
+    ctx.fillStyle = color; ctx.fillRect(cx - w / 2, y, w, h);
+    ctx.fillStyle = color.startsWith("rgba(214,170") ? "#1c1511" : "#fff"; ctx.textAlign = "center";
+    ctx.fillText(text, cx, y + 20);
+    ctx.restore();
+  }
+  const RED = "rgba(163,71,44,0.94)", GREEN = "rgba(47,107,71,0.94)", AMBER = "rgba(214,170,90,0.95)", GREY = "rgba(60,68,70,0.94)";
+
+  function makeFlock(bounds) {
+    const { x1, y1, x2, y2 } = bounds, w = x2 - x1, h = y2 - y1;
+    return [
+      { bx: x1 + w * 0.26, by: y1 + h * 0.26, group: 0, s: 0.92, ph: 0.2 },
+      { bx: x1 + w * 0.35, by: y1 + h * 0.33, group: 0, s: 0.88, ph: 1.4 },
+      { bx: x1 + w * 0.22, by: y1 + h * 0.38, group: 0, s: 0.90, ph: 2.5 },
+      { bx: x1 + w * 0.56, by: y1 + h * 0.28, group: 1, s: 0.94, ph: 0.9 },
+      { bx: x1 + w * 0.64, by: y1 + h * 0.38, group: 1, s: 0.86, ph: 3.1 },
+      { bx: x1 + w * 0.52, by: y1 + h * 0.46, group: 1, s: 0.90, ph: 4.0 },
+      { bx: x1 + w * 0.38, by: y1 + h * 0.72, group: 2, s: 1.0, ph: 0.5, highlight: true, role: "mother" },
+      { bx: x1 + w * 0.31, by: y1 + h * 0.78, group: 2, s: 0.62, ph: 1.1, highlight: true, isLamb: true, role: "lamb1" },
+      { bx: x1 + w * 0.27, by: y1 + h * 0.67, group: 2, s: 0.58, ph: 2.2, highlight: true, isLamb: true, role: "lamb2" }
+    ];
+  }
+
+  function computeSheepPos(s, t, day, bounds, prepStart, exitStart, exitEnd) {
+    const { x1, y1, x2, y2 } = bounds, midY = (y1 + y2) * 0.5;
+    const wobbleX = Math.sin(t * 1.1 + s.ph) * 6, wobbleY = Math.cos(t * 0.9 + s.ph) * 4;
+    if (day < prepStart) return { x: s.bx + wobbleX, y: s.by + wobbleY, right: Math.cos(t * 1.1 + s.ph) >= 0, visible: true };
+    if (day < exitStart) {
+      const p = Math.max(0, Math.min(1, (day - prepStart) / Math.max(1, exitStart - prepStart)));
+      const targetX = x2 - 42 - s.group * 38 + (s.isLamb ? -14 : 0);
+      const targetY = midY + (s.group - 1) * 26 + (s.role === "lamb2" ? 12 : 0);
+      return { x: s.bx + (targetX - s.bx) * p + wobbleX * (1 - p * 0.6), y: s.by + (targetY - s.by) * p + wobbleY * (1 - p * 0.6), right: true, visible: true };
+    }
+    const span = Math.max(0.5, exitEnd - exitStart);
+    const groupOffset = s.group * (span * 0.28) + (s.role === "lamb1" ? span * 0.05 : 0) + (s.role === "lamb2" ? span * 0.11 : 0);
+    const prog = (day - (exitStart + groupOffset)) / (span * 0.34);
+    const startX = x2 - 42 - s.group * 38 + (s.isLamb ? -14 : 0);
+    const startY = midY + (s.group - 1) * 26 + (s.role === "lamb2" ? 12 : 0);
+    if (prog <= 0) return { x: startX + wobbleX * 0.3, y: startY + wobbleY * 0.3, right: true, visible: true };
+    const curX = startX + Math.min(1.6, prog) * (135 + s.group * 35);
+    const curY = startY + (midY - startY) * Math.min(1, prog * 1.5);
+    return { x: curX, y: curY, right: true, visible: curX < bounds.canvasW + 25 };
+  }
+
+  // Крок 1
+  const c1 = $d("c1"), CTX1 = c1.getContext("2d"), ctx1d = $d("c1d").getContext("2d");
+  const b1 = { x1: 70, y1: 92, x2: 675, y2: 245, canvasW: 800 }, flock1 = makeFlock(b1);
+  let run1 = true, t1 = 0;
+  $d("btn1-toggle").addEventListener("click", (e) => {
+    run1 = !run1; e.target.textContent = run1 ? L().btnPause : L().btnResume;
+  });
+  function drawStep1(ctx1 = CTX1) {
+    drawMeadowBg(ctx1, 800, 270, t1, 18, false);
+    drawFence(ctx1, b1.x1, b1.y1, b1.x2, b1.y2, 0);
+    drawShepherd(ctx1, 240 + Math.sin(t1 * 0.35) * 140, 165 + Math.cos(t1 * 0.5) * 24, true);
+    flock1.forEach(s => {
+      let x = s.bx + Math.sin(t1 * 0.9 + s.ph) * 9, y = s.by + Math.cos(t1 * 0.7 + s.ph) * 5;
+      if (s.role === "lamb2") { x = flock1[6].bx + Math.sin(t1 * 0.9 + flock1[6].ph) * 9 - 28 - Math.sin(t1 * 1.4) * 12; y = flock1[6].by + 8; }
+      drawSheep(ctx1, x, y, s.s, true, s.highlight, s.isLamb);
+    });
+  }
+
+  // Крок 2: кожен запуск — інша весна з іншою похибкою палиці або ліку
+  const c2 = $d("c2"), ctx2 = c2.getContext("2d");
+  const b2 = { x1: 110, y1: 92, x2: 680, y2: 245, canvasW: 800 }, flock2 = makeFlock(b2);
+  let mode2 = "stick", day2 = 0, play2 = false, freeze2 = 0, e2 = null;
+  const s2Date = $d("s2-date"), s2Note = $d("s2-note"), btn2Play = $d("btn2-play");
+  const t2 = () => { const e = e2 || 0, exitEnd = AGREED + e; return { e, exitEnd, exitStart: exitEnd - 3, prepStart: exitEnd - 8, end: Math.max(59, exitEnd + 1) }; };
+
+  function refreshStep2Text() {
+    const loc = L(), T = t2();
+    s2Date.textContent = dayToStr(day2);
+    const done = e2 !== null && !play2 && day2 >= T.end;
+    btn2Play.textContent = play2 ? loc.btnPause : (done ? loc.btnRepeat : loc.btnRunSpring);
+    const date = dayToStr(T.exitEnd), n = nDays(Math.abs(T.e));
+    if (!play2 && day2 === 0) s2Note.textContent = mode2 === "stick" ? loc.s2IdleStick : loc.s2IdleCount;
+    else if (day2 >= T.exitEnd && !(T.e < 0 && Math.abs(day2 - AGREED) < 0.6)) s2Note.innerHTML = fill(T.e > 0 ? loc.s2DoneLate : T.e < 0 ? loc.s2DoneEarly : loc.s2DoneOk, { n, date });
+    else if (T.e < 0 && Math.abs(day2 - AGREED) < 0.6) s2Note.innerHTML = fill(loc.s2Empty24, { date });
+    else if (day2 >= AGREED) s2Note.innerHTML = fill(loc.s2Busy24, { date });
+    else if (day2 >= T.prepStart) s2Note.textContent = T.e > 0 ? loc.s2LatePrep : T.e < 0 ? loc.s2EarlyPrep : loc.s2OkPrep;
+    else if (mode2 === "stick") s2Note.textContent = loc.s2RunStick;
+    else s2Note.textContent = fill(T.e > 0 ? loc.s2RunCountLate : T.e < 0 ? loc.s2RunCountEarly : loc.s2RunCountZero, { n });
+  }
+  function setMode2(m) {
+    mode2 = m;
+    day2 = 0; play2 = false; freeze2 = 0; e2 = null; refreshStep2Text();
+  }
+  btn2Play.addEventListener("click", () => {
+    if (!play2 && (e2 === null || day2 >= t2().end)) { day2 = 0; freeze2 = 0; e2 = DRAW[mode2 === "stick" ? 0 : 1](); }
+    play2 = !play2; refreshStep2Text();
+  });
+
+  function drawStep2(dt, t) {
+    const T = t2();
+    if (play2) {
+      if (freeze2 > 0) freeze2 -= dt;
+      else {
+        const prev = day2;
+        day2 = Math.min(T.end, day2 + dt * 5.6 * rate());
+        if (prev < AGREED && day2 >= AGREED) { day2 = AGREED; freeze2 = 2.1; }
+        if (day2 >= T.end) play2 = false;
+      }
+      refreshStep2Text();
+    }
+    drawMeadowBg(ctx2, 800, 270, t, day2, false);
+    drawFence(ctx2, b2.x1, b2.y1, b2.x2, b2.y2, day2 >= T.prepStart ? Math.min(1, (day2 - T.prepStart) / 4) : 0);
+    const loc = L();
+    if (mode2 === "stick") {
+      const px = 55, py = 200, shadowLen = 58 - (day2 / 60) * 30;
+      ctx2.strokeStyle = "rgba(5,8,6,0.55)"; ctx2.lineWidth = 5;
+      ctx2.beginPath(); ctx2.moveTo(px, py); ctx2.lineTo(px + shadowLen, py - 12); ctx2.stroke();
+      ctx2.strokeStyle = "#d9b77a"; ctx2.lineWidth = 4;
+      ctx2.beginPath(); ctx2.moveTo(px, py); ctx2.lineTo(px, py - 46); ctx2.stroke();
+      ctx2.fillStyle = "#f3d593"; ctx2.font = "700 10.5px InterVariable,sans-serif";
+      ctx2.fillText(loc.cvStick1, 10, 224); ctx2.fillText(loc.cvStick2, 10, 238);
+    } else {
+      ctx2.fillStyle = "#151d20"; ctx2.strokeStyle = "#937548"; ctx2.lineWidth = 1.5;
+      ctx2.fillRect(10, 130, 94, 74); ctx2.strokeRect(10, 130, 94, 74);
+      ctx2.fillStyle = "#c9bda6"; ctx2.font = "700 10px InterVariable,sans-serif"; ctx2.fillText(loc.cvCountHead, 16, 148);
+      ctx2.fillStyle = "#ffb27a"; ctx2.font = "700 12.5px InterVariable,sans-serif"; ctx2.fillText(dayToStr(Math.max(0, day2 - T.e)), 16, 168);
+      const s = T.e === 0 ? "0" : (T.e > 0 ? "−" : "+") + nDays(Math.abs(T.e));
+      ctx2.fillStyle = "#c9bda6"; ctx2.font = "10.5px InterVariable,sans-serif"; ctx2.fillText(fill(loc.cvCountShift, { s }), 16, 188);
+    }
+    drawShepherd(ctx2, day2 < T.prepStart ? 210 : 590, 175, true);
+    flock2.forEach(s => { const p = computeSheepPos(s, t, day2, b2, T.prepStart, T.exitStart, T.exitEnd); if (p.visible) drawSheep(ctx2, p.x, p.y, s.s, p.right, s.highlight, s.isLamb); });
+    if (e2 !== null && Math.abs(day2 - AGREED) < 0.6) {
+      if (T.e > 0) banner(ctx2, loc.cv24Busy, 400, 16, RED);
+      else if (T.e < 0) banner(ctx2, loc.cv24Early, 400, 16, AMBER);
+      else banner(ctx2, loc.cv24Ok, 400, 16, GREEN);
+    }
+  }
+
+  // Крок 3: посильний; затримка під грушею щоразу інша
+  const c3 = $d("c3"), ctx3 = c3.getContext("2d");
+  const b3 = { x1: 420, y1: 96, x2: 730, y2: 252, canvasW: 800 }, flock3 = makeFlock(b3);
+  let mode3 = "clean", day3 = 0, play3 = false, freeze3 = 0, d3 = 3;
+  const s3Date = $d("s3-date"), s3Note = $d("s3-note");
+  const arrive3 = () => mode3 === "clean" ? 47 : 47 + d3;
+
+  function refreshStep3Text() {
+    const loc = L();
+    s3Date.textContent = dayToStr(day3);
+    const depart = 46, arrive = arrive3(), exitEnd = arrive + 7, n = nDays(d3);
+    if (!play3 && day3 === 0) s3Note.textContent = loc.s3Idle;
+    else if (day3 < depart) s3Note.textContent = loc.s3Wait;
+    else if (day3 < arrive) s3Note.textContent = mode3 === "clean" ? loc.s3WalkClean : fill(loc.s3WalkDelay, { n });
+    else if (day3 < AGREED) s3Note.textContent = loc.s3Prep;
+    else if (mode3 === "clean") s3Note.innerHTML = loc.s3CleanOk;
+    else if (day3 < exitEnd + 0.5) s3Note.innerHTML = fill(loc.s3Delay24, { n });
+    else s3Note.innerHTML = fill(loc.s3DelayEnd, { n, date: dayToStr(exitEnd) });
+  }
+  function start3(m) { mode3 = m; if (m === "delay") d3 = rnd(2, 6); day3 = 38; play3 = true; freeze3 = 0; refreshStep3Text(); }
+  $d("btn3-clean").addEventListener("click", () => start3("clean"));
+  $d("btn3-delay").addEventListener("click", () => start3("delay"));
+
+  function drawStep3(dt, t) {
+    const arrive = arrive3(), endDay = mode3 === "clean" ? 55 : arrive + 8.5;
+    if (play3) {
+      if (freeze3 > 0) freeze3 -= dt;
+      else {
+        const prev = day3;
+        day3 = Math.min(endDay, day3 + dt * 3.2 * rate());
+        if (prev < AGREED && day3 >= AGREED) { day3 = AGREED; freeze3 = 2.0; }
+        if (day3 >= endDay) play3 = false;
+      }
+      refreshStep3Text();
+    }
+    const loc = L();
+    drawMeadowBg(ctx3, 800, 280, t, day3, true);
+    ctx3.strokeStyle = "#8a6a3e"; ctx3.lineWidth = 22; ctx3.lineCap = "round";
+    ctx3.beginPath(); ctx3.moveTo(95, 190); ctx3.quadraticCurveTo(250, 165, 415, 185); ctx3.stroke();
+    ctx3.strokeStyle = "#b8925a"; ctx3.lineWidth = 16; ctx3.stroke();
+
+    drawVilla(ctx3, 62, 168);
+    const depart = 46;
+    const ownerWave = day3 >= 45.2 && day3 <= 47.2;
+    const ownerWorried = mode3 === "delay" && day3 >= 48 && day3 < arrive + 5;
+    drawLandowner(ctx3, 105, 182, ownerWave, ownerWorried);
+
+    drawPearTree(ctx3, 250, 152);
+    if (mode3 === "delay" && day3 >= 46.3) banner(ctx3, fill(loc.cvWine, { n: nDays(d3) }), 252, 98, "rgba(122,45,28,0.92)", "700 10.5px InterVariable,sans-serif");
+
+    let sonX = 122, sonY = 190;
+    if (day3 >= depart) {
+      if (mode3 === "clean") {
+        const p = Math.min(1, (day3 - depart) / (arrive - depart));
+        sonX = 122 + p * 285; sonY = 186 - Math.sin(p * Math.PI) * 10;
+      } else {
+        if (day3 < 46.5) { sonX = 122 + ((day3 - depart) / 0.5) * 126; sonY = 184; }
+        else if (day3 < arrive - 0.5) { sonX = 248; sonY = 168; }
+        else { sonX = 248 + Math.min(1, (day3 - (arrive - 0.5)) / 0.5) * 159; sonY = 184; }
+      }
+    }
+    ctx3.save();
+    ctx3.translate(sonX, sonY);
+    ctx3.fillStyle = "#5b86ad"; ctx3.fillRect(-5, -4, 10, 15);
+    ctx3.fillStyle = "#e8c49a"; ctx3.beginPath(); ctx3.arc(0, -8, 4.5, 0, Math.PI * 2); ctx3.fill();
+    ctx3.fillStyle = "#f3d593"; ctx3.font = "700 10px InterVariable,sans-serif"; ctx3.textAlign = "center";
+    ctx3.fillText(loc.cvSon, 0, 22);
+    ctx3.restore();
+
+    const prepStart = arrive, exitStart = arrive + 4, exitEnd = arrive + 7;
+    drawFence(ctx3, b3.x1, b3.y1, b3.x2, b3.y2, day3 >= prepStart ? Math.min(1, (day3 - prepStart) / 3) : 0);
+    drawShepherd(ctx3, day3 < prepStart ? 470 : 685, 178, true);
+    flock3.forEach(s => { const p = computeSheepPos(s, t, day3, b3, prepStart, exitStart, exitEnd); if (p.visible) drawSheep(ctx3, p.x, p.y, s.s, p.right, s.highlight, s.isLamb); });
+
+    if (Math.abs(day3 - AGREED) < 0.4) {
+      const ok = mode3 === "clean";
+      banner(ctx3, ok ? loc.cv24Ok : loc.cv24Road, 400, 14, ok ? GREEN : RED);
+    }
+  }
+
+  // Крок 4: бронза; можна побачити й похмурий полудень
+  const c4 = $d("c4"), ctx4 = c4.getContext("2d");
+  const b4 = { x1: 245, y1: 108, x2: 520, y2: 278, canvasW: 580 }, flock4 = makeFlock(b4);
+  let day4 = 5, play4 = false, keyIdx4 = 0, pause4 = 0, cloudy4 = false, cloudDay4 = -1;
+  const FACE_DAYS = [[4, 5, 6], [14, 15, 16], [28, 29, 30], [31, 32], [37, 38, 39], [44, 45, 46], [51, 52, 53], [54, 55, 56]];
+  const isCloudNow = () => cloudy4 && Math.round(day4) === cloudDay4;
+  const ddmm = (d) => { const m = d < 31 ? 3 : 4, n = d < 31 ? d + 1 : d - 30; return String(n).padStart(2, "0") + "." + String(m).padStart(2, "0"); };
+  const s4SvgA = $d("s4-svg-a"), s4SvgB = $d("s4-svg-b"), s4Caption = $d("s4-cap"), s4PillsWrap = $d("s4-pills"), btn4Play = $d("btn4-play"), btn4Cloud = $d("btn4-cloud");
+
+  BRONZE_KEYS.forEach((k, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sbtn"; b.textContent = k.short;
+    b.addEventListener("click", () => { play4 = false; btn4Play.textContent = L().btnWatchSpring; selectKey4(idx); });
+    s4PillsWrap.appendChild(b);
+  });
+
+  const svgAs = (svg, p) => svg.replace(/(id="|url\(#)g/g, "$1" + p);
+  function updateSpotCard(idx) {
+    const k = BRONZE_KEYS[idx], locKey = L().keys[idx], loc = L(), cloudNow = isCloudNow();
+    const svg = cloudNow ? CLOUD_SVG : k.svg;
+    s4SvgA.innerHTML = svgAs(svg, "a"); s4SvgB.innerHTML = svgAs(svg, "b");
+    s4SvgA.classList.toggle("cloudy", cloudNow); s4SvgB.classList.toggle("cloudy", cloudNow);
+    const days = FACE_DAYS[idx], wrap = $d("s4-days");
+    wrap.hidden = !cloudy4;
+    wrap.setAttribute("aria-label", loc.daysAria);
+    if (cloudy4) {
+      wrap.innerHTML = days.map((d, i) => {
+        const cl = d === cloudDay4, on = d === Math.round(day4);
+        return `<button type="button" data-d="${d}" class="${cl ? "cloud" : ""}${on ? " on" : ""}" aria-pressed="${on}"><span class="spot-svg-wrap">${svgAs(cl ? CLOUD_SVG : k.svg, "s" + i + "_")}</span><b>${cl ? "☁" : "☀"} ${ddmm(d)}</b></button>`;
+      }).join("");
+      wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        play4 = false; btn4Play.textContent = loc.btnWatchSpring;
+        day4 = +b.dataset.d; updateSpotCard(keyIdx4);
+      }));
+      s4Caption.innerHTML = "<span>" + (cloudNow
+        ? fill(loc.cloudDay, { date: dayToStr(cloudDay4), from: dayToStr(days[0]), to: dayToStr(days[days.length - 1]) })
+        : fill(loc.clearDay, { date: dayToStr(day4) })) + "</span>";
+    } else {
+      s4Caption.innerHTML = `<span><strong>${dayToStr(k.day)}</strong> · ${locKey.phase}</span>`;
+    }
+    Array.from(s4PillsWrap.children).forEach((el, i) => el.classList.toggle("active", i === idx));
+    btn4Cloud.textContent = cloudy4 ? loc.btnClear : loc.btnCloud;
+    btn4Cloud.setAttribute("aria-pressed", String(cloudy4));
+  }
+  function selectKey4(idx) {
+    keyIdx4 = Math.max(0, Math.min(BRONZE_KEYS.length - 1, idx)); cloudy4 = false;
+    day4 = BRONZE_KEYS[keyIdx4].day; updateSpotCard(keyIdx4);
+  }
+  btn4Play.addEventListener("click", () => {
+    if (cloudy4) { cloudy4 = false; day4 = BRONZE_KEYS[keyIdx4].day; updateSpotCard(keyIdx4); }
+    if (day4 >= 54) { day4 = 0; keyIdx4 = 0; updateSpotCard(0); }
+    play4 = !play4; pause4 = 0;
+    btn4Play.textContent = play4 ? L().btnPause : L().btnWatchSpring;
+  });
+  btn4Cloud.addEventListener("click", () => {
+    play4 = false; btn4Play.textContent = L().btnWatchSpring;
+    cloudy4 = !cloudy4;
+    day4 = BRONZE_KEYS[keyIdx4].day; cloudDay4 = cloudy4 ? day4 : -1;
+    updateSpotCard(keyIdx4);
+  });
+
+  function drawStep4(dt, t) {
+    if (play4) {
+      if (pause4 > 0) pause4 -= dt;
+      else {
+        const prev = day4;
+        day4 = Math.min(54, day4 + dt * 4.8 * rate());
+        for (let i = 0; i < BRONZE_KEYS.length; i++) {
+          if (prev < BRONZE_KEYS[i].day && day4 >= BRONZE_KEYS[i].day) {
+            day4 = BRONZE_KEYS[i].day; keyIdx4 = i; updateSpotCard(i);
+            pause4 = (i === 6 || i === 7) ? 2.4 : 1.7;
+            break;
+          }
+        }
+        if (day4 >= 54 && pause4 <= 0) { play4 = false; btn4Play.textContent = L().btnRepeatSpring; }
+      }
+    }
+    const loc = L();
+    const cloudNow = isCloudNow();
+    // похмурий полудень: знака ще не видно, тож лука й отара лишаються такими, як після попереднього знака
+    const dEff = cloudNow ? (keyIdx4 > 0 ? BRONZE_KEYS[keyIdx4 - 1].day : day4 - 0.1) : day4;
+    const sky = drawMeadowBg(ctx4, 580, 310, t, day4, true, cloudNow);
+
+    ctx4.strokeStyle = "#8a6a3e"; ctx4.lineWidth = 16;
+    ctx4.beginPath(); ctx4.moveTo(85, 205); ctx4.quadraticCurveTo(165, 190, 240, 205); ctx4.stroke();
+    ctx4.fillStyle = "rgba(243,213,147,0.88)"; ctx4.font = "700 9.5px InterVariable,sans-serif"; ctx4.textAlign = "center";
+    ctx4.fillText(loc.cvEmptyRoad, 164, 224); ctx4.textAlign = "left";
+
+    drawVilla(ctx4, 52, 178);
+    drawLandowner(ctx4, 88, 186, false, false);
+    const pulse = !cloudNow && (pause4 > 0 || !play4);
+    const dod1X = 110, dod1Y = 194;
+    const shX = dEff < 37 ? 286 : (dEff < 51 ? 455 : 495);
+    const dod2X = shX - 18, dod2Y = 204;
+
+    if (pulse) {
+      ctx4.save();
+      ctx4.strokeStyle = "rgba(249,220,126,0.6)";
+      ctx4.lineWidth = 2.2; ctx4.setLineDash([4, 4]);
+      ctx4.beginPath();
+      ctx4.moveTo(sky.sunX, sky.sunY); ctx4.lineTo(dod1X, dod1Y);
+      ctx4.moveTo(sky.sunX, sky.sunY); ctx4.lineTo(dod2X, dod2Y);
+      ctx4.stroke();
+      ctx4.restore();
+    }
+
+    drawDodecaIcon(ctx4, dod1X, dod1Y, pulse);
+    drawFence(ctx4, b4.x1, b4.y1, b4.x2, b4.y2, dEff >= 37 ? Math.min(1, (dEff - 37) / 10) : 0);
+    drawShepherd(ctx4, shX, 192, true);
+    drawDodecaIcon(ctx4, dod2X, dod2Y, pulse);
+
+    flock4.forEach(s => { const p = computeSheepPos(s, t, dEff, b4, 37, 51, 54); if (p.visible) drawSheep(ctx4, p.x, p.y, s.s, p.right, s.highlight, s.isLamb); });
+
+    ctx4.fillStyle = "rgba(11,18,22,0.88)"; ctx4.fillRect(14, 12, 134, 28);
+    ctx4.fillStyle = "#f3d593"; ctx4.font = "700 13px InterVariable,sans-serif"; ctx4.fillText(dayToStr(day4), 24, 31);
+
+    if (cloudNow) banner(ctx4, loc.cvCloud, 362, 12, GREY, "700 12px InterVariable,sans-serif");
+    else if (day4 >= 53.8 && day4 < 54.5) banner(ctx4, loc.cv24Free, 362, 12, GREEN, "700 12px InterVariable,sans-serif");
+  }
+
+  // Крок 5: весна за весною
+  const TRACKS = [0, 1, 2, 3].map(i => ({ id: "t5-" + i, badge: "t5-b" + i }));
+  const t5Ctx = TRACKS.map(tr => $d(tr.id).getContext("2d"));
+  const t5Badges = TRACKS.map(tr => $d(tr.badge));
+  const s5Date = $d("s5-date"), s5Freeze = $d("s5-freeze"), btn5Play = $d("btn5-play");
+  let day5 = 0, play5 = false, freeze5 = 0, cur5 = null, recorded5 = false;
+  const years = [];
+
+  function timing(i, e) {
+    if (i === 3) return { e: 0, prep: 37, exStart: 51, exEnd: 54 };      // за знаками бронзи
+    const exEnd = AGREED + e;
+    return { e, prep: exEnd - (i === 2 ? 7 : 8), exStart: exEnd - 3, exEnd };
+  }
+  function newYear() {
+    const es = DRAW.map(f => f());
+    cur5 = { es, tr: es.map((e, i) => timing(i, e)) };
+    cur5.end = Math.max(59, ...cur5.tr.map(x => x.exEnd + 1));
+    recorded5 = false;
+  }
+  const onTime = (e) => Math.abs(e) <= 1;
+  function record() {
+    if (!cur5 || recorded5) return;
+    years.push(cur5.es.slice()); recorded5 = true;
+  }
+  function freezeText() {
+    const k = cur5.es.filter(onTime).length;
+    return fill(L().s5Freeze, { y: years.length + (recorded5 ? 0 : 1), k });
+  }
+  function refreshStep5Buttons() {
+    const loc = L();
+    btn5Play.textContent = play5 ? loc.btnPause : (cur5 ? loc.btnRepeatAll : loc.btnRunAll);
+    if (cur5 && !play5 && day5 > 0 && day5 < cur5.end) btn5Play.textContent = loc.btnResume;
+  }
+  btn5Play.addEventListener("click", () => {
+    if (!play5 && (!cur5 || day5 >= cur5.end)) { newYear(); day5 = 0; freeze5 = 0; s5Freeze.classList.remove("show"); }
+    play5 = !play5; refreshStep5Buttons();
+  });
+  let tenTimer = 0;
+  function tenLabel() { const b = $d("btn5-ten"); b.textContent = years.length ? L().btnTen : L().btnTenAnim; }
+  $d("btn5-ten").addEventListener("click", () => {
+    if (tenTimer) return;
+    play5 = false; let i = 0;
+    const b = $d("btn5-ten"); b.disabled = true;
+    const step = () => {
+      newYear(); record(); day5 = cur5.end; freeze5 = 0; renderSpread();
+      if (++i < 10) { tenTimer = setTimeout(step, 230); return; }
+      tenTimer = 0; b.disabled = false;
+      s5Freeze.innerHTML = fill(L().s5Freeze, { y: years.length, k: cur5.es.filter(onTime).length });
+      s5Freeze.classList.add("show");
+      refreshStep5Buttons(); tenLabel();
+    };
+    step();
+  });
+  $d("btn5-clear").addEventListener("click", () => {
+    years.length = 0; play5 = false; day5 = 0; cur5 = null; recorded5 = false;
+    s5Freeze.classList.remove("show"); refreshStep5Buttons(); renderSpread(); tenLabel();
+  });
+
+  function badgeText(i) {
+    const loc = L(), x = cur5.tr[i], date = dayToStr(x.exEnd), n = nDays(Math.abs(x.e));
+    return loc.t5FreePrefix + fill(x.e === 0 ? loc.t5OnTime : x.e > 0 ? loc.t5Late : loc.t5Early, { date, n });
+  }
+
+  function drawStep5(dt, t) {
+    const loc = L();
+    if (play5 && cur5) {
+      if (freeze5 > 0) {
+        freeze5 -= dt;
+      } else {
+        const prev = day5;
+        day5 = Math.min(cur5.end, day5 + dt * 4.8 * rate());
+        if (prev < AGREED && day5 >= AGREED) {
+          day5 = AGREED; freeze5 = 2.6;
+          s5Freeze.innerHTML = freezeText();
+          s5Freeze.classList.add("show");
+        }
+        if (day5 >= cur5.end) { play5 = false; record(); refreshStep5Buttons(); renderSpread(); tenLabel(); }
+      }
+    }
+    s5Date.textContent = dayToStr(day5);
+
+    TRACKS.forEach((tr, i) => {
+      const ctx = t5Ctx[i], w = 760, h = 68;
+      const x = cur5 ? cur5.tr[i] : timing(i, 0);
+      const okNow = cur5 && onTime(x.e) && day5 >= x.exEnd;
+      ctx.fillStyle = okNow ? "#4f6a35" : "#3d4a28";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#2b2419";
+      ctx.fillRect(625, 0, 135, h);
+      ctx.strokeStyle = "#b8925a"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(625, 0); ctx.lineTo(625, 16);
+      ctx.moveTo(625, 52); ctx.lineTo(625, h);
+      ctx.stroke();
+
+      const frac = Math.min(1, day5 / DMAX);
+      ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(0, 0, w, 6);
+      ctx.fillStyle = i === 3 ? "#dea447" : (cur5 && onTime(x.e) ? "#7fb38a" : "#d0643f"); ctx.fillRect(0, 0, w * frac, 6);
+      const markX = (AGREED / DMAX) * w;
+      ctx.fillStyle = "#f3d593"; ctx.fillRect(markX - 1, 0, 2, 12);
+
+      for (let sIdx = 0; sIdx < 5; sIdx++) {
+        let px;
+        const baseX = 75 + sIdx * 95;
+        if (day5 < x.prep) {
+          px = baseX + Math.sin(t * 1.3 + sIdx + i) * 5;
+        } else if (day5 < x.exStart) {
+          const p = (day5 - x.prep) / Math.max(1, x.exStart - x.prep);
+          px = baseX + ((430 + sIdx * 36) - baseX) * p;
+        } else {
+          const span = Math.max(0.5, x.exEnd - x.exStart);
+          const off = (4 - sIdx) * (span * 0.16);
+          const p = Math.max(0, (day5 - (x.exStart + off)) / (span * 0.36));
+          px = (430 + sIdx * 36) + Math.min(1.6, p) * 230;
+        }
+        if (px < 750) drawSheep(ctx, px, 38 + (sIdx % 2 ? -6 : 6), sIdx === 0 ? 0.65 : 0.82, true, sIdx === 0, sIdx === 0);
+      }
+
+      const b = t5Badges[i];
+      if (!cur5 || (day5 === 0 && !play5)) {
+        b.className = "status-note"; b.textContent = loc.t5Wait;
+      } else if (day5 >= x.exEnd) {
+        b.className = onTime(x.e) ? "badge-ok" : x.e > 0 ? "badge-late" : "badge-warn";
+        b.textContent = badgeText(i);
+      } else if (day5 >= AGREED) {
+        b.className = "badge-late"; b.textContent = loc.t5Still24;
+      } else if (day5 < x.prep) {
+        b.className = "status-note"; b.textContent = loc.t5Graze;
+      } else if (day5 < x.exStart) {
+        b.className = "status-note"; b.textContent = loc.t5Prep;
+      } else {
+        b.className = "status-note"; b.textContent = loc.t5Exiting;
+      }
+    });
+  }
+
+  // Розкид: кожна весна — крапка; смуга — «у межах доби»
+  const AX_MIN = -7, AX_MAX = 10, SLOTS = AX_MAX - AX_MIN + 1, CAP = 6;
+  const slotX = (v) => ((v - AX_MIN + 0.5) / SLOTS * 100).toFixed(3) + "%";
+  function renderSpread() {
+    const loc = L(), N = years.length;
+    $d("s5-years").textContent = fill(loc.yearsCount, { N });
+    $d("ui-spread-empty").hidden = N > 0;
+    $d("s5-lesson").hidden = N < 5;
+    $d("spread-rows").innerHTML = [0, 1, 2, 3].map(i => {
+      const counts = {}, dots = [];
+      years.forEach((ys, yi) => {
+        const v = Math.max(AX_MIN, Math.min(AX_MAX, ys[i])), k = counts[v] = (counts[v] || 0) + 1;
+        if (k <= CAP) dots.push(`<i class="dot m${i}${yi === N - 1 ? " last" : ""}" style="left:${slotX(v)};bottom:${3 + (k - 1) * 8}px"></i>`);
+      });
+      Object.keys(counts).forEach(v => { if (counts[v] > CAP) dots.push(`<b class="more" style="left:${slotX(+v)}">×${counts[v]}</b>`); });
+      const k = years.filter(ys => onTime(ys[i])).length;
+      return `<div class="srow"><div class="srow-top"><span>${loc.t5Titles[i]}</span><span class="sstat">${N ? fill(loc.rowStat, { k, N }) : ""}</span></div>` +
+        `<div class="strack"><i class="band" style="left:${slotX(-1.5)};width:${(3 / SLOTS * 100).toFixed(3)}%"></i><i class="zero" style="left:${slotX(0)}"></i>${dots.join("")}</div></div>`;
+    }).join("");
+    $d("ax-day").style.left = slotX(0);
+  }
+
+  function keyTable() {
+    const loc = L();
+    return BRONZE_KEYS.map((k, i) => `<div class="krow"><div class="spot-svg-wrap">${svgAs(k.svg, "d" + i + "_")}</div><div><span class="kd">${dayToStr(k.day)}</span><span class="kp">${loc.keys[i].phase}</span><p>${loc.keys[i].caption}</p></div></div>`).join("");
+  }
+  function applyLang(l) {
+    if (!I18N[l]) return;
+    curLang = l;
+    const loc = L();
+    const setTxt = (id, v) => { const el = $d(id); if (el) el.textContent = v; };
+    const setHtml = (id, v) => { const el = $d(id); if (el) el.innerHTML = v; };
+    setTxt("hallTitle", loc.deepTitle);
+    $d("back").setAttribute("aria-label", loc.backAria);
+    $d("full").title = loc.fullTitle; $d("full").setAttribute("aria-label", loc.fullTitle);
+    // «Глибше»
+    setTxt("deepTitle", loc.dTitle);
+    setTxt("deepBack", loc.dBack); setTxt("deepBack2", loc.dBack);
+    setTxt("ui-kicker", loc.kicker);
+    setTxt("ui-h1", loc.dh1);
+    setTxt("ui-lead", loc.dLead);
+    setTxt("ui-hero-cap", loc.heroCap);
+    setTxt("ui-s1-h2", loc.s1H2);
+    setTxt("ui-s1-desc", loc.s1Desc);
+    setTxt("ui-s1-rule", loc.s1Rule);
+    setTxt("ui-s1-note", loc.s1Note);
+    setTxt("btn1-toggle", run1 ? loc.btnPause : loc.btnResume);
+    setTxt("ui-dk-h", loc.dKeysH);
+    setTxt("ui-dk-lead", loc.dKeysLead);
+    setHtml("d-keytab", keyTable());
+    setHtml("ui-s4-callout", loc.s4Callout);
+    setHtml("ui-cloud-full", loc.cloudCaption);
+    setTxt("ui-dm-h", loc.dModelH);
+    setTxt("ui-model2", loc.modelNote);
+    setHtml("ui-foot-main", loc.footMain);
+    setTxt("ui-foot-sub", loc.footSub);
+    // слайди
+    refreshStep2Text();
+    setTxt("btn3-clean", loc.btnSendSon);
+    setTxt("btn3-delay", loc.btnDelaySon);
+    refreshStep3Text();
+    setTxt("btn4-play", play4 ? loc.btnPause : (day4 >= 54 ? loc.btnRepeatSpring : loc.btnWatchSpring));
+    setTxt("ui-villa", loc.lblVilla); setTxt("ui-flock", loc.lblFlock);
+    updateSpotCard(keyIdx4);
+    for (let i = 0; i < 4; i++) setTxt("ui-t5-" + i, loc.t5Titles[i]);
+    if (s5Freeze.classList.contains("show") && cur5) s5Freeze.innerHTML = fill(loc.s5Freeze, { y: years.length + (recorded5 ? 0 : 1), k: cur5.es.filter(onTime).length });
+    setTxt("ui-spread-h", loc.spreadH);
+    setTxt("ui-spread-empty", loc.spreadEmpty);
+    setTxt("ui-ax-early", loc.axisEarly); setTxt("ax-day", loc.axisDay); setTxt("ui-ax-late", loc.axisLate);
+    setTxt("s5-lesson", loc.lesson);
+    setTxt("ui-model", loc.modelNote);
+    setTxt("btn5-clear", loc.btnClearYears);
+    tenLabel();
+    refreshStep5Buttons();
+    renderSpread();
+    syncSlowBtns();
+    renderSlide();
+  }
+
+  // ---------- слайди ----------
+  const STAGE = ["sl0", "sl1", "sl1", "sl3", "sl4", "sl5", "sl6"], N = STAGE.length;
+  let page = 0, deepOpen = false;
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  $d("progress").innerHTML = "<i></i>".repeat(N);
+  function renderSlide() {
+    const loc = L(), sl = loc.sl[page];
+    $d("motionControl").hidden = page === N - 1;
+    document.title = deepOpen ? loc.dTitle + " · SAGA" : loc.pageTitle;
+    STAGE.forEach((id, i) => { if (STAGE.indexOf(id) === i) $d(id).hidden = id !== STAGE[page]; });
+    $d("heading").textContent = sl.h;
+    $d("copy").innerHTML = sl.p.map((t, i) => `<p${i === 0 && page === 0 ? ' class="lead1"' : ""}>${esc(t)}</p>`).join("");
+    let ex = "";
+    if (page === 4) ex = `<button type="button" class="linkbtn" id="toKeys">${esc(loc.s5link)}</button>`;
+    if (page === N - 1) ex = `<div class="doors"><p class="doorhead">${esc(loc.doorsHead)}</p>` +
+            `<button type="button" class="door" id="doorRestart"><b>${esc(loc.nexts[N - 1])}</b></button>` +
+            `<button type="button" class="door" id="doorDeep"><b>${esc(loc.doorDeep)}</b><small>${esc(loc.doorDeepSmall)}</small></button>` +
+      `<a class="door deeper" id="navNext" href="place.html" target="_blank" rel="noopener"><b>${esc(loc.navNext)}</b></a></div>`;
+    $d("extra").innerHTML = ex;
+    if ($d("toKeys")) $d("toKeys").onclick = () => openDeep("d-keys");
+    if ($d("doorDeep")) $d("doorDeep").onclick = () => openDeep();
+    if ($d("doorRestart")) $d("doorRestart").onclick = () => show(0);
+    $d("scene").classList.toggle("headfirst", page === N - 1);
+    Array.from($d("progress").children).forEach((el, i) => el.classList.toggle("on", i <= page));
+    $d("num").textContent = String(page + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+    $d("back").disabled = page === 0;
+    $d("next").textContent = loc.nexts[page];
+    $d("next").hidden = page === N - 1;
+  }
+  function show(n) {
+    const prev = page;
+    page = Math.max(0, Math.min(N - 1, n));
+    if (page === 1 && (prev !== 1 || mode2 !== "stick")) setMode2("stick");
+    if (page === 2 && (prev !== 2 || mode2 !== "count")) setMode2("count");
+    if (page === 6) tenLabel();
+    renderSlide(); once();
+    if (prev !== page) try { window.scrollTo(0, 0); $d("app").scrollTop = 0; } catch (e) {}
+  }
+  $d("next").addEventListener("click", () => show(page + 1));
+  $d("back").addEventListener("click", () => show(page - 1));
+  document.addEventListener("keydown", (e) => {
+    if (deepOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+    const tg = e.target && e.target.tagName;
+    if (tg === "INPUT" || tg === "TEXTAREA") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); if (page < N - 1) show(page + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(page - 1); }
+  });
+  function openDeep(anchor) {
+    deepOpen = true;
+    document.documentElement.classList.add("deep"); $d("deep").hidden = false;
+    renderSlide(); once();
+    try { history.replaceState(null, "", "#glybshe"); } catch (e) {}
+    const el = anchor && $d(anchor);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  function closeDeep() {
+    deepOpen = false;
+    document.documentElement.classList.remove("deep"); $d("deep").hidden = true;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    renderSlide(); once(); window.scrollTo(0, 0);
+  }
+  $d("deepBack").addEventListener("click", closeDeep);
+  $d("deepBack2").addEventListener("click", closeDeep);
+  // на весь екран, де браузер уміє
+  (function () {
+    const d = document, el = d.documentElement, b = $d("full");
+    const can = d.fullscreenEnabled || d.webkitFullscreenEnabled;
+    if (!can) return;
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (r && r.catch) r.catch(() => {}); }
+    });
+  })();
+  window.show = show;
+
+  // Цикл анімації працює лише тоді, коли весна відкрита
+  let active = false, last = 0, raf = 0;
+  // після «десяти весен» чи зміни мови стрічки треба перемалювати один раз, навіть поза екраном
+  const once = () => { const n = performance.now() / 1000; drawStep2(0, n); drawStep3(0, n); drawStep4(0, n); drawStep5(0, n); drawStep1(); drawStep1(ctx1d); drawHeroMedallion(n); };
+  function loop(now) {
+    if (!active) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (run1) t1 += dt * rate();
+    const tGlobal = now / 1000;
+    // малюємо лише відкритий слайд, щоб телефон не перевантажувався
+    if (deepOpen) { drawHeroMedallion(tGlobal); drawStep1(ctx1d); }
+    else {
+      const st = STAGE[page];
+      if (st === "sl0") drawStep1();
+      if (st === "sl1") drawStep2(dt, tGlobal);
+      if (st === "sl3") drawStep3(dt, tGlobal);
+      if (st === "sl4") drawStep4(dt, tGlobal);
+      if (st === "sl5") drawStep5(dt, tGlobal);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function setActive(on) {
+    active = on; cancelAnimationFrame(raf);
+    if (on) { once(); last = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+
+  applyLang(curLang);
+  if (location.hash === "#glybshe") openDeep();
+  window.sagaSpring = { lang: applyLang, active: setActive, title: () => deepOpen ? L().dTitle + " · SAGA" : L().pageTitle };
+})();
+</script><script>(function(){var NEXT={"uk": "Далі: Людина і місце →", "en": "Next: Humans and place →", "de": "Weiter: Mensch und Ort →", "fr": "Suite : L’humain et le lieu →", "it": "Avanti: L’uomo e il luogo →"};
+function setL(l){lang=l;try{localStorage.setItem('saga-lang',l);}catch(e){}document.documentElement.lang=l;window.sagaSpring.lang(l);document.title=window.sagaSpring.title();
+var nn=document.getElementById('navNext');if(nn)nn.firstChild.textContent=NEXT[l];
+document.querySelectorAll('[data-lang]').forEach(function(b){var a=b.dataset.lang===l;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setL(b.dataset.lang);});});
+setL(lang);window.sagaSpring.active(true);})();</script></body></html>

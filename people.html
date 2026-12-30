@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1216"><title>Додекаедр і люди · SAGA</title><meta name="description" content="Додекаедр і люди: історичний контекст домовленостей і сезонної спільнодії."><meta property="og:description" content="Додекаедр і люди: історичний контекст домовленостей і сезонної спільнодії."><meta property="og:type" content="website"><meta property="og:title" content="Додекаедр і люди · SAGA"><link rel="alternate" hreflang="uk" href="https://serzh-koster.github.io/saga-museum/people.html?lang=uk"><link rel="alternate" hreflang="en" href="https://serzh-koster.github.io/saga-museum/people.html?lang=en"><link rel="alternate" hreflang="de" href="https://serzh-koster.github.io/saga-museum/people.html?lang=de"><link rel="alternate" hreflang="fr" href="https://serzh-koster.github.io/saga-museum/people.html?lang=fr"><link rel="alternate" hreflang="it" href="https://serzh-koster.github.io/saga-museum/people.html?lang=it"><link rel="alternate" hreflang="x-default" href="https://serzh-koster.github.io/saga-museum/people.html?lang=uk"><script src="museum-seo.js"></script><style>:root{color-scheme:dark;--bg:#10181c;--bg2:#0b1216;--ink:#f8eedb;--soft:#e7dcc6;--muted:#c9bda6;--gold:#edc888;--amber:#f7c878;--line:#937548;--edge:#c2a477;--frame:#5e4a2f;--btn:#10181c88;--grad:linear-gradient(115deg,#f5d188,#dea447);--panel:linear-gradient(115deg,#192326,#0c1216)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 InterVariable,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #ffd782;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+a{color:var(--gold)}
+#app{width:100%;max-width:640px;min-width:0;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+/* шапка — як у «Луці» */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+.brand{grid-column:1;grid-row:1;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+#hallTitle{grid-column:2;grid-row:1;text-align:center;font-weight:600;font-size:17px;color:#fff2da;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:contents}
+.langs{grid-column:1/-1;grid-row:2;display:flex;gap:2px;justify-content:center}
+.langs button{color:var(--soft);background:transparent;border-radius:6px;padding:4px 10px;min-height:34px;font-size:14px;font-weight:500;letter-spacing:.03em}
+.langs button.active{background:#f3d593;color:#1c1511;font-weight:600}
+.iconbtn{grid-row:1;min-width:38px;min-height:38px;border-radius:8px;background:transparent;color:var(--soft);font-size:17px;line-height:1;border:1px solid transparent}
+#voice{grid-column:3}#full{grid-column:4}
+.iconbtn[aria-pressed=true]{background:var(--grad);color:#1c1511}
+.meta{display:flex;align-items:center;gap:12px;padding:12px 16px 2px}
+.steps{display:flex;gap:4px;flex:1}.steps i{height:3px;flex:1;background:#2e3a3e;border-radius:3px}.steps i.on{background:#dea447}
+#num{font-size:12px;letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* картка */
+.scene{padding:10px 16px 18px;flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage,.text{display:contents}
+#heading{order:-1}
+.scene h1{font:600 clamp(23px,6vw,30px)/1.15 InterVariable,sans-serif;margin:4px 0 0;color:#fff2da;letter-spacing:-.01em;overflow-wrap:anywhere}
+.copy{color:var(--soft);min-width:0}.copy p{margin:0 0 8px}.copy p:last-child{margin:0}
+.copy.fade{animation:fadein .6s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.skywrap{display:flex;flex-direction:column;gap:5px;min-width:0;width:min(100%,calc(74dvh*4/3));align-self:center}
+.sky{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b1216;border:1px solid var(--frame);box-shadow:0 14px 40px #0009;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sky.drag{touch-action:none}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#qmark{position:absolute;inset:0;display:grid;place-items:center;font:700 min(42vw,150px) InterVariable,sans-serif;color:var(--gold);text-shadow:0 0 42px #dea44770;pointer-events:none;transition:opacity 1.6s ease,transform 1.8s ease,filter 1.6s ease;animation:breathe 5s ease-in-out infinite}
+#qmark.gone{opacity:0;transform:scale(.55);filter:blur(10px)}
+@keyframes breathe{0%,100%{text-shadow:0 0 30px #dea44755}50%{text-shadow:0 0 60px #dea447a0}}
+.credit{font-size:11.5px;color:#8f8573;margin:0;text-align:right;line-height:1.3}
+.credit a{color:#b89a6a;text-decoration:none;border-bottom:1px dotted #b89a6a88}
+.ask{margin:2px 0 0;font-weight:650;color:#fff2da;font-size:17px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.smallbtn{background:var(--btn);border:1px solid var(--edge);color:var(--ink);min-height:46px;padding:8px 10px;border-radius:8px;font-weight:600;line-height:1.2}
+.smallbtn.go{background:var(--grad);color:#1c1511;border-color:#dea447}
+.smallbtn.picked{background:#584527;border-color:#ffd782;color:#fff2da}
+.smallbtn.wide{width:100%}
+.status{font-size:15px;line-height:1.45;color:var(--amber);margin:0;min-height:1.4em}
+.status:empty{display:none}
+.rule{background:#17140e;border-left:3px solid #dea447;padding:11px 14px;border-radius:0 8px 8px 0;color:#fff2da;line-height:1.5;font-weight:600}
+.fine{font-size:13px;color:#a99d88;line-height:1.45;margin:0}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:10px 12px}
+.bars .bar{height:12px;border-radius:6px;background:#2a3336;overflow:hidden}
+.bars .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.7,.3,1)}
+.bars b{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:650;min-width:3.2em;text-align:right}
+.compare{background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;padding:6px}
+.compare svg{display:block;width:100%;height:auto}
+.compare text{font:12px InterVariable,sans-serif;fill:#c9bda6}
+.hide{display:none!important}
+.actionbar{position:sticky;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#0b1216ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5}
+.primary{background:var(--grad);color:#1c1511;min-height:48px;border-radius:9px;font-weight:700;padding:9px 14px;flex:1}
+.back{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:48px;min-width:52px;border-radius:9px;font-size:22px;line-height:1}
+/* розвилка — як у «Луці» */
+.doors{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.doors .doorhead{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;min-height:52px;justify-content:center}
+.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
+.door.deeper{background:var(--grad);border-color:#dea447;color:#1c1511}.door.deeper small{color:#3b2a14}
+@media(hover:hover){.langs button:not(.active):hover{color:#fff2da;background:#ffffff12}.iconbtn:hover{border-color:#c2a47788}.smallbtn:not(:disabled):not(.go):not(.picked):hover,.back:not(:disabled):hover,.door:not(.deeper):hover{background:#584527;outline:1px solid #ffd782}.primary:not(:disabled):hover,.smallbtn.go:hover,.door.deeper:hover{filter:brightness(1.1)}}
+@media(max-width:370px){.top{padding-inline:10px}.brand{font-size:14px}#hallTitle{font-size:15px}.langs button{padding:4px 7px}.meta{padding-inline:12px}.scene{padding:8px 12px 12px;gap:9px}.copy{font-size:15px}.scene h1{font-size:23px}.actionbar{padding-inline:12px}.smallbtn{font-size:14px}}
+/* комп: небо ліворуч, текст праворуч — як у «Луці» */
+@media(min-width:900px) and (min-height:560px){
+html{overflow:hidden}body{overflow:hidden}
+#app{max-width:none;height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,560px);grid-template-rows:auto auto minmax(0,1fr) auto}
+#app::after{content:"";grid-column:2;grid-row:2/5;background:var(--panel);border-left:1px solid var(--line);z-index:0}
+.top{grid-column:1/-1;grid-row:1;grid-template-columns:1fr auto 1fr;padding:10px 2vw;min-height:60px}
+.brand{font-size:18px}#hallTitle{grid-column:2;font-size:21px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px;grid-column:3;grid-row:1}
+.langs{grid-row:auto;grid-column:auto}#voice,#full{grid-column:auto;grid-row:auto}
+.meta{grid-column:2;grid-row:2;z-index:1;padding:24px 30px 6px}
+.scene{display:contents}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-column:1;grid-row:2/5;min-height:0;min-width:0;padding:3vh 3vw;background:radial-gradient(ellipse at 50% 45%,#1d292d 0%,#10181c 72%)}
+.skywrap{width:min(100%,1100px,calc((100dvh - 150px)*1.5))}
+.sky{aspect-ratio:3/2}
+#qmark{font-size:clamp(130px,30vh,280px)}
+.text{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:3;z-index:1;min-height:0;overflow:auto;padding:10px 30px 20px}
+#heading{order:0}
+.scene h1{font-size:clamp(26px,2.3vw,38px)}
+.copy{font-size:clamp(16px,1.15vw,19px);line-height:1.55}
+.actionbar{grid-column:2;grid-row:4;z-index:1;position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 30px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* глибше */
+html.deep,html.deep body{overflow:auto!important;height:auto!important}
+html.deep #app{display:none!important}
+#deep{min-height:100dvh;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#deep .dtop{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px max(14px,env(safe-area-inset-left)) 8px;background:var(--bg2);border-bottom:1px solid #ab8755}
+#deep .dback{border:1px solid var(--edge);background:var(--btn);color:var(--ink);min-height:40px;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+#deep .dtitle{flex:1;min-width:0;text-align:center;font-weight:600;font-size:17px;color:#fff2da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deep .langs{display:flex;gap:2px}
+@media(max-width:600px){#deep .langs{width:100%;justify-content:center;order:3}}
+.dwrap{max-width:900px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left)) 30px}
+#deep h1{font:600 clamp(26px,4.2vw,40px)/1.12 InterVariable,sans-serif;color:#fff2da;margin:24px 0 10px;overflow-wrap:anywhere}
+.d-lead{color:var(--soft);margin:0;font-size:16.5px;line-height:1.55}
+#deep section{background:var(--panel);border:1px solid var(--frame);border-radius:14px;padding:18px 18px 16px;margin:18px 0;min-width:0}
+#deep h2{font:600 clamp(20px,2.6vw,26px)/1.2 InterVariable,sans-serif;color:#fff2da;margin:0 0 8px}
+#deep p{color:var(--soft);line-height:1.55;margin:0 0 10px}#deep p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:0 0 10px;border:1px solid #2e3a3e;border-radius:8px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tbl.small table{min-width:0}
+.tbl th,.tbl td{padding:7px 10px;text-align:left;border-bottom:1px solid #243034;vertical-align:top}
+.tbl th{background:#0b1216;color:var(--gold);font-weight:600;font-size:13px}
+.tbl td.k{font-weight:700;color:#fff2da;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.wax td.k{color:#f3d593}.tbl tr.gap td{border-top:2px solid #5e4a2f}
+.dfoot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.d-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+/* Додекаедр і люди */
+.sky{aspect-ratio:3/2!important;background:#0b1216}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .land{filter:sepia(.14) saturate(1.04) brightness(.86) contrast(1.05)}
+#scene text{font-family:InterVariable,sans-serif}
+#scene .hname{font-size:15px;font-weight:600;fill:#fff2da;paint-order:stroke;stroke:#0b1216;stroke-width:4px;stroke-opacity:.6}
+#scene #banner{font-size:21px;font-weight:650;fill:#fff2da;paint-order:stroke;stroke:#0b1216;stroke-width:5px;stroke-opacity:.7}
+#scene #flock{transition:transform 1.8s cubic-bezier(.4,.1,.3,1)}
+#scene .bub{transition:opacity .5s ease}
+.yearbar{display:flex;gap:6px}
+.yearbar button{flex:1;min-height:42px;border-radius:8px;background:var(--btn);border:1px solid var(--edge);font-weight:650;font-variant-numeric:tabular-nums}
+.yearbar button.picked{background:var(--grad);color:#1c1511;border-color:#dea447}
+.ribbon{position:relative;height:30px;background:#0b1216;border:1px solid #2e3a3e;border-radius:8px;overflow:hidden}
+.ribbon i{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px}
+.ribbon i.b{background:#f3c76a}.ribbon i.d{background:#8fd3cb}
+.ribbon .cur{position:absolute;top:0;bottom:0;width:2px;background:#fff2da;box-shadow:0 0 6px #fff2da}
+.ribbon .mk{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #ffffff55}
+input[type=range].day{width:100%;accent-color:#dea447;min-height:34px}
+.daynav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.daynav .smallbtn{min-height:40px;min-width:46px;padding:6px 8px}
+.today{font-weight:650;color:#fff2da;text-align:center;font-variant-numeric:tabular-nums}
+.jumps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbl4{border:1px solid #2e3a3e;border-radius:8px;overflow:hidden}
+.tbl4 table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl4 th,.tbl4 td{padding:7px 8px;text-align:left;border-bottom:1px solid #243034;font-variant-numeric:tabular-nums}
+.tbl4 th{background:#0b1216;color:var(--gold);font-weight:600;font-size:12.5px}
+.tbl4 td.y{font-weight:700;color:#fff2da}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.tbl4 td.dt{white-space:nowrap}
+</style><script src="museum-nav.js"></script>
+<link rel="stylesheet" href="museum-type.css">
+</head><body><main id="app">
+<header class="top"><span class="brand">SAGA</span><strong id="hallTitle"></strong><div class="tools"><div class="langs" id="languages" role="group" aria-label="Мова"><button data-lang="uk" class="active" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div><button id="voice" class="iconbtn" aria-label="Озвучити" title="Озвучити" aria-pressed="false" hidden>🔊</button><button id="full" class="iconbtn" aria-label="На весь екран" title="На весь екран" hidden>⛶</button></div></header>
+<div class="meta"><div class="steps" id="progress" aria-hidden="true"></div><span id="num"></span></div>
+<section class="scene" aria-labelledby="heading">
+ <div class="stage"><div class="skywrap"><div class="sky" id="sky" role="img"><svg id="scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+ <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6b4"/><stop offset="1" stop-color="#b9c4a0"/></linearGradient>
+ <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c8a57"/><stop offset="1" stop-color="#33503a"/></linearGradient>
+ <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d9862"/><stop offset="1" stop-color="#456c48"/></linearGradient>
+ <radialGradient id="sglow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vig2" cx="50%" cy="45%" r="78%"><stop offset=".62" stop-color="#0b1216" stop-opacity="0"/><stop offset="1" stop-color="#0b1216" stop-opacity=".6"/></radialGradient>
+ <g id="sh"><ellipse cx="0" cy="0" rx="9" ry="5.5" fill="#efe6cf"/><ellipse cx="8" cy="-1.5" rx="3.4" ry="3" fill="#4d463c"/></g>
+ <g id="house"><path d="M-26 -2 L0 -24 L26 -2 Z" fill="#a35d44"/><rect x="-20" y="-3" width="40" height="28" fill="#e4d4b2"/><rect x="-4" y="9" width="8" height="16" fill="#5b4b3c"/><rect x="-15" y="3" width="7" height="6" fill="#6b5a48"/><rect x="8" y="3" width="7" height="6" fill="#6b5a48"/></g>
+</defs>
+<g class="land">
+<rect width="900" height="600" fill="url(#skyg)"/>
+<circle cx="450" cy="70" r="70" fill="url(#sglow)"/><circle cx="450" cy="70" r="26" fill="#f4dd9c"/>
+<path d="M0 250 L120 130 L210 200 L330 70 L450 190 L560 95 L690 205 L790 120 L900 210 L900 600 L0 600 Z" fill="#74887f"/>
+<path d="M300 125 L330 70 L362 112 Z M520 140 L560 95 L598 132 Z M760 150 L790 120 L820 150 Z" fill="#e9eee6" opacity=".9"/>
+<path id="alp" d="M430 205 Q520 170 640 200 Q600 235 470 232 Z" fill="#8fb07a"/>
+<g transform="translate(560 198) scale(.42)"><use href="#house"/></g>
+<path d="M0 330 Q220 250 420 300 T900 280 L900 600 L0 600 Z" fill="url(#hill2)"/>
+<path d="M0 420 Q250 360 470 400 T900 380 L900 600 L0 600 Z" fill="url(#hill1)"/>
+<path d="M0 540 Q220 500 420 520 T900 500" stroke="#7fb0c4" stroke-width="10" fill="none" opacity=".75"/>
+<path id="trail" d="M180 470 Q300 430 390 420 Q520 380 600 350 Q640 300 560 232" stroke="#d6c08e" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".85"/>
+</g>
+<g id="homes"></g>
+<g id="flock"></g>
+<text id="banner" x="450" y="586" text-anchor="middle"></text>
+<rect width="900" height="600" fill="url(#vig2)" pointer-events="none"/>
+<g id="wheel"></g>
+</svg>
+</div><p class="credit" id="credit"></p></div></div>
+ <div class="text"><h1 id="heading"></h1><div class="copy" id="copy"></div><div id="ctrl" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</section>
+<nav class="actionbar"><button class="back" id="back" aria-label="Попередня картка">‹</button><button class="primary" id="next"></button><a class="door deeper hide" id="hallNext" href="coda.html" target="_blank" rel="noopener" style="flex:1;width:auto"></a></nav>
+</main>
+<div id="deep" hidden>
+<header class="dtop"><button type="button" class="dback" id="deepBack"></button><strong class="dtitle" id="deepTitle"></strong><div class="langs" role="group" aria-label="Мова"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="fr" lang="fr">FR</button><button data-lang="it" lang="it">IT</button></div></header>
+<div class="dwrap" id="deepBody"></div>
+</div>
+<script>window.I18N={
+uk:{hall:"Додекаедр і люди",langs:"Мова",voice:"Озвучити",voiceOff:"Вимкнути голос",full:"На весь екран",fullExit:"Вийти з повного екрана",prev:"Попередня картка",
+ sky0:"Долина з чотирма дворами. Отара внизу, гірське пасовище вгорі.",
+ sky1:"Біля кожного двору груша в іншій порі: цвіте, розпускається, під снігом, у бруньках.",
+ sky2:"Над кожним із чотирьох дворів той самий полуденний знак.",
+ sky3:"Чотири роки знаків весни й осені. Стрілками позначено дні вигону й повернення.",
+ sky4:"Колесо 2026 року: зима, весняний коридор, літо, осінній коридор.",
+ c0h:"Додекаедр і люди",
+ c0p:["Навесні кілька дворів зводять овець в одну отару й женуть її на гірські пасовища. Восени отара повертається в долину.","Робоча гіпотеза SAGA бачить у бронзі інструмент саме для такої спільної справи. Рушити мають усі разом, в один день. Хто скаже «пора»?"],
+ c0b:"Кожен двір бачить своє",
+ c1h:"Кожен двір бачить своє",
+ c1p:["Біля броду груша вже цвіте. Під дубом тільки розпускається. На схилі ще лежить сніг. Над рікою самі бруньки.","Природа підказує кожному, що діється поруч. Але чотири двори бачать чотири різні весни, і жодна не каже, коли рушати всім."],
+ c1b:"Одна бронза в кожному дворі",
+ c2h:"Одне небо, один знак",
+ c2p:["У кожному дворі є така сама бронза і те саме правило. Місяць підказує постановку, у полудень Сонце кладе знак.","Посувай день. Над усіма чотирма дворами той самий знак. На перший виразний знак весни, коли більша пляма ближче до бронзи, громада виганяє отару. На перший осінній, коли більша пляма далі, отара повертається."],
+ c2b:"Чотири роки",
+ c3h:"Чотири роки Авентікума",
+ c3p:["Щороку день вигону інший: від 19 до 29 березня. День повернення теж: від 26 серпня до 1 вересня. Його обирає Місяць, і наперед цей день не відомий нікому.","Але щороку він один для всіх дворів. А якщо комусь закрила небо хмара, знак повертається ще кілька разів за весну."],
+ c3b:"Рік громади",
+ c4h:"Рік громади",
+ c4p:["Так 2026 рік звучить мовою бронзи: довга зима, весняний коридор знаків, довге літо, осінній коридор і знову зима."],
+ homes:["Брід","Дуб","Схил","Ріка"],
+ pear_bloom:"цвіте",pear_bloom2:"розпускається",pear_snow:"сніг",pear_buds:"бруньки",
+ lgB:"більша пляма ближче (Б)",lgD:"більша пляма далі (Д)",
+ yearAria:"Рік",dayPrev:"Попередній день",dayNext:"Наступний день",dayAria:"День року",
+ jumpB:"Перший знак весни",jumpD:"Перший знак осені",
+ todayO:"{d}: у полудень над усіма дворами одна овальна пляма.",
+ todayB:"{d}: у полудень у кожному дворі дві плями, більша ближче до бронзи.",
+ todayD:"{d}: у полудень у кожному дворі дві плями, більша далі від бронзи.",
+ firstB:"Це перший такий знак весни. Громада виганяє отару в гори.",
+ firstD:"Це перший знак осені. Отара спускається додому.",
+ cloudBtn:"Хмара над Схилом у день першого знака",
+ cloudNext:"Три двори побачили знак. Над Схилом хмара. Наступна можливість побачити знак: {d}. Як діяли сусіди, коли один із дворів пропускав погоджений день, ми не знаємо.",
+ todayW:"{d}: дві плями вже є. Менша ще замала для знака.",
+ waits:"Отара чекає.",
+ bannerUp:"Пора в гори",bannerDown:"Пора додому",
+ spring:"Весна",autumn:"Осінь",
+ t4:["Рік","Вигін","Днів зі знаком навесні","Повернення","Днів зі знаком восени"],
+ yearRows:[["1 січ – 28 лют","Стабільний дальній овал. Вівці зимують по дворах."],["1 – 13 бер","Овал починає зсуватися. Лагодять загорожі, готують дорогу."],["14 – 22 бер","З'являються складніші форми. Зводять овець докупи."],["23 бер","Перший Б. Громада виганяє отару в гори."],["23 бер – 13 квіт","Знаки повторюються. Хто не встиг, рушає за наступним."],["14 квіт – 11 серп","Овал повертається й стоїть. Отара в горах, у долині косять сіно."],["12 – 31 серп","Овал відходить від літнього місця. Готуються прийняти отару."],["1 вер","Перший Д. Отара спускається в долину."],["1 – 25 вер","Знаки повторюються. Овець розбирають по дворах."],["від 12 жовт","Стабільний дальній овал. Знову зима."]],
+ yearNote:"Дати 2026 року й форми плям узято з тексту SAGA (розділи 5.6 і 6.6). Дії громади — пастуший сценарій SAGA, приміряний до цих дат.",
+ wheelC:"рік мовою бронзи",
+ credit:"Розрахунок: модель SAGA, Авентікум, ключ LUNAR-10, істинний полудень.",
+ doors:"Куди далі?",dAlley:"На центральну алею",dAlleyS:"Повернутися до двору музею",nextHall:"Далі: Спільнодія", nextHallS:"Хто це зробив і кому дякуємо", dRestart:"Почати спочатку",dRestartS:"Пройти залу ще раз",dDeep:"Глибше",dDeepS:"Дні знаків 2024–2027 і як їх пораховано",dBack:"‹ До зали",dTitle:"Додекаедр і люди · глибше",
+ dh1:"Як пораховано дні",
+ dLead:"Усі дати в залі пораховано за моделлю опублікованої версії SAGA, тією самою, що в залі «Випадок?».",
+ s1h:"Знаки 2024–2027",
+ dt:["Рік","Весна: перший Б – останній знак","Днів / серій","Осінь: перший Д – останній знак","Днів / серій"],
+ s1p:["Знак тут — дві світлові плями, з яких менша має щонайменше чверть площі більшої. Б: більша пляма ближче до центру бронзи. Д: більша далі. Серія — дні знаків поспіль."],
+ s2h:"Звідки дати",
+ s2p:["Геометрію й отвори бронзи Авентікума, ключ LUNAR-10 і нижнє ліве вікно зчитування взято з моделі SAGA. Висоту Сонця й фазу Місяця пораховано на кожен істинний полудень в Авентікумі (46,88° пн. ш.). Для 2026 року розрахунок збігся з текстом SAGA: весняний коридор від 23 березня до 13 квітня, перший осінній Д 1 вересня.","Пастуший цикл раніше рахувався для цих самих чотирьох років на ранішій моделі з іншими класами плям. Тут знаки взято прямо з добових записів корпусу SAGA-19.1: знак є там, де менша пляма не менша за чверть більшої."],
+ s3h:"Що робить бронза, а що люди",
+ s3p:["Бронза не каже, чи готова трава і чи зміцніли ягнята. Це оцінюють люди. Вона дає день, однаковий для всіх, хто восени домовився про правило.","Двори в межах однієї долини бачать той самий знак: кілька кілометрів на північ чи на південь змінюють висоту полуденного Сонця лише на соті частки градуса.","Для цієї сцени приймаємо, що всі чотири двори мають однакові умови спостереження й однаково встановили бронзу."],
+ dfoot:"SAGA · зала XII з XIII. Модель: проєкт SAGA, DOI 10.5281/zenodo.24988972. Дні перераховано для музею."},
+en:{hall:"The Dodecahedron and People",langs:"Language",voice:"Read aloud",voiceOff:"Stop reading aloud",full:"Full screen",fullExit:"Exit full screen",prev:"Previous card",
+ sky0:"A valley with four farmsteads. The flock below, the mountain pasture above.",
+ sky1:"By each farmstead the pear tree is at a different stage: in bloom, opening, under snow, in bud.",
+ sky2:"The same noon sign above each of the four farmsteads.",
+ sky3:"Four years of spring and autumn signs. Arrows mark the days of driving the flock up and bringing it back.",
+ sky4:"The wheel of 2026: winter, the spring corridor, summer, the autumn corridor.",
+ c0h:"The Dodecahedron and People",
+ c0p:["In spring several farmsteads join their sheep into one flock and drive it up to the mountain pastures. In autumn the flock returns to the valley.","The SAGA working hypothesis sees the bronze as an instrument for exactly this kind of joint task. Everyone has to set off together, on one day. Who says “now”?"],
+ c0b:"Each farmstead sees its own",
+ c1h:"Each farmstead sees its own",
+ c1p:["By the ford the pear tree is already in bloom. By the oak it is just opening. On the slope snow still lies. Above the river there are only buds.","Nature tells each of them what is happening nearby. But four farmsteads see four different springs, and none of them says when everyone should set off."],
+ c1b:"One bronze in every farmstead",
+ c2h:"One sky, one sign",
+ c2p:["Every farmstead has the same bronze and the same rule. The Moon gives the setting, and at noon the Sun lays down the sign.","Move the day. Above all four farmsteads there is the same sign. At the first distinct spring sign, when the larger spot lies nearer the bronze, the community drives the flock up. At the first autumn sign, when the larger spot lies farther away, the flock comes back."],
+ c2b:"Four years",
+ c3h:"Four years at Aventicum",
+ c3p:["Each year the day of the drive is different: from 19 to 29 March. So is the day of return: from 26 August to 1 September. The Moon chooses it, and nobody knows the day in advance.","But each year it is one day for every farmstead. And if a cloud hides the sky for someone, the sign returns several more times that spring."],
+ c3b:"The community's year",
+ c4h:"The community's year",
+ c4p:["This is how 2026 sounds in the language of bronze: a long winter, the spring corridor of signs, a long summer, the autumn corridor and winter again."],
+ homes:["Ford","Oak","Slope","River"],
+ pear_bloom:"in bloom",pear_bloom2:"opening",pear_snow:"snow",pear_buds:"buds",
+ lgB:"larger spot nearer",lgD:"larger spot farther",
+ yearAria:"Year",dayPrev:"Previous day",dayNext:"Next day",dayAria:"Day of the year",
+ jumpB:"First spring sign",jumpD:"First autumn sign",
+ todayO:"{d}: at noon a single oval spot above every farmstead.",
+ todayB:"{d}: at noon two spots in every farmstead, the larger one nearer the bronze.",
+ todayD:"{d}: at noon two spots in every farmstead, the larger one farther from the bronze.",
+ firstB:"This is the first such sign of spring. The community drives the flock up to the mountains.",
+ firstD:"This is the first sign of autumn. The flock comes down home.",
+ cloudBtn:"A cloud over the Slope on the day of the first sign",
+ cloudNext:"Three farmsteads saw the sign. A cloud covers the Slope. The next chance to see the sign: {d}. We do not know what neighbours did when one farmstead missed the agreed day.",
+ todayW:"{d}: there are two spots already. The smaller one is still too small for a sign.",
+ waits:"The flock waits.",
+ bannerUp:"Time for the mountains",bannerDown:"Time to come home",
+ spring:"Spring",autumn:"Autumn",
+ t4:["Year","Drive up","Sign days in spring","Return","Sign days in autumn"],
+ yearRows:[["1 Jan – 28 Feb","Stable far oval. The sheep winter at the farmsteads."],["1 – 13 Mar","The oval begins to shift. Fences are mended, the road made ready."],["14 – 22 Mar","More complex shapes appear. The sheep are gathered together."],["23 Mar","First sign with the larger spot nearer. The community drives the flock to the mountains."],["23 Mar – 13 Apr","The signs repeat. Whoever missed one sets off with the next."],["14 Apr – 11 Aug","The oval returns and holds. The flock is in the mountains, hay is cut in the valley."],["12 – 31 Aug","The oval leaves its summer place. They prepare to receive the flock."],["1 Sep","First sign with the larger spot farther. The flock comes down to the valley."],["1 – 25 Sep","The signs repeat. The sheep are sorted back to their farmsteads."],["from 12 Oct","Stable far oval. Winter again."]],
+ yearNote:"The 2026 dates and the spot shapes come from the SAGA text (sections 5.6 and 6.6). The community's actions are the SAGA pastoral scenario fitted to these dates.",
+ wheelC:"the year in bronze",
+ credit:"Calculation: SAGA model, Aventicum, LUNAR-10 key, true solar noon.",
+ doors:"Where next?",dAlley:"To the central alley",dAlleyS:"Back to the museum courtyard",nextHall:"Next: Joint action", nextHallS:"Who made this, and whom we thank", dRestart:"Start again",dRestartS:"Walk through the hall once more",dDeep:"Go deeper",dDeepS:"Sign days 2024–2027 and how they were calculated",dBack:"‹ Back to the hall",dTitle:"The Dodecahedron and People · deeper",
+ dh1:"How the days were calculated",
+ dLead:"All dates in this hall were calculated with the model of the published SAGA version, the same one used in the hall “By Chance?”.",
+ s1h:"Signs 2024–2027",
+ dt:["Year","Spring: first “nearer” – last sign","Days / runs","Autumn: first “farther” – last sign","Days / runs"],
+ s1p:["A sign here means two light spots, the smaller one having at least a quarter of the larger one's area. “Nearer”: the larger spot lies nearer the centre of the bronze. “Farther”: it lies farther away. A run is a sequence of sign days in a row."],
+ s2h:"Where the dates come from",
+ s2p:["The geometry and openings of the Aventicum bronze, the LUNAR-10 key and the lower left reading window come from the SAGA model. The Sun's altitude and the Moon's phase were calculated for every true solar noon at Aventicum (46.88° N). For 2026 the calculation matches the SAGA text: the spring corridor from 23 March to 13 April, the first autumn “farther” sign on 1 September.","The pastoral cycle was earlier calculated for these same four years on an earlier model with other spot classes. Here the signs are taken directly from the daily records of the SAGA-19.1 corpus: a sign is wherever the smaller spot is at least a quarter of the larger one."],
+ s3h:"What the bronze does and what people do",
+ s3p:["The bronze does not say whether the grass is ready or the lambs are strong enough. People judge that. It gives one day, the same for everyone who agreed on the rule in autumn.","Farmsteads within one valley see the same sign: a few kilometres north or south change the altitude of the noon Sun by only hundredths of a degree.","For this scene we assume that all four farmsteads observe under the same conditions and have set the bronze in the same way."],
+ dfoot:"SAGA · hall XII of XIII. Model: SAGA project, DOI 10.5281/zenodo.24988972. Days recalculated for the museum."},
+de:{hall:"Der Dodekaeder und die Menschen",langs:"Sprache",voice:"Vorlesen",voiceOff:"Vorlesen beenden",full:"Vollbild",fullExit:"Vollbild verlassen",prev:"Vorherige Karte",
+ sky0:"Ein Tal mit vier Höfen. Unten die Herde, oben die Bergweide.",
+ sky1:"Bei jedem Hof steht der Birnbaum in einer anderen Phase: blühend, sich öffnend, unter Schnee, in Knospen.",
+ sky2:"Über allen vier Höfen dasselbe Mittagszeichen.",
+ sky3:"Vier Jahre Frühlings- und Herbstzeichen. Pfeile markieren die Tage des Auftriebs und der Rückkehr.",
+ sky4:"Das Rad des Jahres 2026: Winter, Frühlingskorridor, Sommer, Herbstkorridor.",
+ c0h:"Der Dodekaeder und die Menschen",
+ c0p:["Im Frühling legen mehrere Höfe ihre Schafe zu einer Herde zusammen und treiben sie auf die Bergweiden. Im Herbst kehrt die Herde ins Tal zurück.","Die Arbeitshypothese von SAGA sieht in der Bronze ein Instrument genau für eine solche gemeinsame Aufgabe. Alle müssen gemeinsam aufbrechen, an einem Tag. Wer sagt „jetzt“?"],
+ c0b:"Jeder Hof sieht das Seine",
+ c1h:"Jeder Hof sieht das Seine",
+ c1p:["An der Furt blüht der Birnbaum schon. An der Eiche öffnet er sich gerade. Am Hang liegt noch Schnee. Über dem Fluss gibt es nur Knospen.","Die Natur zeigt jedem, was in seiner Nähe geschieht. Aber vier Höfe sehen vier verschiedene Frühlinge, und keiner davon sagt, wann alle aufbrechen sollen."],
+ c1b:"Eine Bronze auf jedem Hof",
+ c2h:"Ein Himmel, ein Zeichen",
+ c2p:["Jeder Hof hat dieselbe Bronze und dieselbe Regel. Der Mond gibt die Aufstellung vor, am Mittag legt die Sonne das Zeichen.","Verschiebe den Tag. Über allen vier Höfen steht dasselbe Zeichen. Beim ersten deutlichen Frühlingszeichen, wenn der größere Fleck näher an der Bronze liegt, treibt die Gemeinschaft die Herde auf. Beim ersten Herbstzeichen, wenn der größere Fleck weiter entfernt liegt, kehrt die Herde zurück."],
+ c2b:"Vier Jahre",
+ c3h:"Vier Jahre in Aventicum",
+ c3p:["Jedes Jahr ist der Tag des Auftriebs ein anderer: zwischen dem 19. und 29. März. Ebenso der Tag der Rückkehr: zwischen dem 26. August und 1. September. Der Mond wählt ihn, und niemand kennt den Tag im Voraus.","Doch jedes Jahr ist es ein Tag für alle Höfe. Und wenn einem eine Wolke den Himmel verdeckt, kehrt das Zeichen in diesem Frühling noch mehrmals wieder."],
+ c3b:"Das Jahr der Gemeinschaft",
+ c4h:"Das Jahr der Gemeinschaft",
+ c4p:["So klingt das Jahr 2026 in der Sprache der Bronze: ein langer Winter, der Frühlingskorridor der Zeichen, ein langer Sommer, der Herbstkorridor und wieder Winter."],
+ homes:["Furt","Eiche","Hang","Fluss"],
+ pear_bloom:"blüht",pear_bloom2:"öffnet sich",pear_snow:"Schnee",pear_buds:"Knospen",
+ lgB:"größerer Fleck näher",lgD:"größerer Fleck weiter",
+ yearAria:"Jahr",dayPrev:"Vorheriger Tag",dayNext:"Nächster Tag",dayAria:"Tag des Jahres",
+ jumpB:"Erstes Frühlingszeichen",jumpD:"Erstes Herbstzeichen",
+ todayO:"{d}: am Mittag über jedem Hof ein einziger ovaler Fleck.",
+ todayB:"{d}: am Mittag auf jedem Hof zwei Flecken, der größere näher an der Bronze.",
+ todayD:"{d}: am Mittag auf jedem Hof zwei Flecken, der größere weiter von der Bronze entfernt.",
+ firstB:"Das ist das erste solche Frühlingszeichen. Die Gemeinschaft treibt die Herde in die Berge.",
+ firstD:"Das ist das erste Herbstzeichen. Die Herde kommt nach Hause.",
+ cloudBtn:"Eine Wolke über dem Hang am Tag des ersten Zeichens",
+ cloudNext:"Drei Höfe haben das Zeichen gesehen. Über dem Hang hängt eine Wolke. Die nächste Gelegenheit, das Zeichen zu sehen: {d}. Wie die Nachbarn handelten, wenn ein Hof den vereinbarten Tag verpasste, wissen wir nicht.",
+ todayW:"{d}: zwei Flecken sind schon da. Der kleinere ist für ein Zeichen noch zu klein.",
+ waits:"Die Herde wartet.",
+ bannerUp:"Zeit für die Berge",bannerDown:"Zeit heimzukehren",
+ spring:"Frühling",autumn:"Herbst",
+ t4:["Jahr","Auftrieb","Zeichentage im Frühling","Rückkehr","Zeichentage im Herbst"],
+ yearRows:[["1. Jan – 28. Feb","Stabiles fernes Oval. Die Schafe überwintern auf den Höfen."],["1. – 13. März","Das Oval beginnt zu wandern. Zäune werden ausgebessert, der Weg vorbereitet."],["14. – 22. März","Komplexere Formen erscheinen. Die Schafe werden zusammengeführt."],["23. März","Erstes Zeichen mit dem größeren Fleck näher. Die Gemeinschaft treibt die Herde in die Berge."],["23. März – 13. Apr","Die Zeichen wiederholen sich. Wer eines verpasst, bricht mit dem nächsten auf."],["14. Apr – 11. Aug","Das Oval kehrt zurück und bleibt. Die Herde ist in den Bergen, im Tal wird Heu gemacht."],["12. – 31. Aug","Das Oval verlässt seinen Sommerplatz. Man bereitet sich auf die Herde vor."],["1. Sep","Erstes Zeichen mit dem größeren Fleck weiter. Die Herde steigt ins Tal hinab."],["1. – 25. Sep","Die Zeichen wiederholen sich. Die Schafe werden auf die Höfe verteilt."],["ab 12. Okt","Stabiles fernes Oval. Wieder Winter."]],
+ yearNote:"Die Daten von 2026 und die Fleckformen stammen aus dem SAGA-Text (Abschnitte 5.6 und 6.6). Die Handlungen der Gemeinschaft sind das Hirtenszenario von SAGA, an diese Daten angelegt.",
+ wheelC:"das Jahr in Bronze",
+ credit:"Berechnung: SAGA-Modell, Aventicum, Schlüssel LUNAR-10, wahrer Mittag.",
+ doors:"Wohin jetzt?",dAlley:"Zur zentralen Allee",dAlleyS:"Zurück in den Museumshof",nextHall:"Weiter: Zusammenwirken", nextHallS:"Wer das gemacht hat und wem wir danken", dRestart:"Von vorn beginnen",dRestartS:"Den Saal noch einmal durchgehen",dDeep:"Tiefer gehen",dDeepS:"Zeichentage 2024–2027 und wie sie berechnet wurden",dBack:"‹ Zurück in den Saal",dTitle:"Der Dodekaeder und die Menschen · tiefer",
+ dh1:"Wie die Tage berechnet wurden",
+ dLead:"Alle Daten in diesem Saal wurden mit dem Modell der veröffentlichten SAGA-Version berechnet, demselben wie im Saal „Zufall?“.",
+ s1h:"Zeichen 2024–2027",
+ dt:["Jahr","Frühling: erstes „näher“ – letztes Zeichen","Tage / Serien","Herbst: erstes „weiter“ – letztes Zeichen","Tage / Serien"],
+ s1p:["Ein Zeichen bedeutet hier zwei Lichtflecken, wobei der kleinere mindestens ein Viertel der Fläche des größeren hat. „Näher“: Der größere Fleck liegt näher an der Mitte der Bronze. „Weiter“: Er liegt weiter entfernt. Eine Serie sind aufeinanderfolgende Zeichentage."],
+ s2h:"Woher die Daten stammen",
+ s2p:["Geometrie und Öffnungen der Bronze von Aventicum, der Schlüssel LUNAR-10 und das untere rechte Lesefenster stammen aus dem SAGA-Modell. Sonnenhöhe und Mondphase wurden für jeden wahren Mittag in Aventicum (46,88° N) berechnet. Für 2026 stimmt die Rechnung mit dem SAGA-Text überein: Frühlingskorridor vom 23. März bis 13. April, erstes Herbstzeichen „weiter“ am 1. September.","Der Hirtenzyklus wurde früher für dieselben vier Jahre mit einem älteren Modell und anderen Fleckklassen berechnet. Hier stammen die Zeichen direkt aus den Tagesdaten des Korpus SAGA-19.1: Ein Zeichen liegt vor, wo der kleinere Fleck mindestens ein Viertel des größeren erreicht."],
+ s3h:"Was die Bronze tut und was die Menschen tun",
+ s3p:["Die Bronze sagt nicht, ob das Gras bereit ist oder die Lämmer kräftig genug sind. Das beurteilen die Menschen. Sie gibt einen Tag, gleich für alle, die sich im Herbst auf die Regel geeinigt haben.","Höfe innerhalb eines Tals sehen dasselbe Zeichen: ein paar Kilometer nach Norden oder Süden ändern die Höhe der Mittagssonne nur um Hundertstel eines Grades.","Für diese Szene nehmen wir an, dass alle vier Höfe unter gleichen Bedingungen beobachten und die Bronze gleich aufgestellt haben."],
+ dfoot:"SAGA · Saal XII von XIII. Modell: Projekt SAGA, DOI 10.5281/zenodo.24988972. Tage für das Museum neu berechnet."},
+fr:{hall:"Le dodécaèdre et les hommes",langs:"Langue",voice:"Lire à voix haute",voiceOff:"Arrêter la lecture",full:"Plein écran",fullExit:"Quitter le plein écran",prev:"Carte précédente",
+ sky0:"Une vallée avec quatre fermes. Le troupeau en bas, l’alpage en haut.",
+ sky1:"Près de chaque ferme, le poirier en est à un autre stade : en fleurs, qui s’ouvre, sous la neige, en bourgeons.",
+ sky2:"Le même signe de midi au-dessus des quatre fermes.",
+ sky3:"Quatre années de signes de printemps et d’automne. Les flèches marquent les jours de montée et de retour du troupeau.",
+ sky4:"La roue de l’année 2026 : hiver, couloir de printemps, été, couloir d’automne.",
+ c0h:"Le dodécaèdre et les hommes",
+ c0p:["Au printemps, plusieurs fermes réunissent leurs moutons en un seul troupeau et le mènent aux pâturages de montagne. À l’automne, le troupeau redescend dans la vallée.","L’hypothèse de travail de SAGA voit dans le bronze un instrument fait pour une telle tâche commune. Tous doivent partir ensemble, le même jour. Qui dira « c’est l’heure » ?"],
+ c0b:"Chaque ferme voit le sien",
+ c1h:"Chaque ferme voit le sien",
+ c1p:["Près du gué, le poirier est déjà en fleurs. Près du chêne, il s’ouvre à peine. Sur la pente, la neige est encore là. Au-dessus de la rivière, il n’y a que des bourgeons.","La nature montre à chacun ce qui se passe près de lui. Mais quatre fermes voient quatre printemps différents, et aucun ne dit quand tous doivent partir."],
+ c1b:"Un bronze dans chaque ferme",
+ c2h:"Un ciel, un signe",
+ c2p:["Chaque ferme a le même bronze et la même règle. La Lune indique la pose, à midi le Soleil dépose le signe.","Fais avancer le jour. Au-dessus des quatre fermes, le même signe. Au premier signe net du printemps, quand la grande tache est plus près du bronze, la communauté mène le troupeau en montagne. Au premier signe d’automne, quand la grande tache est plus loin, le troupeau revient."],
+ c2b:"Quatre années",
+ c3h:"Quatre années à Aventicum",
+ c3p:["Chaque année, le jour de la montée change : entre le 19 et le 29 mars. Le jour du retour aussi : entre le 26 août et le 1er septembre. La Lune le choisit, et personne ne connaît ce jour à l’avance.","Mais chaque année, c’est un seul jour pour toutes les fermes. Et si un nuage cache le ciel à l’une d’elles, le signe revient encore plusieurs fois ce printemps-là."],
+ c3b:"L’année de la communauté",
+ c4h:"L’année de la communauté",
+ c4p:["Voici l’année 2026 dans la langue du bronze : un long hiver, le couloir des signes de printemps, un long été, le couloir d’automne et de nouveau l’hiver."],
+ homes:["Gué","Chêne","Pente","Rivière"],
+ pear_bloom:"en fleurs",pear_bloom2:"s’ouvre",pear_snow:"neige",pear_buds:"bourgeons",
+ lgB:"grande tache plus près",lgD:"grande tache plus loin",
+ yearAria:"Année",dayPrev:"Jour précédent",dayNext:"Jour suivant",dayAria:"Jour de l’année",
+ jumpB:"Premier signe du printemps",jumpD:"Premier signe de l’automne",
+ todayO:"{d} : à midi, une seule tache ovale au-dessus de chaque ferme.",
+ todayB:"{d} : à midi, deux taches dans chaque ferme, la grande plus près du bronze.",
+ todayD:"{d} : à midi, deux taches dans chaque ferme, la grande plus loin du bronze.",
+ firstB:"C’est le premier signe de ce genre au printemps. La communauté mène le troupeau en montagne.",
+ firstD:"C’est le premier signe de l’automne. Le troupeau redescend à la maison.",
+ cloudBtn:"Un nuage sur la Pente le jour du premier signe",
+ cloudNext:"Trois fermes ont vu le signe. Un nuage couvre la Pente. Prochaine occasion de voir le signe : {d}. Nous ignorons comment les voisins agissaient quand une ferme manquait le jour convenu.",
+ todayW:"{d} : il y a déjà deux taches. La plus petite est encore trop petite pour faire signe.",
+ waits:"Le troupeau attend.",
+ bannerUp:"En route vers la montagne",bannerDown:"C’est l’heure du retour",
+ spring:"Printemps",autumn:"Automne",
+ t4:["Année","Montée","Jours de signe au printemps","Retour","Jours de signe à l’automne"],
+ yearRows:[["1er janv – 28 févr","Ovale lointain stable. Les moutons hivernent dans les fermes."],["1er – 13 mars","L’ovale commence à se déplacer. On répare les clôtures, on prépare le chemin."],["14 – 22 mars","Des formes plus complexes apparaissent. On rassemble les moutons."],["23 mars","Premier signe à grande tache plus près. La communauté mène le troupeau en montagne."],["23 mars – 13 avr","Les signes se répètent. Qui en a manqué un part avec le suivant."],["14 avr – 11 août","L’ovale revient et se stabilise. Le troupeau est en montagne, on fauche dans la vallée."],["12 – 31 août","L’ovale quitte sa place d’été. On se prépare à recevoir le troupeau."],["1er sept","Premier signe à grande tache plus loin. Le troupeau redescend dans la vallée."],["1er – 25 sept","Les signes se répètent. On répartit les moutons entre les fermes."],["dès le 12 oct","Ovale lointain stable. De nouveau l’hiver."]],
+ yearNote:"Les dates de 2026 et les formes des taches viennent du texte de SAGA (sections 5.6 et 6.6). Les actions de la communauté sont le scénario pastoral de SAGA appliqué à ces dates.",
+ wheelC:"l’année en bronze",
+ credit:"Calcul : modèle SAGA, Aventicum, clé LUNAR-10, midi solaire vrai.",
+ doors:"Où aller ensuite ?",dAlley:"Vers l’allée centrale",dAlleyS:"Retour à la cour du musée",nextHall:"Suite : Action concertée", nextHallS:"Qui a fait cela et qui nous remercions", dRestart:"Recommencer",dRestartS:"Parcourir la salle encore une fois",dDeep:"Aller plus loin",dDeepS:"Jours de signe 2024–2027 et leur calcul",dBack:"‹ Retour à la salle",dTitle:"Le dodécaèdre et les hommes · plus loin",
+ dh1:"Comment les jours ont été calculés",
+ dLead:"Toutes les dates de cette salle ont été calculées avec le modèle de la version publiée de SAGA, le même que dans la salle « Un hasard ? ».",
+ s1h:"Signes 2024–2027",
+ dt:["Année","Printemps : premier « plus près » – dernier signe","Jours / séries","Automne : premier « plus loin » – dernier signe","Jours / séries"],
+ s1p:["Un signe désigne ici deux taches de lumière, la plus petite ayant au moins un quart de la surface de la plus grande. « Plus près » : la grande tache est plus près du centre du bronze. « Plus loin » : elle est plus éloignée. Une série est une suite de jours de signe consécutifs."],
+ s2h:"D’où viennent les dates",
+ s2p:["La géométrie et les ouvertures du bronze d’Aventicum, la clé LUNAR-10 et la fenêtre de lecture inférieure gauche viennent du modèle SAGA. La hauteur du Soleil et la phase de la Lune ont été calculées pour chaque midi solaire vrai à Aventicum (46,88° N). Pour 2026, le calcul concorde avec le texte de SAGA : couloir de printemps du 23 mars au 13 avril, premier signe d’automne « plus loin » le 1er septembre.","Le cycle pastoral avait été calculé auparavant pour ces mêmes quatre années avec un modèle antérieur et d’autres classes de taches. Ici, les signes sont tirés directement des relevés quotidiens du corpus SAGA-19.1 : il y a signe quand la plus petite tache atteint au moins le quart de la plus grande."],
+ s3h:"Ce que fait le bronze et ce que font les hommes",
+ s3p:["Le bronze ne dit pas si l’herbe est prête ni si les agneaux sont assez forts. Ce sont les hommes qui en jugent. Il donne un jour, le même pour tous ceux qui se sont accordés sur la règle à l’automne.","Les fermes d’une même vallée voient le même signe : quelques kilomètres au nord ou au sud ne changent la hauteur du Soleil de midi que de quelques centièmes de degré.","Pour cette scène, nous supposons que les quatre fermes observent dans les mêmes conditions et ont posé le bronze de la même façon."],
+ dfoot:"SAGA · salle XII sur XIII. Modèle : projet SAGA, DOI 10.5281/zenodo.24988972. Jours recalculés pour le musée."},
+it:{hall:"Il dodecaedro e le persone",langs:"Lingua",voice:"Leggi ad alta voce",voiceOff:"Ferma la lettura",full:"Schermo intero",fullExit:"Esci dallo schermo intero",prev:"Scheda precedente",
+ sky0:"Una valle con quattro fattorie. Il gregge in basso, l’alpeggio in alto.",
+ sky1:"Accanto a ogni fattoria il pero è in una fase diversa: in fiore, che si apre, sotto la neve, in gemme.",
+ sky2:"Lo stesso segno di mezzogiorno sopra tutte e quattro le fattorie.",
+ sky3:"Quattro anni di segni di primavera e d’autunno. Le frecce indicano i giorni della salita e del ritorno del gregge.",
+ sky4:"La ruota del 2026: inverno, corridoio di primavera, estate, corridoio d’autunno.",
+ c0h:"Il dodecaedro e le persone",
+ c0p:["In primavera diverse fattorie riuniscono le pecore in un solo gregge e lo portano ai pascoli di montagna. In autunno il gregge torna a valle.","L’ipotesi di lavoro di SAGA vede nel bronzo uno strumento proprio per un compito comune come questo. Tutti devono partire insieme, nello stesso giorno. Chi dirà «è ora»?"],
+ c0b:"Ogni fattoria vede il suo",
+ c1h:"Ogni fattoria vede il suo",
+ c1p:["Presso il guado il pero è già in fiore. Presso la quercia si sta appena aprendo. Sul pendio c’è ancora la neve. Sopra il fiume ci sono solo gemme.","La natura mostra a ciascuno ciò che accade vicino a lui. Ma quattro fattorie vedono quattro primavere diverse, e nessuna dice quando devono partire tutti."],
+ c1b:"Un bronzo in ogni fattoria",
+ c2h:"Un cielo, un segno",
+ c2p:["Ogni fattoria ha lo stesso bronzo e la stessa regola. La Luna indica la posa, a mezzogiorno il Sole depone il segno.","Sposta il giorno. Sopra tutte e quattro le fattorie c’è lo stesso segno. Al primo segno netto di primavera, quando la macchia grande è più vicina al bronzo, la comunità porta il gregge in montagna. Al primo segno d’autunno, quando la macchia grande è più lontana, il gregge torna."],
+ c2b:"Quattro anni",
+ c3h:"Quattro anni ad Aventicum",
+ c3p:["Ogni anno il giorno della salita cambia: tra il 19 e il 29 marzo. Anche il giorno del ritorno: tra il 26 agosto e il 1º settembre. Lo sceglie la Luna, e nessuno conosce quel giorno in anticipo.","Ma ogni anno è un solo giorno per tutte le fattorie. E se una nuvola copre il cielo a qualcuno, il segno torna ancora diverse volte in quella primavera."],
+ c3b:"L’anno della comunità",
+ c4h:"L’anno della comunità",
+ c4p:["Così suona il 2026 nella lingua del bronzo: un lungo inverno, il corridoio dei segni di primavera, una lunga estate, il corridoio d’autunno e di nuovo l’inverno."],
+ homes:["Guado","Quercia","Pendio","Fiume"],
+ pear_bloom:"in fiore",pear_bloom2:"si apre",pear_snow:"neve",pear_buds:"gemme",
+ lgB:"macchia grande più vicina",lgD:"macchia grande più lontana",
+ yearAria:"Anno",dayPrev:"Giorno precedente",dayNext:"Giorno successivo",dayAria:"Giorno dell’anno",
+ jumpB:"Primo segno di primavera",jumpD:"Primo segno d’autunno",
+ todayO:"{d}: a mezzogiorno una sola macchia ovale sopra ogni fattoria.",
+ todayB:"{d}: a mezzogiorno due macchie in ogni fattoria, la grande più vicina al bronzo.",
+ todayD:"{d}: a mezzogiorno due macchie in ogni fattoria, la grande più lontana dal bronzo.",
+ firstB:"È il primo segno di questo tipo in primavera. La comunità porta il gregge in montagna.",
+ firstD:"È il primo segno d’autunno. Il gregge scende a casa.",
+ cloudBtn:"Una nuvola sul Pendio nel giorno del primo segno",
+ cloudNext:"Tre fattorie hanno visto il segno. Una nuvola copre il Pendio. La prossima occasione per vedere il segno: {d}. Non sappiamo che cosa facessero i vicini quando una fattoria mancava il giorno convenuto.",
+ todayW:"{d}: le macchie sono già due. La minore è ancora troppo piccola per fare segno.",
+ waits:"Il gregge aspetta.",
+ bannerUp:"È ora di salire",bannerDown:"È ora di tornare",
+ spring:"Primavera",autumn:"Autunno",
+ t4:["Anno","Salita","Giorni con segno in primavera","Ritorno","Giorni con segno in autunno"],
+ yearRows:[["1 gen – 28 feb","Ovale lontano stabile. Le pecore svernano nelle fattorie."],["1 – 13 mar","L’ovale comincia a spostarsi. Si riparano i recinti, si prepara la strada."],["14 – 22 mar","Compaiono forme più complesse. Si radunano le pecore."],["23 mar","Primo segno con la macchia grande più vicina. La comunità porta il gregge in montagna."],["23 mar – 13 apr","I segni si ripetono. Chi ne ha perso uno parte con il successivo."],["14 apr – 11 ago","L’ovale torna e resta. Il gregge è in montagna, a valle si falcia il fieno."],["12 – 31 ago","L’ovale lascia il suo posto estivo. Ci si prepara ad accogliere il gregge."],["1 set","Primo segno con la macchia grande più lontana. Il gregge scende a valle."],["1 – 25 set","I segni si ripetono. Le pecore vengono ridistribuite tra le fattorie."],["dal 12 ott","Ovale lontano stabile. Di nuovo inverno."]],
+ yearNote:"Le date del 2026 e le forme delle macchie vengono dal testo di SAGA (sezioni 5.6 e 6.6). Le azioni della comunità sono lo scenario pastorale di SAGA adattato a queste date.",
+ wheelC:"l’anno nel bronzo",
+ credit:"Calcolo: modello SAGA, Aventicum, chiave LUNAR-10, mezzogiorno solare vero.",
+ doors:"Dove andare ora?",dAlley:"Al viale centrale",dAlleyS:"Torna al cortile del museo",nextHall:"Avanti: Azione condivisa", nextHallS:"Chi l’ha fatto e chi ringraziamo", dRestart:"Ricomincia",dRestartS:"Percorri di nuovo la sala",dDeep:"Approfondisci",dDeepS:"Giorni con segno 2024–2027 e come sono stati calcolati",dBack:"‹ Torna alla sala",dTitle:"Il dodecaedro e le persone · approfondimento",
+ dh1:"Come sono stati calcolati i giorni",
+ dLead:"Tutte le date di questa sala sono state calcolate con il modello della versione pubblicata di SAGA, lo stesso della sala «Un caso?».",
+ s1h:"Segni 2024–2027",
+ dt:["Anno","Primavera: primo «più vicina» – ultimo segno","Giorni / serie","Autunno: primo «più lontana» – ultimo segno","Giorni / serie"],
+ s1p:["Un segno qui indica due macchie di luce, di cui la più piccola ha almeno un quarto dell’area della più grande. «Più vicina»: la macchia grande è più vicina al centro del bronzo. «Più lontana»: è più distante. Una serie è una sequenza di giorni con segno consecutivi."],
+ s2h:"Da dove vengono le date",
+ s2p:["La geometria e le aperture del bronzo di Aventicum, la chiave LUNAR-10 e la finestra di lettura in basso a sinistra vengono dal modello SAGA. L’altezza del Sole e la fase della Luna sono state calcolate per ogni mezzogiorno solare vero ad Aventicum (46,88° N). Per il 2026 il calcolo concorda con il testo di SAGA: corridoio di primavera dal 23 marzo al 13 aprile, primo segno d’autunno «più lontana» il 1º settembre.","Il ciclo pastorale era stato calcolato in precedenza per questi stessi quattro anni con un modello precedente e altre classi di macchie. Qui i segni sono presi direttamente dai dati giornalieri del corpus SAGA-19.1: c’è un segno dove la macchia minore è almeno un quarto di quella maggiore."],
+ s3h:"Che cosa fa il bronzo e che cosa fanno le persone",
+ s3p:["Il bronzo non dice se l’erba è pronta né se gli agnelli sono abbastanza forti. Lo giudicano le persone. Dà un giorno, lo stesso per tutti quelli che in autunno si sono accordati sulla regola.","Le fattorie di una stessa valle vedono lo stesso segno: pochi chilometri a nord o a sud cambiano l’altezza del Sole di mezzogiorno solo di centesimi di grado.","Per questa scena supponiamo che le quattro fattorie osservino nelle stesse condizioni e abbiano posato il bronzo allo stesso modo."],
+ dfoot:"SAGA · sala XII di XIII. Modello: progetto SAGA, DOI 10.5281/zenodo.24988972. Giorni ricalcolati per il museo."}
+};
+// SAGA · зала 11 «Додекаедр і люди». Пастуший цикл: кілька дворів зводять овець в одну отару,
+// навесні виганяють у гори, восени повертають. Бронза дає всім один день.
+// Дні знаків 2024–2027 розраховано за моделлю SAGA (як у залі «Випадок?»): Авентікум, ключ LUNAR-10, істинний полудень.
+window.HALL = (() => {
+const YD = {"2024":[[81,1],[82,1],[83,1],[86,2],[87,2],[88,2],[89,2],[93,1],[94,1],[95,1],[99,2],[100,2],[101,2],[102,2],[239,2],[240,2],[241,2],[242,2],[246,2],[247,2],[248,2],[249,2],[250,1],[251,1],[252,2],[253,2],[254,2],[255,2],[256,2],[257,2],[258,1],[259,1],[260,1],[263,1],[264,1]],"2025":[[88,1],[89,1],[90,1],[91,1],[92,2],[93,2],[94,2],[98,2],[99,2],[242,2],[247,2],[248,2],[249,2],[250,1],[251,1],[254,2]],"2026":[[82,1],[83,1],[84,1],[85,1],[86,1],[87,2],[88,2],[89,2],[90,2],[97,1],[98,1],[99,1],[100,2],[101,2],[102,2],[103,2],[244,2],[245,2],[246,1],[247,1],[248,1],[249,1],[250,2],[251,1],[252,1],[253,1],[254,1],[255,1],[256,1],[257,1],[258,1],[259,1],[260,1],[261,1],[265,1],[266,1],[267,1]],"2027":[[78,1],[79,1],[80,1],[82,1],[83,1],[84,1],[85,1],[90,1],[91,1],[92,1],[93,1],[94,2],[95,2],[96,2],[97,2],[98,2],[99,2],[100,2],[101,2],[102,2],[238,2],[239,2],[245,2],[246,2],[247,2],[248,2],[249,2],[250,2],[254,2],[255,2],[256,2],[257,1],[260,1],[261,1],[262,1]]};
+const YW = {"2024":[74,75,76,80,90,91,92,96,103,104,105,106,110,111,112,113,236,237,238,265,347,348,349],"2025":[10,11,69,70,71,76,77,81,82,83,84,95,100,101,108,109,110,111,112,113,228,229,230,235,236,237,238,239,240,241,252,253,255,256,257,258,259,260,264,265,269,270,271,272,276,277,335,336,337,365],"2026":[1,2,77,78,80,81,91,92,93,94,95,96,107,108,109,111,112,113,229,230,231,236,237,238,262,263,264,268,354,355,356],"2027":[72,73,74,86,87,88,89,103,107,108,109,234,235,236,237,243,244,251,252,253,277,344,345,346]};   // дні з двома плямами, де менша ще менша за чверть (з Атласу)
+const YEARS = [2024, 2025, 2026, 2027];
+let A = null, year = 2026, day = 0, cloud = false;
+const q = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const HOMES = [[130, 470], [345, 446], [655, 322], [800, 458]];
+const PEAR1 = ["bloom", "bloom2", "snow", "buds"];
+const GOLD = "#f3c76a", TEAL = "#8fd3cb";
+const info = (y) => {
+  const L = YD[y], sp = L.filter((d) => d[0] < 172), au = L.filter((d) => d[0] >= 172);
+  const series = (a) => a.reduce((n, d, i) => n + (i === 0 || d[0] !== a[i - 1][0] + 1 ? 1 : 0), 0);
+  return {sp, au, fB: sp[0], fD: au[0], lS: sp[sp.length - 1], lA: au[au.length - 1], serS: series(sp), serA: series(au)};
+};
+const signOn = (y, d) => { const f = YD[y].find((x) => x[0] === d); return f ? f[1] : 0; };
+const weakOn = (y, d) => YW[y].includes(d);
+const nextSign = (y, d) => { const f = YD[y].find((x) => x[0] > d && x[0] < (d < 172 ? 172 : 400)); return f ? f[0] : null; };
+const dlen = (y) => (y % 4 === 0 ? 366 : 365);
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function pear(g, x, y, st) {
+  el("rect", {x: x - 2.5, y: y - 4, width: 5, height: 22, fill: "#5d4a36"}, g);
+  const crown = st === "snow" ? "#55705a" : st === "buds" ? "#6f8f55" : "#8ea56a";
+  el("circle", {cx: x - 7, cy: y - 12, r: 11, fill: crown}, g); el("circle", {cx: x + 7, cy: y - 14, r: 12, fill: crown}, g);
+  if (st === "bloom" || st === "bloom2") { const n = st === "bloom" ? 9 : 4; for (let i = 0; i < n; i++) el("circle", {cx: x - 14 + (i * 37 % 26), cy: y - 22 + (i * 23 % 16), r: 2.2, fill: "#fbf6e8"}, g); }
+  if (st === "snow") el("path", {d: `M${x - 18} ${y - 16} Q${x} ${y - 34} ${x + 19} ${y - 18} Q${x} ${y - 24} ${x - 18} ${y - 16}Z`, fill: "#f4f6f2"}, g);
+  if (st === "buds") for (let i = 0; i < 5; i++) el("circle", {cx: x - 12 + i * 6, cy: y - 16 + (i % 2) * 5, r: 1.6, fill: "#c9d98f"}, g);
+}
+function signGlyph(g, x, y, s) {
+  // знак у полудень: s=1 — більша пляма ближче до бронзи (Б), s=2 — більша далі (Д), 0 — одна овальна пляма
+  el("polygon", {points: `${x - 22},${y - 5} ${x - 16},${y - 9} ${x - 10},${y - 5} ${x - 12},${y + 2} ${x - 20},${y + 2}`, fill: "#c98d3c", stroke: "#3a2510", "stroke-width": 1}, g);
+  if (s === 0) el("ellipse", {cx: x + 4, cy: y - 2, rx: 9, ry: 4, fill: "#ffe7a0"}, g);
+  else if (s === 3) {
+    el("ellipse", {cx: x + 1, cy: y - 2, rx: 8, ry: 4, fill: "#ffe7a0"}, g);
+    el("ellipse", {cx: x + 15, cy: y - 2, rx: 2.4, ry: 1.3, fill: "#ffe7a0"}, g);
+  } else {
+    const big = s === 1 ? [x - 1, 7.5] : [x + 15, 7.5], small = s === 1 ? [x + 14, 4] : [x - 1, 4];
+    el("ellipse", {cx: big[0], cy: y - 2, rx: big[1], ry: big[1] * 0.5, fill: s === 1 ? GOLD : TEAL}, g);
+    el("ellipse", {cx: small[0], cy: y - 2, rx: small[1], ry: small[1] * 0.5, fill: s === 1 ? GOLD : TEAL}, g);
+  }
+}
+function bubble(g, x, y, w) {
+  el("rect", {x: x - w / 2, y: y - 16, width: w, height: 28, rx: 9, fill: "#0b1216e6", stroke: "#c2a477", "stroke-width": 1}, g);
+  el("path", {d: `M${x - 6} ${y + 12} L${x} ${y + 19} L${x + 6} ${y + 12}Z`, fill: "#0b1216e6"}, g);
+}
+function drawHomes(mode) {
+  const g = q("homes"); g.innerHTML = "";
+  const names = A.T("homes");
+  const sw = (q("sky") && q("sky").getBoundingClientRect().width) || 900, k = Math.min(1.9, Math.max(1, 600 / sw));
+  HOMES.forEach(([x, y], i) => {
+    const h = el("g", {transform: `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`}, g);
+    el("use", {href: "#house", transform: `translate(${x} ${y})`}, h);
+    pear(h, x + 40, y + 6, mode === 1 ? PEAR1[i] : "buds");
+    const t = el("text", {x, y: y + 46, "text-anchor": "middle", class: "hname"}, h); t.textContent = names[i];
+    if (mode === 1) {
+      const b = el("g", {class: "bub"}, h), label = A.T("pear_" + PEAR1[i]);
+      bubble(b, x, y - 48, Math.max(64, label.length * 8.4 + 22));
+      const tt = el("text", {x, y: y - 43, "text-anchor": "middle", fill: "#fff2da", "font-size": 14}, b); tt.textContent = label;
+    } else if (mode === 2) {
+      const b = el("g", {class: "bub"}, h); bubble(b, x, y - 48, 64);
+      const miss = cloud && i === 2 && missDay();
+      if (miss) { const tt = el("text", {x, y: y - 43, "text-anchor": "middle", fill: "#c9bda6", "font-size": 16}, b); tt.textContent = "☁"; }
+      else signGlyph(b, x + 4, y - 47, signOn(year, day) || (weakOn(year, day) ? 3 : 0));
+    }
+  });
+}
+function missDay() { const I = info(year); return (I.fB && day === I.fB[0]) || (I.fD && day === I.fD[0]); }
+function drawFlock(where) {
+  const g = q("flock");
+  if (!g.childNodes.length) for (let i = 0; i < 14; i++) el("use", {href: "#sh", transform: `translate(${(i % 5) * 19 + (i > 9 ? 9 : 0)} ${Math.floor(i / 5) * 11})`}, g);
+  g.style.transform = where === "up" ? "translate(500px,203px) scale(.55)" : where === "mid" ? "translate(560px,330px) scale(.75)" : "translate(205px,478px) scale(1)";
+}
+function setBanner(t) { q("banner").textContent = t || ""; }
+
+// ---------- оверлеї: чотири роки й колесо року ----------
+function drawYears() {
+  const g = q("wheel"); g.innerHTML = "";
+  el("rect", {x: 0, y: 0, width: 900, height: 600, fill: "#0b1216", opacity: .9}, g);
+  const X0 = 130, X1 = 870, rows = YEARS.length, top = 70, rh = 112;
+  const win = [[60, 120], [232, 274]];   // 1 бер – 30 квіт; 20 серп – 1 жовт (номери днів невисокосного року)
+  const span = win.reduce((a, w) => a + w[1] - w[0] + 1, 0), gap = 30, wUnit = (X1 - X0 - gap) / span;
+  const xOf = (d) => { if (d <= win[0][1]) return X0 + (d - win[0][0]) * wUnit; return X0 + (win[0][1] - win[0][0] + 1) * wUnit + gap + (d - win[1][0]) * wUnit; };
+  [[win[0], "spring"], [win[1], "autumn"]].forEach(([w, k]) => { const t = el("text", {x: (xOf(w[0]) + xOf(w[1])) / 2, y: 46, "text-anchor": "middle", fill: "#edc888", "font-size": 18, "font-weight": 600}, g); t.textContent = A.T(k); });
+  YEARS.forEach((y, r) => {
+    const yy = top + r * rh, leap = y % 4 === 0 ? 1 : 0;
+    const ty = el("text", {x: X0 - 16, y: yy + 40, "text-anchor": "end", fill: "#fff2da", "font-size": 20, "font-weight": 650}, g); ty.textContent = y;
+    win.forEach((w) => el("rect", {x: xOf(w[0]), y: yy + 22, width: xOf(w[1]) - xOf(w[0]) + wUnit, height: 30, rx: 6, fill: "#16222a", stroke: "#2e3a3e"}, g));
+    const I = info(y);
+    YD[y].forEach(([d, s]) => { const dd = d - leap; if ((dd >= win[0][0] && dd <= win[0][1]) || (dd >= win[1][0] && dd <= win[1][1])) el("rect", {x: xOf(dd), y: yy + 26, width: Math.max(2.5, wUnit - 1), height: 22, rx: 1.5, fill: s === 1 ? GOLD : TEAL}, g); });
+    [[I.fB, "up"], [I.fD, "down"]].forEach(([f, k]) => {
+      if (!f) return; const dd = f[0] - leap, x = xOf(dd) + wUnit / 2;
+      el("path", {d: `M${x} ${yy + 56} l-6 10 h12z`, fill: "#fff2da"}, g);
+      const t = el("text", {x, y: yy + 84, "text-anchor": "middle", fill: "#fff2da", "font-size": 15}, g);
+      t.textContent = (k === "up" ? "↑ " : "↓ ") + A.date(y, f[0], {month: "short"});
+    });
+  });
+}
+const PERIODS = [[1, 59, "#3c5a7a"], [60, 72, "#5a6f86"], [73, 103, GOLD], [104, 120, "#7a8f6a"], [121, 223, "#5f8a4f"], [224, 243, "#7a8f6a"], [244, 268, TEAL], [269, 284, "#5a6f86"], [285, 365, "#3c5a7a"]];
+function drawWheel() {
+  const g = q("wheel"); g.innerHTML = "";
+  el("rect", {x: 0, y: 0, width: 900, height: 600, fill: "#0b1216", opacity: .9}, g);
+  const cx = 450, cy = 305, R = 225, r0 = 150, ang = (d) => -Math.PI / 2 + (d - 1) / 365 * 2 * Math.PI;
+  const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  PERIODS.forEach(([d0, d1, col]) => {
+    const a0 = ang(d0), a1 = ang(d1 + 1), large = a1 - a0 > Math.PI ? 1 : 0;
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0);
+    el("path", {d: `M${x0} ${y0} A${R} ${R} 0 ${large} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${large} 0 ${x3} ${y3}Z`, fill: col, stroke: "#0b1216", "stroke-width": 2}, g);
+  });
+  for (let m = 0; m < 12; m++) {
+    const doy = Math.round((Date.UTC(2026, m, 15) - Date.UTC(2026, 0, 1)) / 864e5) + 1, a = ang(doy), [x, y] = pt(a, R + 26);
+    const t = el("text", {x, y: y + 5, "text-anchor": "middle", fill: "#c9bda6", "font-size": 15}, g);
+    t.textContent = new Date(Date.UTC(2026, m, 1)).toLocaleDateString({uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"}[A.lang], {month: "short", timeZone: "UTC"}).replace(".", "");
+  }
+  [[82, "↑"], [244, "↓"]].forEach(([d, s]) => { const a = ang(d), [x0, y0] = pt(a, r0 - 6), [x1, y1] = pt(a, R + 6); el("line", {x1: x0, y1: y0, x2: x1, y2: y1, stroke: "#fff2da", "stroke-width": 3}, g); const [tx, ty] = pt(a, r0 - 26); const t = el("text", {x: tx, y: ty + 7, "text-anchor": "middle", fill: "#fff2da", "font-size": 22, "font-weight": 700}, g); t.textContent = s; });
+  const c1 = el("text", {x: cx, y: cy - 6, "text-anchor": "middle", fill: "#fff2da", "font-size": 30, "font-weight": 650}, g); c1.textContent = "2026";
+  const c2 = el("text", {x: cx, y: cy + 24, "text-anchor": "middle", fill: "#c9bda6", "font-size": 15}, g); c2.textContent = A.T("wheelC");
+}
+
+function scene() {
+  const p = A.page; q("wheel").innerHTML = ""; setBanner("");
+  if (p === 0) { drawHomes(0); drawFlock("down"); }
+  else if (p === 1) { drawHomes(1); drawFlock("down"); }
+  else if (p === 2) {
+    drawHomes(2);
+    const I = info(year);
+    drawFlock(I.fB && day >= I.fB[0] && (!I.fD || day < I.fD[0]) ? "up" : "down");
+    if (I.fB && day === I.fB[0]) setBanner(A.T("bannerUp")); else if (I.fD && day === I.fD[0]) setBanner(A.T("bannerDown"));
+  } else if (p === 3) { drawHomes(0); drawFlock("down"); drawYears(); }
+  else { drawHomes(0); drawFlock("down"); drawWheel(); }
+}
+function ribbon() {
+  const n = dlen(year), I = info(year);
+  return `<div class="ribbon" aria-hidden="true">${YD[year].map(([d, s]) => `<i class="${s === 1 ? "b" : "d"}" style="left:${(d - 1) / n * 100}%"></i>`).join("")}<span class="cur" style="left:${(day - 1) / n * 100}%"></span></div>`;
+}
+function dayStatus() {
+  const I = info(year), s = signOn(year, day), dt = A.date(year, day, {year: "numeric"});
+  let t = A.fill(A.T(s === 0 ? (weakOn(year, day) ? "todayW" : "todayO") : s === 1 ? "todayB" : "todayD"), {d: dt});
+  if (!s && weakOn(year, day) && (day < I.fB[0] || (day >= 172 && day < I.fD[0]))) t += " " + A.T("waits");
+  if (I.fB && day === I.fB[0]) t += " " + A.T("firstB");
+  if (I.fD && day === I.fD[0]) t += " " + A.T("firstD");
+  if (cloud && missDay()) { const nx = nextSign(year, day); t += " " + A.fill(A.T("cloudNext"), {d: nx ? A.date(year, nx) : "—"}); }
+  return t;
+}
+function setDay(d) { day = Math.max(1, Math.min(dlen(year), d)); A.render(); }
+const pctRow = (y) => { const I = info(y); return `<tr><td class="y">${y}</td><td class="dt">${I.fB ? A.date(y, I.fB[0], {month: "short"}) : "—"}</td><td>${I.sp.length}</td><td class="dt">${I.fD ? A.date(y, I.fD[0], {month: "short"}) : "—"}</td><td>${I.au.length}</td></tr>`; };
+return {
+  N: 5, MUSEUM_URL: "index.html",
+  next: ["c0b", "c1b", "c2b", "c3b", null],
+  init(api) { A = api; day = info(year).fB[0] - 6; let w0 = 0; new ResizeObserver(() => { const w = q("sky").getBoundingClientRect().width; if (Math.abs(w - w0) > 30) { w0 = w; if (A.page !== null) scene(); } }).observe(q("sky")); },
+  enter(p) { if (p === 2 && !day) day = info(year).fB[0] - 6; },
+  reset() { year = 2026; day = info(2026).fB[0] - 6; cloud = false; },
+  ctrl(p) {
+    const T = A.T, esc = A.esc;
+    const leg = `<div class="legend"><span><i style="background:${GOLD}"></i>${esc(T("lgB"))}</span><span><i style="background:${TEAL}"></i>${esc(T("lgD"))}</span></div>`;
+    if (p === 2) {
+      const I = info(year);
+      return `<div class="yearbar" role="group" aria-label="${esc(T("yearAria"))}">${YEARS.map((y) => `<button data-y="${y}" class="${y === year ? "picked" : ""}">${y}</button>`).join("")}</div>
+${ribbon()}${leg}
+<div class="daynav"><button class="smallbtn" id="dPrev" aria-label="${esc(T("dayPrev"))}">‹</button><input class="day" id="day" type="range" min="1" max="${dlen(year)}" value="${day}" aria-label="${esc(T("dayAria"))}"><button class="smallbtn" id="dNext" aria-label="${esc(T("dayNext"))}">›</button></div>
+<div class="jumps"><button class="smallbtn" id="jB">↑ ${esc(T("jumpB"))}</button><button class="smallbtn" id="jD">↓ ${esc(T("jumpD"))}</button></div>
+<p class="status" aria-live="polite">${esc(dayStatus())}</p>
+<button class="smallbtn wide ${cloud ? "picked" : ""}" id="cloud" aria-pressed="${cloud}">☁ ${esc(T("cloudBtn"))}</button>`;
+    }
+    if (p === 3) return `<div class="tbl4"><table><thead><tr><th>${T("t4").map(esc).join("</th><th>")}</th></tr></thead><tbody>${YEARS.map(pctRow).join("")}</tbody></table></div>${leg}`;
+    if (p === 4) return `<div class="tbl4"><table><tbody>${T("yearRows").map((r) => `<tr><td class="y">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div><p class="fine">${esc(T("yearNote"))}</p>` + A.doors();
+    return "";
+  },
+  bind(p) {
+    const s = q("sky"); if (s) s.setAttribute("aria-label", A.T("sky" + p));
+    if (p === 2) {
+      document.querySelectorAll(".yearbar button").forEach((b) => { b.onclick = () => { const I0 = info(year), off = I0.fB ? day - I0.fB[0] : 0; year = +b.dataset.y; day = Math.max(1, Math.min(dlen(year), info(year).fB[0] + off)); A.render(); }; });
+      const r = q("day"); r.oninput = () => { day = +r.value; q("ctrl").querySelector(".status").textContent = dayStatus(); const c = q("ctrl").querySelector(".cur"); if (c) c.style.left = (day - 1) / dlen(year) * 100 + "%"; scene(); };
+      r.onchange = () => A.render();
+      q("dPrev").onclick = () => setDay(day - 1); q("dNext").onclick = () => setDay(day + 1);
+      q("jB").onclick = () => setDay(info(year).fB[0]); q("jD").onclick = () => setDay(info(year).fD[0]);
+      q("cloud").onclick = () => { cloud = !cloud; A.render(); };
+    }
+    scene();
+  },
+  onLang() { scene(); },
+  onResize() { scene(); },
+  credit() { return A.esc(A.T("credit")); },
+  deep() {
+    const T = A.T, esc = A.esc;
+    const rows = YEARS.map((y) => { const I = info(y); const f = (x) => (x ? A.date(y, x[0], {month: "short"}) : "—"); return `<tr><td class="k">${y}</td><td class="n">${f(I.fB)} – ${f(I.lS)}</td><td class="n">${I.sp.length} / ${I.serS}</td><td class="n">${f(I.fD)} – ${f(I.lA)}</td><td class="n">${I.au.length} / ${I.serA}</td></tr>`; }).join("");
+    return `<h1>${esc(T("dh1"))}</h1><p class="d-lead">${esc(T("dLead"))}</p>
+<section><h2>${esc(T("s1h"))}</h2><div class="tbl"><table><thead><tr><th>${T("dt").map(esc).join("</th><th>")}</th></tr></thead><tbody>${rows}</tbody></table></div>${A.paras(T("s1p"))}</section>
+<section><h2>${esc(T("s2h"))}</h2>${A.paras(T("s2p"))}</section>
+<section><h2>${esc(T("s3h"))}</h2>${A.paras(T("s3p"))}</section>
+<p class="dfoot">${esc(T("dfoot"))}</p>`;
+  }
+};
+})();
+
+"use strict";
+// SAGA · спільне ядро зал «Випадок?», «Додекаедр і люди», «Кода».
+// Шапка, мови, поступ, картки, голос, повний екран, розвилка, «Глибше» — як у залі «Правило постановки».
+// Зала задає window.HALL = {N, next:[ключі], init(api), enter(page), ctrl(page)->html, bind(page), deep()->html, credit()->html}.
+(() => {
+const I18N = window.I18N, H = window.HALL;
+const LANGS = ["uk", "en", "de", "fr", "it"];
+const LOC = {uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"};
+const $ = (id) => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "uk";
+try { const q = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("saga-lang")); if (LANGS.includes(q)) lang = q; } catch (e) {}
+const T = (k) => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.uk[k]);
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const num = (x, d = 1) => x.toLocaleString(LOC[lang], {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const paras = (arr) => (Array.isArray(arr) ? arr : [arr]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
+const date = (y, doy, opt) => new Date(Date.UTC(y, 0, doy)).toLocaleDateString(LOC[lang], Object.assign({day: "numeric", month: "long", timeZone: "UTC"}, opt || {}));
+let page = 0, deepOpen = false;
+const api = {
+  T, fill, num, esc, paras, date, $, reduced,
+  get lang() { return lang; }, get page() { return page; }, get deepOpen() { return deepOpen; },
+  render: () => render(), show: (n) => show(n), say: (t) => { if (voiceOn) { stopSpeech(); say(t); } },
+  doors: () => `<div class="doors" role="group" aria-label="${esc(T("doors"))}"><p class="doorhead">${esc(T("doors"))}</p>
+${H.deep ? `<button class="door" id="doorDeep"><b>${esc(T("dDeep"))} →</b><small>${esc(T("dDeepS"))}</small></button>` : ""}
+<button class="door" id="restart"><b>↺ ${esc(T("dRestart"))}</b><small>${esc(T("dRestartS"))}</small></button></div>`
+};
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = T("hall") + " · SAGA";
+  $("hallTitle").textContent = T("hall");
+  $("back").setAttribute("aria-label", T("prev"));
+  const sky = $("sky"); if (sky) sky.setAttribute("aria-label", T("sky"));
+  const cr = $("credit"); if (cr) cr.innerHTML = H.credit ? H.credit(page) : "";
+  document.querySelectorAll(".langs").forEach((g) => g.setAttribute("aria-label", T("langs")));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  voiceLabel(); fsLabel();
+  $("num").textContent = String(page + 1).padStart(2, "0") + " / " + String(H.N).padStart(2, "0");
+  $("progress").innerHTML = Array.from({length: H.N}, (_, i) => `<i class="${i <= page ? "on" : ""}"></i>`).join("");
+  $("back").disabled = page === 0;
+  const nx = $("next"), key = H.next[page];
+  nx.classList.toggle("hide", key == null);
+  if (key) nx.textContent = T(key);
+  nx.disabled = false;
+  $("hallNext").classList.toggle("hide", page < H.N - 1);
+  $("hallNext").innerHTML = `<b>${esc(T("nextHall"))} →</b><small>${esc(T("nextHallS"))}</small>`;
+  const h = T("c" + page + "h");
+  $("heading").textContent = h || "";
+  $("heading").classList.toggle("hide", !h);
+  $("copy").innerHTML = paras(T("c" + page + "p") || []);
+  $("ctrl").innerHTML = H.ctrl(page) || "";
+  if ($("restart")) $("restart").onclick = restart;
+  if ($("doorDeep")) $("doorDeep").onclick = openDeep;
+  if (H.canNext) nx.disabled = !H.canNext(page);
+  H.bind(page);
+  if (deepOpen) renderDeep();
+}
+function show(n) {
+  stopSpeech();
+  page = Math.max(0, Math.min(H.N - 1, n));
+  H.enter(page);
+  render();
+  if (!deepOpen) {
+    const tx = document.querySelector(".text"); if (tx) tx.scrollTop = 0;
+    if (window.matchMedia("(max-width: 899px), (max-height: 559px)").matches) window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+  }
+  if (voiceOn) speakCard();
+}
+function restart() { if (H.reset) H.reset(); show(0); }
+$("next").onclick = () => show(page + 1);
+$("back").onclick = () => show(page - 1);
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("saga-lang", lang); } catch (e) {}
+  stopSpeech(); render(); if (H.onLang) H.onLang(); if (voiceOn && !deepOpen) speakCard();
+}));
+
+// ---------- голос ----------
+const synth = window.speechSynthesis;
+let voiceOn = false;
+function voiceLabel() { const b = $("voice"); const x = T(voiceOn ? "voiceOff" : "voice"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(voiceOn)); }
+function stopSpeech() { try { if (synth) synth.cancel(); } catch (e) {} }
+function say(t) {
+  if (!synth || !t) return;
+  const u = new SpeechSynthesisUtterance(t); u.lang = LOC[lang];
+  const v = synth.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang === "uk" ? "uk" : lang)); if (v) u.voice = v;
+  u.rate = 0.95; synth.speak(u);
+}
+function speakCard() { stopSpeech(); say([T("c" + page + "h"), ...(T("c" + page + "p") || []), $("ctrl").innerText].filter(Boolean).join(". ")); }
+if (synth && "SpeechSynthesisUtterance" in window) {
+  $("voice").hidden = false;
+  $("voice").onclick = () => { voiceOn = !voiceOn; voiceLabel(); if (voiceOn) speakCard(); else stopSpeech(); };
+}
+
+// ---------- повний екран ----------
+let fsLabel = () => {};
+(function () {
+  const b = $("full"), d = document, el = d.documentElement;
+  if (!(d.fullscreenEnabled || d.webkitFullscreenEnabled)) return;
+  const cur = () => d.fullscreenElement || d.webkitFullscreenElement;
+  fsLabel = () => { const x = T(cur() ? "fullExit" : "full"); b.title = x; b.setAttribute("aria-label", x); b.setAttribute("aria-pressed", String(!!cur())); };
+  b.hidden = false;
+  b.onclick = () => { if (cur()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen); if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } } };
+  d.addEventListener("fullscreenchange", fsLabel); d.addEventListener("webkitfullscreenchange", fsLabel);
+})();
+
+// ---------- глибше ----------
+function renderDeep() {
+  if (!H.deep) return;
+  $("deepBack").textContent = T("dBack"); $("deepTitle").textContent = T("dTitle");
+  $("deepBody").innerHTML = H.deep() + `<div class="d-nav"><button class="smallbtn" id="deepBack2">${esc(T("dBack"))}</button><a class="smallbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="${H.MUSEUM_URL}" target="_blank" rel="noopener">← ${esc(T("dAlley"))}</a></div>`;
+  $("deepBack2").onclick = closeDeep;
+  if (H.bindDeep) H.bindDeep();
+}
+function openDeep() {
+  stopSpeech(); deepOpen = true; renderDeep();
+  document.documentElement.classList.add("deep"); $("deep").hidden = false;
+  document.title = T("dTitle") + " · SAGA";
+  try { history.replaceState(null, "", "#glybshe"); } catch (e) {}
+  window.scrollTo(0, 0); try { $("deepBack").focus({preventScroll: true}); } catch (e) {}
+}
+function closeDeep() {
+  deepOpen = false; document.documentElement.classList.remove("deep"); $("deep").hidden = true;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  render(); if (H.onResize) H.onResize(); try { $("doorDeep").focus({preventScroll: true}); } catch (e) {}
+}
+if ($("deepBack")) $("deepBack").onclick = closeDeep;
+
+H.init(api);
+H.enter(0);
+render();
+if (H.deep && location.hash === "#glybshe") { page = H.N - 1; H.enter(page); render(); openDeep(); }
+})();
+</script></body></html>
