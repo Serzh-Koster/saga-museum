@@ -2660,7 +2660,7 @@ cards.push({
     // держак входить в отвір 1′ і ховається в бронзі; бронзу повернуто так, щоб вісь 1–1′ лежала вздовж держака
     // держак трохи нахилено до глядача (β), щоб отвір 1′ було видно; рука лишається там само на екрані
     const se = Math.sin(0.42), ce = Math.cos(0.42), cb = Math.cos(0.45), sb = Math.sin(0.45);
-    const wv = [-Math.cos(th) * cb, Math.sin(th) * se * cb + ce * sb, -Math.sin(th) * ce * cb + se * sb];
+    const wv = [Math.cos(th) * cb, Math.sin(th) * se * cb + ce * sb, -Math.sin(th) * ce * cb + se * sb];
     const qm = qFromTo(FACE["1′"].n, wv), n1 = FACE["1′"].n, lw = Math.max(5, mn * 0.022), L3 = Lh / s / cb;
     const handle = rodParts({q: qm, cx: ex, cy: ey, s, el: 0.42}, n1.map((x) => x * L3), n1.map((x) => -x * 4), lw / 2 / s, (c, quad) => {
       c.fillStyle = "#7a5a34"; c.beginPath(); quad.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1])); c.closePath(); c.fill();
