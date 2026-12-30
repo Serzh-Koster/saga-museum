@@ -63,7 +63,7 @@ a{color:var(--gold)}
 .doors{display:flex;flex-direction:column;gap:8px;margin-top:2px}
 .doors .doorhead{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;min-height:52px;justify-content:center}
-.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
+.actionbar #doorNext{flex:1;min-width:0;width:auto;overflow-wrap:anywhere}.actionbar #doorNext b{line-height:1.2}.door b{font-weight:650;font-size:15.5px}.door small{font-size:12.5px;color:var(--muted)}
 .door.deeper{background:var(--grad);border-color:#dea447;color:#1c1511}.door.deeper small{color:#3b2a14}
 @media(hover:hover){.langs button:not(.active):hover{color:#fff2da;background:#ffffff12}.iconbtn:hover{border-color:#c2a47788}.smallbtn:not(:disabled):not(.go):not(.picked):hover,.back:not(:disabled):hover,.door:not(.deeper):hover{background:#584527;outline:1px solid #ffd782}.primary:not(:disabled):hover,.smallbtn.go:hover,.door.deeper:hover{filter:brightness(1.1)}}
 @media(max-width:370px){.top{padding-inline:10px}.brand{font-size:14px}#hallTitle{font-size:15px}.langs button{padding:4px 7px}.meta{padding-inline:12px}.scene{padding:8px 12px 12px;gap:9px}.copy{font-size:15px}.scene h1{font-size:23px}.actionbar{padding-inline:12px}.smallbtn{font-size:14px}}
@@ -2115,9 +2115,11 @@ function runHall(H) {
     $("copy").innerHTML = paras(T("c" + page + "p"));
     $("qmark").classList.toggle("gone", page !== 0);
     const c = H.cards[page];
+    const oldDoor = document.querySelector(".actionbar #doorNext"); if (oldDoor) oldDoor.remove();
     $("ctrl").innerHTML = c.ctrl ? c.ctrl() : "";
     if (c.bind) c.bind(render);
     if (page === N - 1) {
+      const door = $("doorNext"); if (door) document.querySelector(".actionbar").appendChild(door);
       $("restart").onclick = restart; $("doorDeep").onclick = openDeep;
     }
     renderDeep();
@@ -3244,7 +3246,7 @@ cards.push({
   down: dragRot.down, move: dragRot.move, up: dragRot.up,
   ctrl() {
     return `<div class="rule">${esc(T("rule"))}</div><div class="doors" role="group" aria-label="${esc(T("doors"))}"><p class="doorhead">${esc(T("doors"))}</p>
-<a class="door deeper" href="${LINKS.luka}" target="_blank" rel="noopener"><b>${esc(T("nextHall"))} →</b><small>${esc(T(new URLSearchParams(location.search).get("route") === "moon" ? "nextSciS" : "nextSunS"))}</small></a>
+<a class="door deeper" id="doorNext" href="${LINKS.luka}" target="_blank" rel="noopener"><b>${esc(T("nextHall"))} →</b><small>${esc(T(new URLSearchParams(location.search).get("route") === "moon" ? "nextSciS" : "nextSunS"))}</small></a>
 <button class="door" id="restart"><b>↺ ${esc(T("dRestart"))}</b><small>${esc(T("dRestartS"))}</small></button>
 <button class="door" id="doorDeep"><b>${esc(T("dDeep"))} →</b><small>${esc(T("dDeepS"))}</small></button></div>`;
   }
