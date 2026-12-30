@@ -6,3 +6,16 @@ function refresh(){const q=new URLSearchParams(location.search).get('lang'),l=la
 const desc=data[page][langs.indexOf(shown)];for(const selector of ['meta[name="description"]','meta[property="og:description"]']){const el=document.querySelector(selector);if(el)el.content=desc;}
 if(location.protocol==='https:'||location.protocol==='http:'){let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=landing+'?lang='+l;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+
+/* SAGA museum visitor statistics: public site only; no local test-file views. */
+(() => {
+  if (location.protocol !== 'https:' ||
+      location.hostname !== 'serzh-koster.github.io' ||
+      !location.pathname.startsWith('/saga-museum/')) return;
+  if (document.querySelector('script[data-goatcounter]')) return;
+  const script = document.createElement('script');
+  script.setAttribute('data-goatcounter', 'https://saga-museum.goatcounter.com/count');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(script);
+})();
