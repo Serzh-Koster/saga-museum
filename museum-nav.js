@@ -38,14 +38,24 @@
  @media(max-width:600px){body.museum-workshop header>b .hallno{display:none!important}}
  `+(document.querySelector('.actionbar')||here==='index.html'?`@supports(overflow:clip){@media ${SMALL}{body{overflow-x:clip}}}`:'')+(document.querySelector('.actionbar')?`
  .saga-langbar{background:var(--bg2,#0b1216);border-bottom:1px solid #2e3a3e;padding:3px 0 5px}.saga-langbar .langs{display:flex;justify-content:center}
- @media ${SMALL}{header.top{position:sticky;top:0;z-index:20;padding-block:5px!important;min-height:0}.actionbar{position:sticky;bottom:0;z-index:15;padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}#next:disabled{pointer-events:none}header.top #voice{grid-column:3}header.top #full{grid-column:4}.saga-moved{display:none!important}.actionbar .saga-door{flex:1;width:auto;min-width:0}}`:'');document.head.appendChild(el)}
+ @media ${SMALL}{header.top{position:sticky;top:0;z-index:20;padding-block:5px!important;min-height:0}.actionbar{position:sticky;bottom:0;z-index:15;padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}#next:disabled{pointer-events:none}header.top #voice{grid-column:3}header.top #full{grid-column:4}}.saga-moved{display:none!important}.actionbar .saga-door{flex:1;width:auto;min-width:0;overflow-wrap:anywhere}.actionbar .saga-door b{line-height:1.2}`:'');document.head.appendChild(el)}
  // Телефон: угорі лишається рядок із SAGA, мови від'їжджають разом зі сторінкою; золота кнопка або двері далі завжди внизу екрана.
  function small(){const bar=document.querySelector('.actionbar'),head=document.querySelector('header.top'),langs=head?.querySelector('.langs');if(!bar||!head)return;
  const mq=matchMedia(SMALL),next=document.getElementById('next'),mark=document.createComment('langs'),row=document.createElement('div');row.className='saga-langbar';
  const place=()=>{if(!langs)return;if(mq.matches){if(!row.isConnected){langs.before(mark);row.append(langs);head.after(row)}}else if(row.isConnected){mark.replaceWith(langs);row.remove()}};
- const dock=()=>{const src=mq.matches&&[...document.querySelectorAll('a.door.deeper[href]')].find(a=>!bar.contains(a)),old=bar.querySelector('.saga-door');
- if(!src||(next&&next.offsetParent)){old?.remove();document.querySelectorAll('.saga-moved').forEach(a=>a.classList.remove('saga-moved'));return}
- if(!src.classList.contains('saga-moved'))src.classList.add('saga-moved');if(old&&old.innerHTML===src.innerHTML)return;old?.remove();const a=document.createElement('a');a.className='door deeper saga-door';a.href=src.getAttribute('href');a.innerHTML=src.innerHTML;bar.append(a)};
+ // On every screen, use the fixed action bar for a final route link. Keep the source for legacy language/render code.
+ const dock=()=>{
+   const old=bar.querySelector('.saga-door');
+   const native=[...bar.querySelectorAll('a.door.deeper[href]:not(.saga-door)')].some(a=>a.offsetParent);
+   const src=[...document.querySelectorAll('.doors a.door.deeper[href]')].find(a=>{
+     if(bar.contains(a)||(!a.offsetParent&&!a.classList.contains('saga-moved')))return false;
+     try{const u=new URL(a.getAttribute('href'),location.href);return u.protocol===location.protocol&&u.host===location.host&&allowed.has(u.pathname.split('/').pop())}catch(_){return false}
+   });
+   if(!src||native||(next&&next.offsetParent)){old?.remove();document.querySelectorAll('.saga-moved').forEach(a=>a.classList.remove('saga-moved'));return}
+   if(!src.classList.contains('saga-moved'))src.classList.add('saga-moved');
+   if(old&&old.innerHTML===src.innerHTML&&old.getAttribute('href')===src.getAttribute('href'))return;
+   old?.remove();const a=src.cloneNode(true);a.removeAttribute('id');a.classList.remove('saga-moved');a.classList.add('saga-door');bar.append(a);
+ };
  bar.addEventListener('click',e=>{if(!next?.disabled||!mq.matches||e.target.closest('button,a'))return;const el=[...document.querySelectorAll('button:not(:disabled),input:not(:disabled)')].find(x=>x.offsetParent&&!bar.contains(x)&&!row.contains(x)&&!head.contains(x));el?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
  const all=()=>{place();dock()};mq.addEventListener('change',all);new MutationObserver(dock).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});all()}
 
