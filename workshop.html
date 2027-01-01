@@ -98,6 +98,7 @@ main[hidden],#info[hidden]{display:none!important}
 #sandSources summary{cursor:pointer;min-height:35px;color:#e8c486}
 #sandSources a{color:#e7dcc6}
 @media (orientation:portrait) and (max-width:1100px){#info{overflow:auto;grid-template-columns:1fr;grid-template-rows:minmax(300px,56dvh) auto}#info .sandstage{margin:12px 12px 16px}#info .sandpanel{overflow:visible}#infocard{overflow:visible;flex:none}#sandSources[open]{max-height:none}#info .sandpanel{border-left:0;border-top:1px solid #937548;justify-content:flex-start;padding:20px}#infocard h1{font-size:26px;margin:7px 0 14px}}
+@media (orientation:portrait) and (max-width:1100px){#info:has(#sandNext:not([hidden])){grid-template-rows:minmax(240px,42dvh) auto}#info #sandActs{position:sticky;bottom:0;z-index:2;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin:0 -20px -20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#0c1216;border-top:1px solid #937548}}
 @media(orientation:landscape) and (max-height:520px){#info{grid-template-columns:minmax(0,1fr) minmax(260px,37vw)}#info .sandstage{margin:12px}#info .sandpanel{padding:14px;gap:12px;justify-content:flex-start}#infocard h1{font-size:23px;margin:5px 0 10px}#infocard p{font-size:14px}}
 
 </style>

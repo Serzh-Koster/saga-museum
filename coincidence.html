@@ -2264,6 +2264,7 @@ function drawHist() {   // гістограма напряму знаків — 
   const L = 44, B = fs(3.2), T0 = fs(2.2), w = W - L - 16, h = H - B - T0;
   const hist = MD.hist, max = Math.max(...hist.map((r) => r[1]));
   const bw = w / hist.length;
+  let sagaBar = null;
   ctx.font = `${fs(0.85)}px ${FONT}`;
   ctx.strokeStyle = "#ffffff14"; ctx.fillStyle = "#8f8573"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (const v of [0, 1000, 2000, 3000]) { if (v > max * 1.05) break; const yy = T0 + h - v / max * h * 0.92; ctx.beginPath(); ctx.moveTo(L, yy + .5); ctx.lineTo(L + w, yy + .5); ctx.stroke(); ctx.fillText(A.num(v, 0), L - 6, yy); }
@@ -2272,14 +2273,21 @@ function drawHist() {   // гістограма напряму знаків — 
     const g = ctx.createLinearGradient(0, yy, 0, T0 + h); g.addColorStop(0, k === MD.saga_fo ? "#ffe19a" : "#c79a52"); g.addColorStop(1, k === MD.saga_fo ? "#dea447" : "#5e4a2f");
     ctx.fillStyle = g; ctx.fillRect(x, yy, bw * 0.76, bh);
     ctx.fillStyle = "#c9bda6"; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.font = `${fs(0.85)}px ${FONT}`; ctx.fillText(String(k), x + bw * 0.38, T0 + h + 5);
-    if (k === MD.saga_fo) {
-      ctx.fillStyle = "#fff2da"; ctx.font = `600 ${fs(0.9)}px ${FONT}`; ctx.textBaseline = "bottom";
-      const t = "▼ " + A.T("sagaKey"), tw = ctx.measureText(t).width, cx = Math.max(L + tw / 2, Math.min(L + w - tw / 2, x + bw * 0.38));
-      ctx.fillText(t, cx, yy - 4);
-    }
+    if (k === MD.saga_fo) sagaBar = [x + bw * 0.38, yy];
   });
+  if (sagaBar) {   // підпис стоїть над усіма стовпчиками, риска веде до свого
+    const [bx, by] = sagaBar, ty = T0 + h * 0.08 - 6, t = A.T("sagaKey");
+    ctx.fillStyle = "#fff2da"; ctx.font = `600 ${fs(0.9)}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    const tw = ctx.measureText(t).width;
+    ctx.fillText(t, Math.max(L + tw / 2, Math.min(L + w - tw / 2, bx)), ty);
+    ctx.strokeStyle = "#fff2da"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(bx, ty + 2); ctx.lineTo(bx, by - 3); ctx.moveTo(bx - 3.5, by - 7.5); ctx.lineTo(bx, by - 3); ctx.lineTo(bx + 3.5, by - 7.5); ctx.stroke();
+    ctx.lineWidth = 1;
+  }
   ctx.fillStyle = "#a99d88"; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.font = `${fs(0.85)}px ${FONT}`;
-  ctx.fillText(A.T("histX"), L + w / 2, T0 + h + fs(1.6));
+  const hx = A.T("histX"), hw = ctx.measureText(hx).width, room = W - 12;   // довгий підпис (fr) зменшуємо, щоб не обрізався
+  if (hw > room) ctx.font = `${fs(0.85) * room / hw}px ${FONT}`;
+  ctx.fillText(hx, Math.max(6 + Math.min(hw, room) / 2, Math.min(W - 6 - Math.min(hw, room) / 2, L + w / 2)), T0 + h + fs(1.6));
 }
 const LOCALE = () => ({uk: "uk-UA", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT"}[A.lang]);
 
